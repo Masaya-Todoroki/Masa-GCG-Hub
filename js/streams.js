@@ -30,6 +30,12 @@
         }
         showStream(data)
     }
+    // Stream deployment / refresh configuration.
+    const STREAM_REFRESH_SETTINGS = {
+        pageVersion: '20261129-r17', // Match streams in version.json when deploying.
+        checkIntervalMs: 60000,
+        countdownSeconds: 5
+    };
     // Shared card-draw animation settings.
     const CARD_DRAW_SETTINGS = { event: 'card-draw', displayDurationMs: 4800 };
     // Avatar profile v13: CSV-backed local customiser; no database migration required.
@@ -671,7 +677,7 @@
         me=user;restoreProfile();startAvatarPresence();const {
             data:allowed
         }
-        =await client.rpc('gcg_is_admin');admin=allowed===true;playerLockButton.hidden=!admin;if(!admin)setPlayerLock(false);$('admin-link').hidden=!admin;$('admin-panel').hidden=!admin;captureUi();setNickname();await Promise.all([loadStream(),loadMessages()]);lastRefreshCommand = await readRefreshCommand();refreshBaselineLoaded = true;if(!nickname)promptNickname();channel=client.channel('gcg-streams-updates').on('postgres_changes',{
+        =await client.rpc('gcg_is_admin');admin=allowed===true;playerLockButton.hidden=!admin;if(!admin)setPlayerLock(false);$('admin-link').hidden=!admin;$('admin-panel').hidden=!admin;checkPageVersion();captureUi();setNickname();await Promise.all([loadStream(),loadMessages()]);lastRefreshCommand = await readRefreshCommand();refreshBaselineLoaded = true;if(!nickname)promptNickname();channel=client.channel('gcg-streams-updates').on('postgres_changes',{
             event:'*',schema:'public',table:'gcg_chat_messages'
         }
         ,()=>loadMessages()).on('postgres_changes',{
@@ -838,53 +844,27 @@
         if (event.key === 'Escape') fingerPicker.hidden = true;
     });
 
-    // Automatic deployment updates. The manifest and the loaded JS share this release ID.
-    const PAGE_VERSION = '20261107-r16';
-    const AUTO_REFRESH_ATTEMPT_KEY = 'gcg-streams-auto-refresh-attempt';
-    let automaticRefreshPending = false;
+    // Deployment checks notify admins only; never reload viewers automatically.
     let automaticRefreshChecking = false;
     async function checkPageVersion() {
-        if (automaticRefreshChecking || automaticRefreshPending || viewerRefreshPending) return;
+        if (!admin || automaticRefreshChecking || viewerRefreshPending) return;
         automaticRefreshChecking = true;
+        const notice = $('stream-update-status');
         try {
             const response = await fetch(`version.json?check=${Date.now()}`, { cache: 'no-store' });
-            if (!response.ok) return; // Missing manifest: do not reload.
+            if (!response.ok) return;
             const manifest = await response.json();
             const latest = typeof manifest?.streams === 'string' ? manifest.streams.trim() : '';
-            if (!latest || latest === PAGE_VERSION) {
-                if (latest === PAGE_VERSION) sessionStorage.removeItem(AUTO_REFRESH_ATTEMPT_KEY);
-                return;
-            }
-            // A deploy can publish version.json before the new JS. Try once per target
-            // version per tab; never loop if GitHub Pages still serves the older JS.
-            if (sessionStorage.getItem(AUTO_REFRESH_ATTEMPT_KEY) === latest) return;
-            automaticRefreshPending = true;
-            sessionStorage.setItem(AUTO_REFRESH_ATTEMPT_KEY, latest);
-            const notice = document.createElement('div');
-            notice.className = 'update-notice';
-            notice.setAttribute('role', 'status');
-            document.body.append(notice);
-            let seconds = 5;
-            notice.textContent = `🔄 New Streams update available. Refreshing in ${seconds} seconds…`;
-            const countdown = setInterval(() => {
-                seconds -= 1;
-                if (seconds <= 0) {
-                    clearInterval(countdown);
-                    const next = new URL(window.location.href);
-                    next.searchParams.set('gcg_update', latest);
-                    window.location.replace(next.href);
-                    return;
-                }
-                notice.textContent = `🔄 New Streams update available. Refreshing in ${seconds} seconds…`;
-            }, 1000);
+            if (!latest) return;
+            notice.hidden = latest === STREAM_REFRESH_SETTINGS.pageVersion;
+            notice.textContent = notice.hidden ? '' : `Streams update available (${latest}). Use Force Refresh All when ready.`;
         } catch (error) {
             console.warn('Stream update check unavailable:', error);
         } finally {
             automaticRefreshChecking = false;
         }
     }
-    setInterval(checkPageVersion, 60000);
-    setTimeout(checkPageVersion, 10000);
+    setInterval(checkPageVersion, STREAM_REFRESH_SETTINGS.checkIntervalMs);
 
     // Admin-triggered refresh is independent of automatic deployment checks.
     let lastRefreshCommand = null;
@@ -897,18 +877,18 @@
         return data?.refresh_command || null;
     }
     function handleRefreshCommand(command) {
-        if (!refreshBaselineLoaded || !command || viewerRefreshPending || automaticRefreshPending || command === lastRefreshCommand) return;
+        if (!refreshBaselineLoaded || !command || viewerRefreshPending || command === lastRefreshCommand) return;
         lastRefreshCommand = command;
         viewerRefreshPending = true;
         const notice = document.createElement('div');
         notice.className = 'update-notice';
         notice.setAttribute('role', 'status');
         document.body.append(notice);
-        let seconds = 5;
+        let seconds = STREAM_REFRESH_SETTINGS.countdownSeconds;
         notice.textContent = `🔄 Admin requested a page refresh. Reloading in ${seconds} seconds…`;
         const countdown = setInterval(() => {
             seconds -= 1;
-            if (seconds <= 0) { clearInterval(countdown); window.location.reload(); return; }
+            if (seconds <= 0) { clearInterval(countdown); const next = new URL(window.location.href); next.searchParams.set('gcg_update', command); window.location.replace(next.href); return; }
             notice.textContent = `🔄 Admin requested a page refresh. Reloading in ${seconds} seconds…`;
         }, 1000);
     }
@@ -926,7 +906,7 @@
         try {
             const {error} = await client.rpc('gcg_request_stream_refresh');
             if (error) throw error;
-            $('admin-feedback').textContent = 'Refresh requested. Connected viewers will reload in 5 seconds.';
+            $('admin-feedback').textContent = `Refresh requested. Connected viewers will reload in ${STREAM_REFRESH_SETTINGS.countdownSeconds} seconds.`;
         } catch (error) {
             $('admin-feedback').textContent = 'Refresh failed: ' + error.message + ' (Run STREAMS_MANUAL_REFRESH_SETUP.sql first.)';
             button.disabled = false;
