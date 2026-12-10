@@ -228,9 +228,13 @@ function uniqueDeckName(requested, items, excludeId = null) {
 }
 function savedDeckMessage(message) { $('savedDeckStatus').textContent = message; }
 function showSavedDecks() { if (!$('savedDecksModal').classList.contains('startup-mode')) exitStartupDeckSelection(); renderSavedDecks(); $('savedDecksModal').classList.add('open'); }
-function renderSavedDecks() { const items = getSavedDecks().sort((a, b) => (b.updated || 0) - (a.updated || 0)); $('savedDeckList').innerHTML = items.length ? items.map(d => { const count = Object.values(d.cards || {}).reduce((sum, n) => sum + (Number(n) || 0), 0); return `<div class="saved-deck-row" data-save-id="${esc(d.id)}"><div><strong>${esc(d.name || 'Untitled Deck')} ${d.id === activeSavedDeckId ? '<span class="saved-deck-current">(Current)</span>' : ''}</strong><small>${count} cards · ${new Date(d.updated || Date.now()).toLocaleDateString()}</small></div><div class="saved-deck-row-actions"><button class="btn primary" data-saved-action="load">Load</button><button class="btn" data-saved-action="rename">Rename</button><button class="btn danger" data-saved-action="delete">Delete</button></div></div>`; }).join('') : '<p class="empty">No saved decks yet. Use Save Deck to create your first save.</p>'; }
-// Saving is name-based, never based on the previously loaded deck ID.
-// A name collision always requires an explicit decision before replacing data.
+function hasUnsavedDeck() {
+    const saved = getSavedDecks().find(d => d.id === activeSavedDeckId);
+    return saved ? !sameDeckCards(deck, saved.cards) || $('deckName').value.trim() !== saved.name.trim()
+        : Object.values(deck).some(n => Number(n) > 0);
+}
+function renderSavedDecks() { const items = getSavedDecks().sort((a, b) => (b.updated || 0) - (a.updated || 0)); $('savedDeckList').innerHTML = items.length ? items.map(d => { const count = Object.values(d.cards || {}).reduce((sum, n) => sum + (Number(n) || 0), 0); return `<div class="saved-deck-row" data-save-id="${esc(d.id)}"><div><strong>${esc(d.name || 'Untitled Deck')} ${d.id === activeSavedDeckId ? '<span class="saved-deck-current">(Current)</span>' : ''}</strong><small>${count} cards · ${new Date(d.updated || Date.now()).toLocaleDateString()}</small></div><div class="saved-deck-row-actions"><button class="btn primary" data-saved-action="load">Load</button>${$('savedDecksModal').classList.contains('startup-mode') ? '' : '<button class="btn" data-saved-action="overwrite">Overwrite</button>'}<button class="btn" data-saved-action="rename">Rename</button><button class="btn danger" data-saved-action="delete">Delete</button></div></div>`; }).join('') : '<p class="empty">No saved decks yet. Use Save as New Deck to create your first save.</p>'; }
+// New saves require a unique name; overwrites explicitly target a saved deck ID.
 let pendingSaveConflict = null;
 function closeSaveConflict() {
     $('saveConflictModal').classList.remove('open');
@@ -256,7 +260,7 @@ function writeNamedDeck(name, overwriteId = null) {
         putSavedDecks(items);
         activeSavedDeckId = snapshot.id;
         $('deckName').value = snapshot.name;
-        autosaveDraft();
+        renderDeck();
         renderSavedDecks();
         savedDeckMessage(overwriteId ? `Overwrote "${snapshot.name}".` : `Saved "${snapshot.name}" as a new deck.`);
         closeSaveConflict();
@@ -265,16 +269,14 @@ function writeNamedDeck(name, overwriteId = null) {
     }
 }
 function showSaveConflict(name, existing) {
-    pendingSaveConflict = { name, existingId: existing.id };
-    $('saveConflictMessage').textContent = `A saved deck named "${existing.name}" already exists. Rename this deck to save a new copy, or explicitly overwrite the existing saved deck.`;
+    pendingSaveConflict = { name: existing.name, existingId: existing.id };
+    $('saveConflictTitle').textContent = 'Overwrite Saved Deck?';
+    $('saveConflictMessage').textContent = `Replace "${existing.name}" with the current deck? This cannot be undone.`;
+    $('saveConflictRename').style.display = 'none';
     $('saveConflictModal').classList.add('open');
 }
 function saveDeckChanges() {
-    const name = ($('deckName').value || '').trim();
-    if (!name) { savedDeckMessage('Please enter a deck name.'); return; }
-    const existing = getSavedDecks().find(d => String(d.name || '').trim().toLowerCase() === name.toLowerCase());
-    if (existing) { showSaveConflict(name, existing); return; }
-    writeNamedDeck(name);
+    openRenameDeckDialog({ mode: 'new' }, uniqueDeckName($('deckName').value.trim() || 'New Deck', getSavedDecks()));
 }
 $('saveConflictCancel').onclick = closeSaveConflict;
 $('saveConflictModal').addEventListener('click', e => { if (e.target === $('saveConflictModal')) closeSaveConflict(); });
@@ -297,7 +299,7 @@ function openRenameDeckDialog(context, suggestedName) {
     $('renameDeckTitle').textContent = context.mode === 'saved' ? 'Rename Saved Deck' : 'Save as New Deck';
     $('renameDeckHelp').textContent = context.mode === 'saved'
         ? 'Choose a new name for this saved deck.'
-        : 'Choose a different name to keep the existing saved deck unchanged.';
+        : 'Choose a name for your new saved deck.';
     $('renameDeckSubmit').textContent = context.mode === 'saved' ? 'Rename Deck' : 'Save New Deck';
     $('renameDeckInput').value = suggestedName;
     $('renameDeckError').textContent = '';
@@ -359,7 +361,8 @@ function offerSavedDecksOnStartup() {
     const modal = $('savedDecksModal');
     modal.classList.add('startup-mode');
     $('savedDecksTitle').textContent = 'Your Saved Decks';
-    $('closeSavedDecks').textContent = '✕ Continue Current Deck';
+    $('closeSavedDecks').textContent = 'Continue Current Deck';
+    $('closeSavedDecks').style.display = hasUnsavedDeck() ? '' : 'none';
     showSavedDecks();
 }
 function exitStartupDeckSelection() {
@@ -367,33 +370,20 @@ function exitStartupDeckSelection() {
     modal.classList.remove('startup-mode');
     $('savedDecksTitle').textContent = 'Save / Load Decks';
     $('closeSavedDecks').textContent = '✕ Close';
+    $('closeSavedDecks').style.display = '';
 }
 $('save').onclick = showSavedDecks;
 $('closeSavedDecks').onclick = () => { $('savedDecksModal').classList.remove('open'); exitStartupDeckSelection(); };
 $('saveCurrentDeck').onclick = saveDeckChanges;
 $('createNewDeck').onclick = () => {
-    const proposed = prompt('Name your new deck:', 'New Deck');
-    if (proposed === null) return;
-    const name = proposed.trim();
-    if (!name) { alert('Please enter a deck name.'); return; }
-    try {
-        const items = getSavedDecks();
-        const finalName = uniqueDeckName(name, items);
-        const fresh = { id: newDeckId(), name: finalName, cards: {}, updated: Date.now() };
-        items.push(fresh);
-        putSavedDecks(items);
-        deck = {};
-        activeSavedDeckId = fresh.id;
-        $('deckName').value = finalName;
-        render();
-        renderDeck();
-        renderSavedDecks();
-        autosaveDraft();
-        $('savedDecksModal').classList.remove('open');
-        exitStartupDeckSelection();
-    } catch (err) {
-        alert('Could not create deck: ' + err.message);
-    }
+    if (hasUnsavedDeck() && !confirm('Discard the current unsaved deck changes?')) return;
+    deck = {};
+    activeSavedDeckId = null;
+    $('deckName').value = 'New Deck';
+    render();
+    renderDeck();
+    $('savedDecksModal').classList.remove('open');
+    exitStartupDeckSelection();
 };
 
 function loadSavedDeck(d) {
@@ -409,7 +399,11 @@ function loadSavedDeck(d) {
 $('savedDeckList').onclick = e => { const button = e.target.closest('[data-saved-action]'); if (!button)
     return; const id = button.closest('[data-save-id]')?.dataset.saveId; const items = getSavedDecks(), i = items.findIndex(d => d.id === id); if (i < 0)
     return; const d = items[i]; switch (button.dataset.savedAction) {
+    case 'overwrite':
+        showSaveConflict(d.name, d);
+        break;
     case 'load':
+        if (hasUnsavedDeck() && !confirm('Discard the current unsaved deck changes?')) return;
         loadSavedDeck(d);
         if ($('savedDecksModal').classList.contains('startup-mode')) { $('savedDecksModal').classList.remove('open'); exitStartupDeckSelection(); }
         break;
@@ -431,8 +425,11 @@ $('savedDeckList').onclick = e => { const button = e.target.closest('[data-saved
         break;
     }
 } };
-$('savedDecksModal').addEventListener('click', e => { if (e.target === $('savedDecksModal'))
-    $('savedDecksModal').classList.remove('open'); exitStartupDeckSelection(); });
+$('savedDecksModal').addEventListener('click', e => {
+    if (e.target !== $('savedDecksModal') || $('savedDecksModal').classList.contains('startup-mode')) return;
+    $('savedDecksModal').classList.remove('open');
+    exitStartupDeckSelection();
+});
 $('clear').onclick = () => $('clearConfirmModal').classList.add('open');
 
 // #endregion
@@ -447,13 +444,16 @@ $('cancelClear').onclick = closeClearDialog;
 $('confirmClear').onclick = () => { deck = {}; activeSavedDeckId = null; $('deckName').value = 'New Deck'; render(); renderDeck(); renderSavedDecks(); autosaveDraft(); closeClearDialog(); };
 $('clearConfirmModal').addEventListener('click', e => { if (e.target === $('clearConfirmModal'))
     closeClearDialog(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') {
-    $('savedDecksModal').classList.remove('open');
-    closeClearDialog();
-    closeRenameDeckDialog();
-    closeSaveConflict();
-} });
-
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if ($('saveConflictModal').classList.contains('open')) closeSaveConflict();
+    else if ($('renameDeckModal').classList.contains('open')) closeRenameDeckDialog();
+    else if ($('clearConfirmModal').classList.contains('open')) closeClearDialog();
+    else if (!$('savedDecksModal').classList.contains('startup-mode')) {
+        $('savedDecksModal').classList.remove('open');
+        exitStartupDeckSelection();
+    }
+});
 
 // #endregion
 

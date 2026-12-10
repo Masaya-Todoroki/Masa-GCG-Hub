@@ -273,10 +273,12 @@ header.shared-site-header:has(.deck-header-count) .promo-home-nav .tab-btn:hover
   --deck-popup-muted: #506b88;
   --deck-popup-overlay: rgba(14,29,49,.64);
   --deck-popup-layer: 20000;
+  --deck-popup-rename-layer: 20010;
+  --deck-popup-confirm-layer: 20020;
 }
 /* Keep management dialogs above the header, including on short screens. */
 .modal:not(#modal) {
-  z-index: var(--deck-popup-layer) !important;
+  z-index: var(--deck-popup-active-layer, var(--deck-popup-layer)) !important;
   background: var(--deck-popup-overlay);
   box-sizing: border-box;
   max-height: 100dvh;
@@ -346,3 +348,7 @@ header.shared-site-header:has(.deck-header-count) .promo-home-nav .tab-btn:hover
 #savedDecksModal .saved-deck-row .saved-deck-current {
   color: #83b6ff;
 }
+
+/* Nested deck management dialogs must sit above the saved deck list. */
+#renameDeckModal { --deck-popup-active-layer: var(--deck-popup-rename-layer); }
+#saveConflictModal, #clearConfirmModal, #findDeckConfirmModal { --deck-popup-active-layer: var(--deck-popup-confirm-layer); }
