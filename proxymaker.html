@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxy Maker | Masa's GCG Hub</title>
+<link rel="stylesheet" href="css/pages/proxy-maker.css?v=3">
+<link rel="stylesheet" href="css/shared-header.css">
+<script defer src="js/proxy-maker.js?v=4"></script>
+</head>
+<body>
+<script src="js/shared-header.js"></script>
+<main class="proxy-main">
+  <div class="proxy-heading">
+    <div><a class="back" href="index.html#tools">‹ Tools</a><h1>Proxy Maker</h1></div>
+    <p>Unofficial cards for casual playtesting only.</p><a class="mobile-preview-link" href="#printLayout">View print layout ↓</a>
+  </div>
+  <div class="workspace">
+    <section class="panel browser-panel" aria-labelledby="browserTitle">
+      <div class="panel-heading"><h2 id="browserTitle">Choose cards</h2><button id="importOpen" type="button">Import deck list</button></div>
+      <div class="filters">
+        <label class="search-label">Search<input id="search" type="search" placeholder="Card name or code" autocomplete="off"></label>
+        <label>Set<select id="set"><option value="">All sets</option></select></label>
+        <label>Colour<select id="colour"><option value="">All colours</option></select></label>
+        <label>Type<select id="type"><option value="">All types</option></select></label>
+      </div>
+      <div class="browser-summary"><span id="catalogueStatus" role="status">Loading card database…</span><label class="check"><input id="selectedOnly" type="checkbox"> Selected only</label></div>
+      <div id="cardGrid" class="card-grid" aria-label="Card catalogue"></div>
+      <div class="more-wrap"><button id="more" hidden type="button">Show more cards</button></div>
+    </section>
+    <section id="printLayout" class="panel output-panel" aria-labelledby="outputTitle">
+      <div class="panel-heading"><h2 id="outputTitle">Print layout</h2><span id="totals" class="total">0 cards · 0 pages</span></div>
+      <div class="settings">
+        <label>Paper size<select id="paper"></select></label>
+        <label>Orientation<select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+        <label>Margins (mm)<input id="margin" type="number" min="0" max="25" step="0.5" inputmode="decimal"></label>
+        <label>Card spacing (mm)<input id="gap" type="number" min="0" max="10" step="0.5" inputmode="decimal"></label>
+      </div>
+      <div class="print-info"><span id="capacity"></span><label class="check"><input id="guides" type="checkbox"> Cutting guides</label></div>
+      <details id="selectionDetails" class="selection"><summary><span id="selectionSummary">Selected cards (0)</span></summary><div id="selectionList"></div><button id="clear" class="clear-btn" type="button" disabled>Clear selection</button></details>
+      <div class="preview-area">
+        <div class="preview-nav"><button id="prev" type="button" aria-label="Previous page">‹</button><span id="pageLabel">Page 0 of 0</span><button id="next" type="button" aria-label="Next page">›</button></div>
+        <div id="paperPreview" class="paper" aria-label="Print preview"></div>
+      </div>
+      <div class="export-actions"><button id="exportPage" class="primary" type="button" disabled>Export page PNG</button><button id="exportAll" type="button" disabled>Export all (ZIP)</button></div>
+      <p class="print-note">63 × 88 mm cards · 300 DPI PNG. Print at actual size (100%), not “fit to page”. Check a test print before cutting.</p>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<footer>Masa’s GCG Hub · Unofficial Gundam Card Game fan resource · Not affiliated with Bandai</footer>
+<dialog id="importDialog">
+  <form id="importForm">
+    <div class="panel-heading"><h2>Import deck list</h2><button id="importClose" type="button" aria-label="Close">×</button></div>
+    <p>Paste card codes and quantities, one per line (e.g. 4x ST01-001). Existing selections will be kept.</p>
+    <label>Deck list<textarea id="deckText" rows="9" placeholder="4x ST01-001&#10;3 GD01-001&#10;GD01-002 x2" required></textarea></label>
+    <p id="importStatus" class="message" role="status"></p>
+    <div class="dialog-actions"><button id="importCancel" type="button">Cancel</button><button class="primary" type="submit">Add cards</button></div>
+  </form>
+</dialog>
+<dialog id="artDialog"><div class="panel-heading"><h2 id="artTitle">Choose artwork</h2><button id="artClose" type="button" aria-label="Close">×</button></div><div id="artOptions" class="art-options"></div><p id="artStatus" class="message" role="status"></p></dialog>
+</body>
+</html>
