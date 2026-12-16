@@ -229,6 +229,7 @@ const PROXY_CONFIG = {
     $('pageLabel').textContent='Page '+(l.pages?state.page+1:0)+' of '+l.pages;
     $('prev').disabled=state.page<=0||state.exporting;
     $('next').disabled=state.page>=l.pages-1||state.exporting;
+    $('printAll').disabled=!l.pages||state.exporting;
     $('exportPage').disabled=!l.pages||state.exporting;
     $('exportAll').disabled=!l.pages||state.exporting;
     $('importOpen').disabled=!state.cards.length||state.exporting;
@@ -361,6 +362,67 @@ const PROXY_CONFIG = {
       renderCatalogue();renderLayout();
     }
   }
+  /* Build every print page using the same physical card slots as PNG export.
+     Original artwork is retained at source resolution, avoiding a second rasterisation. */
+  async function buildPrintSheets(l,cache,onProgress=()=>{}){
+    const sheets=el('div','proxy-print-sheets');
+    sheets.setAttribute('aria-hidden','true');
+    for(let page=0;page<l.pages;page++){
+      onProgress(page);
+      const sheet=el('section','proxy-print-sheet');
+      // A tiny tolerance prevents fractional CSS-to-printer rounding adding blank pages.
+      // Card positions themselves are unchanged and remain exact millimetre values.
+      Object.assign(sheet.style,{width:l.w+'mm',height:(l.h-.2)+'mm'});
+      const cards=l.cards.slice(page*l.capacity,(page+1)*l.capacity);
+      for(let i=0;i<cards.length;i++){
+        const {card,kind}=cards[i],key=artKey(card.id,kind);
+        if(!cache.has(key))cache.set(key,loadImage(artPaths(card,kind)));
+        let img;
+        try{img=(await cache.get(key)).cloneNode(false);if(img.decode)await img.decode();}
+        catch{throw Error('Cannot print: '+card.id+' ('+artLabel(kind)+') image unavailable. Remove it or check the card files.');}
+        img.alt=card.id;
+        const [x,y]=slot(l,i),wrap=el('div','proxy-print-card'+(l.guides?' guide':''));
+        Object.assign(wrap.style,{left:x+'mm',top:y+'mm',width:l.cw+'mm',height:l.ch+'mm'});
+        if(l.guides){wrap.style.outlineWidth=C.GUIDE_WIDTH_MM+'mm';wrap.style.outlineOffset=-C.GUIDE_WIDTH_MM+'mm';}
+        wrap.append(img);sheet.append(wrap);
+      }
+      sheets.append(sheet);
+    }
+    return sheets;
+  }
+  let printCleanup=null;
+  async function printAllSheets(){
+    if(state.exporting)return;
+    const l=layout();if(!l.pages)return;
+    if(printCleanup)printCleanup();
+    state.exporting=true;renderCatalogue();renderLayout();
+    for(const id of ['paper','orientation','margin','gap','guides'])$(id).disabled=true;
+    try{
+      const sheets=await buildPrintSheets(l,new Map(),page=>message('Preparing print page '+(page+1)+' of '+l.pages+'…'));
+      const style=el('style');
+      style.textContent='@page { size: '+l.w+'mm '+l.h+'mm; margin: 0; }';
+      document.head.append(style);document.body.append(sheets);
+      document.documentElement.classList.add('proxy-print-active');
+      document.body.classList.add('proxy-print-active');
+      const cleanup=()=>{
+        sheets.remove();style.remove();
+        document.documentElement.classList.remove('proxy-print-active');
+        document.body.classList.remove('proxy-print-active');
+        window.removeEventListener('afterprint',cleanup);
+        if(printCleanup===cleanup)printCleanup=null;
+      };
+      printCleanup=cleanup;
+      window.addEventListener('afterprint',cleanup,{once:true});
+      // Wait for image decoding and browser style/layout updates before the print dialog.
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      message('Print dialog ready. Select actual size (100%) and the matching paper size.');
+      window.print();
+    }catch(err){if(printCleanup)printCleanup();message(err.message||'Printing failed.',true);}
+    finally{
+      state.exporting=false;for(const id of ['paper','orientation','margin','gap','guides'])$(id).disabled=false;
+      renderCatalogue();renderLayout();
+    }
+  }
   // Initialise page controls.
   for(const [name,dimensions] of Object.entries(C.PAPER_SIZES)){
     const opt=el('option','',name+' ('+dimensions.join(' × ')+' mm)');opt.value=name;$('paper').add(opt);
@@ -380,6 +442,7 @@ const PROXY_CONFIG = {
   $('importForm').addEventListener('submit',event=>{event.preventDefault();importText();});
   $('artClose').addEventListener('click',()=>$('artDialog').close());
   $('artDialog').addEventListener('close',()=>state.artToken++);
+  $('printAll').addEventListener('click',printAllSheets);
   $('exportPage').addEventListener('click',()=>exportImages(false));
   $('exportAll').addEventListener('click',()=>exportImages(true));
   renderLayout();loadCards().catch(err=>{$('catalogueStatus').textContent='Could not load card data.';console.error(err);});
