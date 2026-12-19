@@ -83,8 +83,8 @@
         if (!base) {img.hidden=true;img.removeAttribute('src');return;}
         img.hidden=false;
         let ext=0;
-        img.onerror=()=>{if(ext===0){ext++;img.src=base+'.webp';}else{img.hidden=true;}};
-        img.src=base+'.png';
+        img.onerror=()=>{if(ext===0){ext++;img.src=base+'.png';}else{img.hidden=true;}};
+        img.src=base+'.webp';
     }
     // Optional horizontal walking sheet of 128x128 frames: <avatar>_Spritesheet.webp.
     // Sheets are only shown while walking; the normal portrait remains the idle image.
@@ -98,8 +98,7 @@
         walker.spriteToken=(walker.spriteToken||0)+1;
         const token=walker.spriteToken;
         if(!base)return;
-        const probe=new Image();
-        probe.onload=()=>{
+        GCGData.loadAvatarImage(id, '_Spritesheet.webp', probe=>{
             if(token!==walker.spriteToken)return;
             // Each frame is 128x128. Reject malformed sheets and use the idle image.
             if(probe.naturalHeight!==128 || probe.naturalWidth<128 || probe.naturalWidth%128!==0)return;
@@ -107,9 +106,7 @@
             walker.sprite.style.backgroundSize=(walker.spriteFrameCount*100)+'% 100%';
             walker.sprite.style.backgroundImage='url("'+probe.src.replace(/"/g,'%22')+'")';
             walker.spriteReady=true;
-        };
-        probe.onerror=()=>{if(token===walker.spriteToken)walker.spriteReady=false;};
-        probe.src=base+'_Spritesheet.webp';
+        }, ()=>{if(token===walker.spriteToken)walker.spriteReady=false;});
     }
     function updateWalkerVisual(walker,now){
         const walking=walker.spriteReady && Math.abs(walker.velocity)>0.01;

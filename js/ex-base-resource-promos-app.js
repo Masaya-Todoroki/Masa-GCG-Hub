@@ -7,7 +7,7 @@ const promoSets = [
     { title: "Resource Promos", folder: "RP", prefix: "RP" }
 ];
 const root = GCGImages.roots.promos;
-const extensions = GCGImages.formats;
+const extensions = GCGImages.formats.slice(0, 2);
 const BATCH_SIZE = 8;
 const imageCache = new Map();
 const pendingDiscovery = new Map();

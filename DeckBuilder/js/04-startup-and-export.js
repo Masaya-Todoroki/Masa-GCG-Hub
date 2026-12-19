@@ -101,7 +101,7 @@ function setDeckImageProgress(completed, total, label = 'Loading card artwork…
     $('deckImageProgressTrack').setAttribute('aria-valuenow', String(percent));
 }
 const rounded = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
-const loadCardImage = src => new Promise((resolve, reject) => { const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(new Error('Could not load ' + src)); im.src = src; });
+const loadCardImage = src => new Promise((resolve, reject) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => resolve(im); im.onerror = () => reject(new Error('Could not load ' + src)); im.src = src; });
 function drawDeckHistogram(ctx, entries, x, y, label, key) {
     const values = Array.from({ length: 8 }, () => 0);
     for (const [id, n] of entries) {

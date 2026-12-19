@@ -50,7 +50,7 @@ const PROXY_CONFIG = {
     for(const src of paths){
       try {
         const img=await new Promise((resolve,reject)=>{
-          const im=new Image(),timer=setTimeout(()=>{im.onload=im.onerror=null;reject(Error('Image timed out'));},C.IMAGE_TIMEOUT_MS);
+          const im=new Image();im.crossOrigin='anonymous';const timer=setTimeout(()=>{im.onload=im.onerror=null;reject(Error('Image timed out'));},C.IMAGE_TIMEOUT_MS);
           im.onload=()=>{clearTimeout(timer);resolve(im);}; im.onerror=()=>{clearTimeout(timer);reject(Error('Image unavailable'));};
           im.src=src;
         });

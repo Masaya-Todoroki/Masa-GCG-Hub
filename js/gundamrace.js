@@ -164,7 +164,7 @@ async function loadAvatars(){
 // Rotate the supplied road image 90 degrees in the browser. No extra asset required.
 // The source is vertical; the rotated image repeats horizontally and vertically.
 function loadRoad(){
- const road=new Image();
+ const road=new Image();road.crossOrigin='anonymous';
  road.onload=()=>{
   const canvas=document.createElement('canvas');
   canvas.width=road.naturalHeight;canvas.height=road.naturalWidth;
@@ -227,12 +227,17 @@ function sprite(r){
  if(!r.avatar){el.textContent='🤖';el.style.fontSize='45px';return el}
  const base=path(r.avatar);
  // The plain .webp is the idle pose. Do not use the first spritesheet frame as idle.
- const idle=new Image();idle.onload=()=>{r.idleImage=idle.src;if(!running||!r.sheetActive){el.style.backgroundImage=`url("${idle.src}")`;el.style.backgroundSize='contain';el.style.backgroundPosition='center'}};
- idle.onerror=()=>{const png=new Image();png.onload=()=>{r.idleImage=png.src;if(!running||!r.sheetActive){el.style.backgroundImage=`url("${png.src}")`;el.style.backgroundSize='contain';el.style.backgroundPosition='center'}};png.src=base+'.png'};
- idle.src=base+'.webp';
- const sheet=new Image();
- sheet.onload=()=>{if(sheet.naturalHeight!==128||sheet.naturalWidth<128||sheet.naturalWidth%128!==0)return;r.sheet=sheet.src;r.frames=sheet.naturalWidth/128};
- sheet.src=base+'_Spritesheet.webp';
+ const showIdle=idle=>{
+  r.idleImage=idle.src;
+  if(!running||!r.sheetActive){el.style.backgroundImage='url("' + idle.src + '")';el.style.backgroundSize='contain';el.style.backgroundPosition='center'}
+ };
+ GCGData.loadAvatarImage(r.avatar,'.webp',showIdle,()=>{
+  GCGData.loadAvatarImage(r.avatar,'.png',showIdle);
+ });
+ GCGData.loadAvatarImage(r.avatar,'_Spritesheet.webp',sheet=>{
+  if(sheet.naturalHeight!==128||sheet.naturalWidth<128||sheet.naturalWidth%128!==0)return;
+  r.sheet=sheet.src;r.frames=sheet.naturalWidth/128;
+ });
  return el;
 }
 function animateRunner(r,now){

@@ -344,6 +344,21 @@ const saveImageLink = document.getElementById('saveFullscreenImage');
 if (saveImageLink) {
     const updateSaveLink = () => { saveImageLink.href = image.currentSrc || image.src; };
     image.addEventListener('load', updateSaveLink);
+    saveImageLink.addEventListener('click', async event => {
+        const src=image.currentSrc || image.src;
+        if (!src || new URL(src,location.href).origin===location.origin) return;
+        event.preventDefault();
+        try {
+            const response=await fetch(src);
+            if (!response.ok) throw Error('Image unavailable');
+            const blob=await response.blob(), objectUrl=URL.createObjectURL(blob);
+            const link=document.createElement('a');
+            link.href=objectUrl;
+            link.download=decodeURIComponent(new URL(src).pathname.split('/').pop());
+            link.click();
+            setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+        } catch (error) { console.error('Could not save image',error); }
+    });
     updateSaveLink();
 }
 

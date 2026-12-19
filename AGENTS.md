@@ -6,7 +6,7 @@
 - Keep changes focused. Avoid unnecessary dependencies, new build steps and major architectural changes.
 - Centralise frequently edited settings, URLs, limits, variables and feature toggles in clearly labelled configuration sections. Reuse shared configuration files across pages. Keep feature-specific settings with their feature.
 - Always put owner-editable settings at the very top of each .js and .css file, after required directives, imports or a header comment. Use a clearly labelled configuration block in JavaScript and a labelled :root block of custom properties in CSS. Group related values and explain units, allowed values and scope. Follow DeckBuilder/css/00-layout-settings.css as an example.
-- Define each shared setting once at the top of its shared source. Reuse existing helpers before adding equivalent logic. Keep data/sets.csv authoritative. Keep runtime state, derived values and contextual overrides where needed. Preserve CSS cascade and responsive behaviour when moving defaults.
+- Define each shared setting once at the top of its shared source. Reuse existing helpers before adding equivalent logic. Keep the uploader Data/sets.csv authoritative when R2 data is enabled. Keep runtime state, derived values and contextual overrides where needed. Preserve CSS cascade and responsive behaviour when moving defaults.
 - Prefer references over hardcoded values. Look for an existing configuration, data field, helper or CSS custom property first. Derive values from authoritative data where possible. When several tools need the same value or behaviour, share one definition and reference it from each consumer.
 - For asset paths, use shared roots and path helpers that work from both root and nested pages. Derive set folders and filenames from set codes, card IDs and artwork types. Avoid scattered checks for individual sets or cards. Verify existing exceptions before replacing them and document any necessary overrides in one configuration section.
 - Preserve existing card images, JSON, CSV files and other assets. Avoid bulk regeneration, renaming or reformatting unrelated files.
@@ -30,9 +30,9 @@
 
 ## Card sets
 
-- data/sets.csv is the source of truth for availability. Add one unique row per set with two uppercase letters followed by at least two digits. Preserve the header and supply Y or N for every feature independently. A malformed row can prevent the entire file from loading.
+- ImageUploader/Data/sets.csv is the source of truth for availability when R2 data is enabled. The repository copy supports rollback. Add one unique row per set with two uppercase letters followed by at least two digits. Preserve the header and supply Y or N for every feature independently. A malformed row can prevent the entire file from loading.
 - Load js/set-config.js before consumers. Use await window.GCGSets.enabled(column) with the exact feature name instead of duplicating set lists. Preserve valid URL selections and the newest enabled GD fallback in reveal viewers.
-- Check DeckBuilder/Data/<SET>.json, DeckBuilder/Cards/<SET>/ and relevant images/ and pairing data before enabling a feature. Preserve card IDs, variant suffixes, file extensions and fallback paths. Asset presence alone does not enable a set.
+- Check ImageUploader/Data/cards/<SET>.json, Images/cards/<SET>/ and relevant alternate artwork and pairing data before enabling a feature. Preserve card IDs, variant suffixes, file extensions and fallback paths. Asset presence alone does not enable a set.
 
 ## Local verification
 

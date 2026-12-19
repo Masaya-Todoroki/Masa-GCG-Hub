@@ -1,0 +1,15 @@
+# R2 image assets. Website branding remains in Git.
+/DeckBuilder/Cards/
+/Cards/
+/images/**/*.webp
+/images/**/*.png
+/images/**/*.jpg
+/images/**/*.jpeg
+/images/**/*.gif
+/images/**/*.avif
+/images/**/*.svg
+/images/**/*.ico
+!/images/Branding/
+!/images/Branding/**
+# Local upload credentials must never be committed.
+r2-credentials.txt
