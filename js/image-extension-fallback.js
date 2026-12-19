@@ -1,21 +1,15 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/image-extension-fallback.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
 // Resolve image extensions automatically, preferring WebP when available.
 // A failed candidate is tried with other formats before existing fallback handlers run.
 (() => {
-    const extensions = ["webp", "png", "jpg", "jpeg", "avif", "gif"];
+    const extensions = GCGImages.formats;
+    const filePattern = new RegExp('^(.*)\\.(' + extensions.join('|') + ')([?#].*)?$', 'i');
     const attempts = new WeakMap();
     document.addEventListener("error", (event) => {
         const img = event.target;
         if (!(img instanceof HTMLImageElement))
             return;
         const current = img.getAttribute("src") || "";
-        const match = current.match(/^(.*)\.(webp|png|jpe?g|avif|gif)([?#].*)?$/i);
+        const match = current.match(filePattern);
         if (!match)
             return;
         const stem = match[1];

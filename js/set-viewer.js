@@ -1,20 +1,14 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/gdaasp-app.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
-/* ============================================
-   SET CONFIGURATION — edit this list for new sets
-   ============================================ */
-// Set availability is controlled by data/sets.csv.
+// VIEWER SETTINGS — feature names match data/sets.csv.
+const maxScale = 12;
+const feature = document.body.dataset.viewer;
+const alternate = feature === 'AASP';
+const titleSuffix = alternate ? ' AA/SP Reveal List' : ' Reveal List';
 const viewer = document.getElementById("viewer");
 const image = document.getElementById("revealImage");
 const toolbar = document.getElementById("toolbar");
 async function initializeSetViewer() {
     try {
-        const codes = await window.GCGSets.enabled("AASP");
+        const codes = await window.GCGSets.enabled(feature);
         if (!codes.length) {
             const note = document.createElement("span");
             note.textContent = "No sets enabled.";
@@ -34,9 +28,9 @@ async function initializeSetViewer() {
             if (code === set) button.classList.add("current");
             toolbar.appendChild(button);
         }
-        image.src = `/images/${set}/${set}_AASPReveal.webp`;
-        image.alt = `${set} AA/SP Reveal List`;
-        document.title = `${set} AA/SP Reveal List`;
+        image.src = GCGImages.reveal(set, feature);
+        image.alt = set + titleSuffix;
+        document.title = set + titleSuffix;
         if (image.complete && image.naturalWidth) requestAnimationFrame(fitImage);
     } catch (error) {
         console.error(error);
@@ -53,7 +47,6 @@ let scale = 1;
 let x = 0;
 let y = 0;
 let minScale = 1;
-const maxScale = 12;
 let pointers = new Map();
 let lastPointerX = 0;
 let lastPointerY = 0;
@@ -145,7 +138,7 @@ viewer.addEventListener("wheel", function (event) {
    ========================= */
 viewer.addEventListener("pointerdown", function (event) {
     // Let the browser handle right-click and its image context menu.
-    if (event.pointerType === "mouse" && event.button !== 0)
+    if (alternate && event.pointerType === "mouse" && event.button !== 0)
         return;
     viewer.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, {

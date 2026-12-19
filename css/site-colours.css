@@ -1,0 +1,8 @@
+/* SITE COLOURS — homepage, bracket, reveal, pairing and promo pages. */
+:root {
+    --gcg-primary: #245c87;
+    --gcg-accent: #3d8cc5;
+    --gcg-outline: #91bfe4;
+    --gcg-page-background: #eef7ff;
+    --gcg-text: #153451;
+}

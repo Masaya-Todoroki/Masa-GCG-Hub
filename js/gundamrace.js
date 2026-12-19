@@ -1,4 +1,14 @@
 'use strict';
+// Scenery settings, in fallback order.
+const BACKGROUND_NUMBERS = [1, 2, 3];
+const BACKGROUND_FOLDERS = [
+ GCGImages.roots.race+'/background/',
+ GCGImages.roots.race+'/'
+];
+const BACKGROUND_EXTENSIONS = ['webp', 'png', 'jpg', 'jpeg'];
+const ICON_EXTENSIONS = ['webp', 'png', 'svg', 'jpg', 'jpeg'];
+
+
 // =============================================================
 // GAMEPLAY SETTINGS — edit game behaviour here.
 // Visual sizes and proportions are in css/gundamrace.css.
@@ -132,23 +142,22 @@ function updateRaceProgress(value) {
 // Resolve the transparent branding icon regardless of its image extension.
 function loadProgressIcon() {
     const icon = $('raceProgressIcon');
-    const extensions = ['webp', 'png', 'svg', 'jpg', 'jpeg'];
+    const extensions = ICON_EXTENSIONS;
     let index = 0;
     icon.onerror = () => {
         index++;
         if (index < extensions.length) {
-            icon.src = `images/Branding/GCG_Icon.${extensions[index]}`;
+            icon.src = `${GCGImages.roots.branding}/GCG_Icon.${extensions[index]}`;
         } else {
             icon.style.display = 'none';
         }
     };
 }
 const safe=s=>String(s);
-const path=id=>{const [cat,file]=id.split('/');return 'images/Avatars/'+cat+'/'+encodeURIComponent(file)};
+const path = GCGData.avatarUrl;
 async function loadAvatars(){
- try{const r=await fetch('data/Avatars.csv',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
- const lines=(await r.text()).replace(/^\uFEFF/,'').trim().split(/\r?\n/),headers=lines.shift().split(',').map(x=>x.trim());
- for(const row of lines){const cells=row.split(',');for(const cat of ['Pilots','Units']){const value=cells[headers.indexOf(cat)]?.trim();if(value&&/^[a-z0-9_ ()-]+$/i.test(value))avatars.push(cat+'/'+value)}}
+ try{
+ avatars.push(...await GCGData.avatars());
  $('status').textContent=avatars.length+' avatars loaded';syncAvatarAssignments();
  }catch(e){$('status').textContent='Avatar list unavailable';$('message').textContent='Could not load data/Avatars.csv. Put gundamrace.html at your website root and open via a web server (not file://).';}
 }
@@ -169,16 +178,10 @@ function loadRoad(){
   track.style.setProperty('--road-tile-height',`${canvas.height}px`);
  };
  road.onerror=()=>console.warn('Road image missing: images/gundamrace-assets/Seamless_Road.webp');
- road.src='images/gundamrace-assets/Seamless_Road.webp';
+ road.src=GCGImages.roots.race+'/Seamless_Road.webp';
 }
 loadRoad();
 // Load scenery ahead of time so a new race doesn't wait on a background download.
-const BACKGROUND_NUMBERS = [1, 2, 3];
-const BACKGROUND_FOLDERS = [
- 'images/gundamrace-assets/background/',
- 'images/gundamrace-assets/'
-];
-const BACKGROUND_EXTENSIONS = ['webp', 'png', 'jpg', 'jpeg'];
 const backgroundCache = new Map();
 let currentBackground = 0;
 function loadBackground(number) {
@@ -204,7 +207,7 @@ function preloadScenery() {
  BACKGROUND_NUMBERS.forEach(loadBackground);
  // The road texture is decoded by loadRoad(); warm the fence cache too.
  const fence = new Image();
- fence.src = 'images/gundamrace-assets/Fence.webp';
+ fence.src = GCGImages.roots.race+'/Fence.webp';
 }
 function randomBackground() {
  const options = BACKGROUND_NUMBERS.filter(number => number !== currentBackground);
@@ -883,5 +886,3 @@ if(GAME_SETTINGS.debugMode){
  }
  window.addEventListener('pagehide',()=>{if(debugWindow&&!debugWindow.closed)debugWindow.close();});
 }
-
-

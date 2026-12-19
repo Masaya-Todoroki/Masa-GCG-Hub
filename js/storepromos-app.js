@@ -1,10 +1,3 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/storepromos-app.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
 /*
 ============================================
 ONLY EDIT THIS LIST WHEN ADDING NEW SEASONS
@@ -25,7 +18,7 @@ SETTINGS
 ============================================
 */
 const cardsPerSeason = 8;
-const imageRoot = "images/store-promos";
+const imageRoot = GCGImages.roots.store;
 let selectedSeason = seasons[0];
 let selectedType = "participation";
 /*

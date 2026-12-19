@@ -6,6 +6,8 @@
    order; this cleanup preserves existing runtime behaviour.
    ===================================================================== */
 (() => {
+    // Carousel step in pixels.
+    const scrollStep = 320;
     const nav = document.querySelector('.hub-header');
     const menu = document.querySelector('.header-menu');
     menu?.addEventListener('click', () => {
@@ -24,7 +26,7 @@
     document.querySelectorAll('[data-go-tab]').forEach(el => el.addEventListener('click', () => activate(el.dataset.goTab)));
     document.querySelector('.hero-explore')?.addEventListener('click', () => document.querySelector('.set-explorer-scroll')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     const scroller = document.querySelector('#set-explorer-scroll');
-    const scrollByAmount = direction => scroller?.scrollBy({ left: direction * 320, behavior: 'smooth' });
+    const scrollByAmount = direction => scroller?.scrollBy({ left: direction * scrollStep, behavior: 'smooth' });
     document.querySelector('.carousel-arrow-left')?.addEventListener('click', () => scrollByAmount(-1));
     document.querySelector('.carousel-arrow-right')?.addEventListener('click', () => scrollByAmount(1));
 })();

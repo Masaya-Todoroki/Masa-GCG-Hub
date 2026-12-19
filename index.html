@@ -1,25 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
+<script src="js/site-config.js"></script>
+<script src="js/image-config.js"></script>
+<script src="js/card-data.js"></script>
   <!-- GCG PAGE SETTINGS: Update page title, navigation URLs, and content below. Shared visual settings: css/pages/*.css; page behaviour: js/*.js. -->
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>
    Masaya - GCG Hub
   </title>
-  <link href="images/Branding/favicon.png" rel="icon" type="image/png"/>
+  <link data-gcg-icon="favicon" rel="icon" type="image/png"/>
   <style>
    .tabs [hidden]{display:none!important}.streams-nav{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
   </style>
-  <link href="css/pages/home.css" rel="stylesheet"/>
+  <link href="css/site-colours.css" rel="stylesheet"/>
+<link href="css/pages/site-foundation.css" rel="stylesheet"/>
+<link href="css/pages/home.css?v=shared1" rel="stylesheet"/>
   <link href="css/shared-header.css" rel="stylesheet"/>
  </head>
  <body>
-  <a aria-label="Admin Mode — open admin dashboard" class="gcg-admin-indicator" hidden="" href="admin.html" id="gcg-admin-indicator">
+  <a aria-label="Admin Mode — open admin dashboard" class="gcg-admin-indicator" hidden="" href="admin.html" data-gcg-page="admin" id="gcg-admin-indicator">
    Admin Mode
   </a>
   <div class="container">
-   <script src="js/shared-header.js">
+   <script src="js/shared-header.js?v=shared1">
    </script>
    <div aria-hidden="true" class="blueprint-decor decor-left">
    </div>
@@ -62,7 +67,7 @@
      <div class="promo-grid">
       <a class="promo-card" href="storepromos.html">
        <span class="promo-symbol">
-        <img alt="" class="store-promo-icon-image" loading="lazy" src="images/Branding/storepromoicon.png"/>
+        <img alt="" class="store-promo-icon-image" loading="lazy" data-gcg-icon="store"/>
        </span>
        <span class="promo-copy">
         <small>
@@ -81,7 +86,7 @@
       </a>
       <a class="promo-card" href="ex-base-resource-promos.html">
        <span class="promo-symbol">
-        <img alt="" class="home-custom-icon-image" loading="lazy" src="images/Branding/resourcepromoicon.png"/>
+        <img alt="" class="home-custom-icon-image" loading="lazy" data-gcg-icon="resource"/>
        </span>
        <span class="promo-copy">
         <small>
@@ -321,7 +326,7 @@
      </a>
      <a class="promo-card secondary-card" href="bracketoverview.html">
       <span aria-hidden="true" class="promo-symbol">
-       <img alt="" class="home-custom-icon-image" loading="lazy" src="images/Branding/bracketicon.png"/>
+       <img alt="" class="home-custom-icon-image" loading="lazy" data-gcg-icon="bracket"/>
       </span>
       <span class="promo-copy">
        <small>
@@ -340,7 +345,7 @@
      </a>
      <a class="promo-card secondary-card" href="GCG-AAPairings.html">
       <span aria-hidden="true" class="promo-symbol">
-       <img alt="" class="home-custom-icon-image" loading="lazy" src="images/Branding/aapairingsicon.png"/>
+       <img alt="" class="home-custom-icon-image" loading="lazy" data-gcg-icon="pairings"/>
       </span>
       <span class="promo-copy">
        <small>
@@ -430,7 +435,7 @@
    </footer>
   </div>
   <!-- Cloudflare Web Analytics -->
-  <script src="js/image-extension-fallback.js">
+  <script src="js/image-extension-fallback.js?v=shared1">
   </script>
   <script data-cf-beacon='{"token": "21db3789c68b42d09f9d4f6ec60400cf"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js">
   </script>
@@ -441,10 +446,10 @@
   </script>
   <script defer="" src="js/admin-indicator.js">
   </script>
-  <script defer src="js/set-config.js?v=1"></script>
-<script defer="" src="js/index-app.js?v=sets1">
+  <script defer src="js/set-config.js?v=shared1"></script>
+<script defer="" src="js/index-app.js?v=shared1">
   </script>
-  <script defer="" src="js/home-navigation.js">
+  <script defer="" src="js/home-navigation.js?v=shared1">
   </script>
   <script defer="" src="js/home-latest-news.js">
   </script>
@@ -452,7 +457,9 @@
    document.querySelectorAll('.site-brand-image').forEach(img => {
   const markFallback = () => img.closest('.brand-symbol')?.classList.add('image-unavailable');
   img.addEventListener('error', markFallback, { once: true });
-  if (img.complete && img.naturalWidth === 0) markFallback();
+  img.addEventListener('load', () => img.closest('.brand-symbol')?.classList.remove('image-unavailable'));
+  // Shared icons receive their URL at DOMContentLoaded.
+  if (img.currentSrc && img.complete && img.naturalWidth === 0) markFallback();
 });
   </script>
   <script defer="" src="js/home-tab-deeplinks.js">

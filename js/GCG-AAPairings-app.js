@@ -39,7 +39,7 @@ pageTitle.addEventListener("pointerdown", event => {
         titleHoldTriggered = true;
         toggleHiddenSets();
         cancelTitleHold();
-    }, 3000);
+    }, GCGSite.holdMs);
 });
 pageTitle.addEventListener("pointermove", event => {
     if (titleHoldStart && Math.hypot(event.clientX - titleHoldStart.x, event.clientY - titleHoldStart.y) > 12) {

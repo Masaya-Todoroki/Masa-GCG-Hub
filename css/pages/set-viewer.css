@@ -1,19 +1,20 @@
+/* EDITABLE DEFAULTS — css/pages/set-viewer.css | Responsive overrides stay with their media queries. */
+:root {
+    --ink: #153351;
+    --blue: #337cb4;
+}
+:root { --showcase-footer-space: 48px;
+}
+
 /* =====================================================================
-   MASA'S GCG HUB — SET REVEALS
+   MASA'S GCG HUB — SHARED SET VIEWER
    EDITABLE SETTINGS (shared across this stylesheet)
    Set design tokens here for future new rules. Existing legacy declarations
    below are retained in their original order to avoid visual regressions.
    ===================================================================== */
 
-:root {
-    --gcg-primary: #245c87;
-    --gcg-accent: #3d8cc5;
-    --gcg-outline: #91bfe4;
-    --gcg-page-background: #eef7ff;
-    --gcg-text: #153451;
-}
 /* =====================================================================
-   SOURCE: css/gdreveals.css
+   Viewer controls
    ===================================================================== */
 
 html,
@@ -50,7 +51,7 @@ html,
 .toolbar.hidden {
     opacity: 0;
     transform: translateY(-100%);
-    pointer-events: none;
+    pointer-events: var(--viewer-pointer, auto);
 }
 /* =========================
            Buttons
@@ -112,7 +113,7 @@ html,
     transform-origin: 0 0;
     user-select: none;
     -webkit-user-drag: none;
-    pointer-events: none;
+    pointer-events: var(--viewer-pointer, auto);
 }
 /* =========================
            Mobile
@@ -139,10 +140,6 @@ html,
    ===================================================================== */
 /* Shared GCG image showcase redesign, preserving existing viewer transforms and JS. */
 
-:root {
-    --ink: #153351;
-    --blue: #337cb4;
-}
 
 html,body {
     margin: 0!important;
@@ -185,7 +182,6 @@ body {
     max-height: 64px;
     object-fit: contain;
 }
-
 
 
 .showcase-home {
@@ -356,7 +352,6 @@ body {
         width: 115px;
     }
 
-    
 
     .showcase-home {
         min-width: 78px;
@@ -487,7 +482,6 @@ body.viewer-fullscreen .viewer-floating-exit {
 }
 
 /* Viewer fixes: reserve the complete footer area, including responsive height. */
-:root { --showcase-footer-space: 48px; }
 .image-viewer { bottom: var(--showcase-footer-space) !important; }
 body.viewer-fullscreen .image-viewer { top: 0 !important; bottom: 0 !important; }
 body.viewer-fullscreen .reveal-image { pointer-events: auto !important; }
@@ -519,3 +513,5 @@ body.viewer-fullscreen .viewer-floating-exit {
   min-width: 154px;
   box-sizing: border-box;
 }
+
+body[data-viewer="Reveals"] { --viewer-pointer: none; }

@@ -1,8 +1,4 @@
-/* =====================================================================
-   MASA'S GCG HUB — DECK BUILDER SLATE-BLUE THEME v2
-   EDITABLE DESIGN SETTINGS: change values here, not across other files.
-   This file loads LAST; all existing JS, drawer gestures and layout remain.
-   ===================================================================== */
+/* EDITABLE DEFAULTS — css/gcg-theme.css | Responsive overrides stay with their media queries. */
 :root {
   --deck-quantity-badge-bg: #c5e4ff;
   --deck-quantity-badge-text: #102b4c;
@@ -31,6 +27,42 @@
   --hub-grid-opacity: .36;
   --hub-metal: linear-gradient(180deg,#66b5f4 0%,#2588dc 42%,#0755a6 100%);
   --hub-metal-hover: linear-gradient(180deg,#84c7ff 0%,#389be8 42%,#0866c0 100%);
+}
+:root {
+  --deck-v2-page: #9dafc5;
+  --deck-v2-panel: #d5e0ed;
+  --deck-v2-panel-raised: #e5edf5;
+  --deck-v2-card: #dfe8f2;
+  --deck-v2-border: #819dbb;
+  --deck-v2-ink: #193450;
+  --deck-v2-muted: #4c6682;
+  --deck-v2-header-subtitle: #344f6b;
+}
+:root {
+  --deck-home-tab-background: #b8e5ff;
+  --deck-home-tab-text: #14233e;
+  --deck-home-tab-slant: 18px;
+  --deck-home-tab-min-width: 126px;
+}
+:root {
+  --deck-popup-bg: #d8e3ef;
+  --deck-popup-panel: #eaf1f8;
+  --deck-popup-input: #f3f7fb;
+  --deck-popup-border: #8faac7;
+  --deck-popup-text: #193450;
+  --deck-popup-muted: #506b88;
+  --deck-popup-overlay: rgba(14,29,49,.64);
+  --deck-popup-layer: 20000;
+  --deck-popup-rename-layer: 20010;
+  --deck-popup-confirm-layer: 20020;
+}
+
+/* =====================================================================
+   MASA'S GCG HUB — DECK BUILDER SLATE-BLUE THEME v2
+   EDITABLE DESIGN SETTINGS: change values here, not across other files.
+   This file loads LAST; all existing JS, drawer gestures and layout remain.
+   ===================================================================== */
+:root {
   color-scheme: light;
   font-family: Inter, system-ui, Arial, sans-serif;
   color: var(--hub-text);
@@ -120,16 +152,6 @@ main {background:transparent;}
    All drawer transforms, heights, pointer/touch handling and JS are
    deliberately left to the existing Deck Builder implementation.
    =============================================================== */
-:root {
-  --deck-v2-page: #9dafc5;
-  --deck-v2-panel: #d5e0ed;
-  --deck-v2-panel-raised: #e5edf5;
-  --deck-v2-card: #dfe8f2;
-  --deck-v2-border: #819dbb;
-  --deck-v2-ink: #193450;
-  --deck-v2-muted: #4c6682;
-  --deck-v2-header-subtitle: #344f6b;
-}
 html, body { background-color: var(--deck-v2-page); color:var(--deck-v2-ink); }
 body { background-image:linear-gradient(rgba(35,73,116,.038) 1px,transparent 1px),linear-gradient(90deg,rgba(35,73,116,.038) 1px,transparent 1px); }
 /* Header: shared component handles height, logo size, alignment and nav. */
@@ -236,12 +258,6 @@ body > header.shared-site-header .promo-home-nav { margin-left:0 !important; }
    The shared header renders .deck-header-count only on DeckBuilder.
    Edit these values to adjust the Home tab without changing other pages.
    ===================================================================== */
-:root {
-  --deck-home-tab-background: #b8e5ff;
-  --deck-home-tab-text: #14233e;
-  --deck-home-tab-slant: 18px;
-  --deck-home-tab-min-width: 126px;
-}
 header.shared-site-header:has(.deck-header-count) .promo-home-nav .tab-btn {
   display: inline-flex !important;
   align-items: center !important;
@@ -264,19 +280,9 @@ header.shared-site-header:has(.deck-header-count) .promo-home-nav .tab-btn:hover
    Do not apply this z-index to #modal (card inspector): it has
    special deck-drawer stacking behaviour.
    =============================================================== */
-:root {
-  --deck-popup-bg: #d8e3ef;
-  --deck-popup-panel: #eaf1f8;
-  --deck-popup-input: #f3f7fb;
-  --deck-popup-border: #8faac7;
-  --deck-popup-text: #193450;
-  --deck-popup-muted: #506b88;
-  --deck-popup-overlay: rgba(14,29,49,.64);
-  --deck-popup-layer: 20000;
-}
 /* Keep management dialogs above the header, including on short screens. */
 .modal:not(#modal) {
-  z-index: var(--deck-popup-layer) !important;
+  z-index: var(--deck-popup-active-layer, var(--deck-popup-layer)) !important;
   background: var(--deck-popup-overlay);
   box-sizing: border-box;
   max-height: 100dvh;
@@ -346,3 +352,7 @@ header.shared-site-header:has(.deck-header-count) .promo-home-nav .tab-btn:hover
 #savedDecksModal .saved-deck-row .saved-deck-current {
   color: #83b6ff;
 }
+
+/* Nested deck management dialogs must sit above the saved deck list. */
+#renameDeckModal { --deck-popup-active-layer: var(--deck-popup-rename-layer); }
+#saveConflictModal, #clearConfirmModal, #findDeckConfirmModal { --deck-popup-active-layer: var(--deck-popup-confirm-layer); }

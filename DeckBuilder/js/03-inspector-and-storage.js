@@ -1,10 +1,16 @@
+
+const INSPECTOR_HISTORY_LIMIT = 100;
+
+
+const DRAFT_KEY = 'gundamDeckAutosaveDraftV1';
+const SAVED_DECKS_KEY = 'gundamDeckSavedCollectionV1';
+
 // #region Card Inspector
 // ============================================================================
 // CARD INSPECTOR
 // ============================================================================
 const inspectorHistory = [];
 let inspectorHistoryIndex = -1;
-const INSPECTOR_HISTORY_LIMIT = 100;
 
 function updateInspectorNavigation() {
     const back = $('inspectorBack');
@@ -60,7 +66,7 @@ function show(id, navigation = 'push', openedFrom = 'browser') {
     const generated = arr(tokensByCard.get(c.id)).map(id => byId.get(id) || { id, name: id, type: 'Token' });
     const tokenCreators = isToken(c) ? arr(creatorsByToken.get(c.id)).map(creatorId => byId.get(creatorId)).filter(Boolean) : [];
     const count = deck[id] || 0;
-    const addButton = isToken(c) ? '' : `<button class="btn remove-all" id="removeSelected" title="Remove all copies" aria-label="Remove all copies" ${count === 0 ? 'disabled' : ''}>🗑</button><button class="btn" id="minusSelected" title="Remove one" ${count === 0 ? 'disabled' : ''}>−</button><span class="inspection-count">${count}/4</span><button class="btn primary" id="addSelected" title="Add one" ${count >= 4 ? 'disabled' : ''}>+</button><button class="btn primary" id="addAllSelected" title="Add up to 4 copies" ${count >= 4 ? 'disabled' : ''}>4</button>`;
+    const addButton = isToken(c) ? '' : `<button class="btn remove-all" id="removeSelected" title="Remove all copies" aria-label="Remove all copies" ${count === 0 ? 'disabled' : ''}>🗑</button><button class="btn" id="minusSelected" title="Remove one" ${count === 0 ? 'disabled' : ''}>−</button><span class="inspection-count">${count}/${DECK_SETTINGS.copies}</span><button class="btn primary" id="addSelected" title="Add one" ${count >= DECK_SETTINGS.copies ? 'disabled' : ''}>+</button><button class="btn primary" id="addAllSelected" title="Add up to ${DECK_SETTINGS.copies} copies" ${count >= DECK_SETTINGS.copies ? 'disabled' : ''}>${DECK_SETTINGS.copies}</button>`;
     const tokenSection = generated.length ? `<section class="inspection-section"><h2>Tokens created <span class="match-section-count">(${generated.length})</span></h2><div class="token-gallery">${generated.map(t => cardPrefab(t, 'token')).join('')}</div></section>` : '';
     // Same portrait artwork, quantity row and name/ID hierarchy as the main browser.
     const renderMatchTile = (x, label = null) => cardPrefab(x.c, 'match');
@@ -95,7 +101,7 @@ function show(id, navigation = 'push', openedFrom = 'browser') {
     $('detail').querySelectorAll('details[data-colour-section]').forEach(d => d.addEventListener('toggle', () => { if (d.open) openColourGroups.add(d.dataset.colourSection); else openColourGroups.delete(d.dataset.colourSection); }));
     if (sameInspector && dialog) dialog.scrollTop = previousScroll;
     if (!isToken(c)) {
-        $('addSelected').onclick = () => { change(id, 1); refreshInspectorQuantities(); }; $('addAllSelected').onclick = () => { change(id, 4); refreshInspectorQuantities(); };
+        $('addSelected').onclick = () => { change(id, 1); refreshInspectorQuantities(); }; $('addAllSelected').onclick = () => { change(id, DECK_SETTINGS.copies); refreshInspectorQuantities(); };
         $('minusSelected').onclick = () => { change(id, -1); refreshInspectorQuantities(); };
         $('removeSelected').onclick = () => { change(id, -(deck[id] || 0)); refreshInspectorQuantities(); };
     }
@@ -104,7 +110,7 @@ $('cards').onclick = e => { const quick = e.target.closest('button[data-quick]')
     e.stopPropagation();
     const id = quick.dataset.id;
     const action = quick.dataset.quick;
-    change(id, action === 'clear' ? -(deck[id] || 0) : action === 'minus' ? -1 : action === 'all' ? 4 : 1);
+    change(id, action === 'clear' ? -(deck[id] || 0) : action === 'minus' ? -1 : action === 'all' ? DECK_SETTINGS.copies : 1);
     // change() already updates card quantities. Rebuilding the whole gallery
     // removes the clicked button and can jump the browser back to the top.
     return;
@@ -125,7 +131,7 @@ $('deckList').onclick = e => {
     const b = e.target.closest('button[data-action]');
     if (!b) return;
     const id = b.dataset.id;
-    change(id, b.dataset.action === 'clear' ? -(deck[id] || 0) : b.dataset.action === 'all' ? 4 : b.dataset.action === 'plus' ? 1 : -1);
+    change(id, b.dataset.action === 'clear' ? -(deck[id] || 0) : b.dataset.action === 'all' ? DECK_SETTINGS.copies : b.dataset.action === 'plus' ? 1 : -1);
 };
 $('deckList').addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img[data-inspect-id]')) {
@@ -140,16 +146,16 @@ function refreshInspectorQuantities() {
         if (!id) return;
         const n = deck[id] || 0;
         const count = tile.querySelector('.match-count');
-        if (count) count.textContent = `${n}/4`;
+        if (count) count.textContent = `${n}/${DECK_SETTINGS.copies}`;
         for (const action of ['clear', 'minus', 'plus', 'all']) {
             const button = tile.querySelector(`[data-match-${action}]`);
-            if (button) button.disabled = action === 'clear' || action === 'minus' ? n === 0 : n >= 4;
+            if (button) button.disabled = action === 'clear' || action === 'minus' ? n === 0 : n >= DECK_SETTINGS.copies;
         }
     });
     const n = deck[selected] || 0;
     const count = $('detail').querySelector('.inspection-count');
-    if (count) count.textContent = `${n}/4`;
-    for (const [buttonId, disabled] of [['removeSelected', n === 0], ['minusSelected', n === 0], ['addSelected', n >= 4], ['addAllSelected', n >= 4]]) {
+    if (count) count.textContent = `${n}/${DECK_SETTINGS.copies}`;
+    for (const [buttonId, disabled] of [['removeSelected', n === 0], ['minusSelected', n === 0], ['addSelected', n >= DECK_SETTINGS.copies], ['addAllSelected', n >= DECK_SETTINGS.copies]]) {
         const button = $(buttonId);
         if (button) button.disabled = disabled;
     }
@@ -159,7 +165,7 @@ $('detail').onclick = e => { let b = e.target.closest('[data-open],[data-match-c
     show(b.dataset.open);
     return;
 } const id = b.dataset.matchClear || b.dataset.matchMinus || b.dataset.matchPlus || b.dataset.matchAll; if (!id)
-    return; const delta = b.dataset.matchClear !== undefined ? -(deck[id] || 0) : b.dataset.matchMinus !== undefined ? -1 : b.dataset.matchAll !== undefined ? 4 : 1; change(id, delta); refreshInspectorQuantities(); };
+    return; const delta = b.dataset.matchClear !== undefined ? -(deck[id] || 0) : b.dataset.matchMinus !== undefined ? -1 : b.dataset.matchAll !== undefined ? DECK_SETTINGS.copies : 1; change(id, delta); refreshInspectorQuantities(); };
 $('close').onclick = closeInspector;
 $('modal').onclick = e => { if (e.target === $('modal'))
     closeInspector(); };
@@ -170,7 +176,6 @@ for (const id of ['search', 'type', 'sort'])
 const cardLoadObserver = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting))
     loadMoreCards(); }, { rootMargin: '650px 0px' });
 cardLoadObserver.observe($('loadSentinel'));
-const DRAFT_KEY = 'gundamDeckAutosaveDraftV1';
 
 // #endregion
 
@@ -193,13 +198,12 @@ function restoreDraft() {
         const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
         if (!draft || !draft.cards || typeof draft.cards !== 'object' || Array.isArray(draft.cards)) return false;
         deck = Object.fromEntries(Object.entries(draft.cards).filter(([id, n]) =>
-            byId.has(id) && !isToken(byId.get(id)) && Number.isInteger(n) && n >= 1 && n <= 4));
+            byId.has(id) && !isToken(byId.get(id)) && Number.isInteger(n) && n >= 1 && n <= DECK_SETTINGS.copies));
         $('deckName').value = typeof draft.name === 'string' ? draft.name : 'My Gundam Deck';
         activeSavedDeckId = typeof draft.activeSavedDeckId === 'string' ? draft.activeSavedDeckId : null;
         return true;
     } catch (error) { console.warn('Unable to restore deck draft', error); return false; }
 }
-const SAVED_DECKS_KEY = 'gundamDeckSavedCollectionV1';
 let activeSavedDeckId = null;
 function getSavedDecks() { try {
     const data = JSON.parse(localStorage.getItem(SAVED_DECKS_KEY) || '[]');

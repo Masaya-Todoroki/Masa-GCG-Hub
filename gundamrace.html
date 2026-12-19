@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
+<script src="js/site-config.js"></script>
+<script src="js/image-config.js"></script>
+<script src="js/card-data.js"></script>
   <link href="css/shared-header.css" rel="stylesheet"/>
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <title>
    Gundam Race
   </title>
-  <link href="css/gundamrace.css" rel="stylesheet"/>
-  <link href="images/Branding/favicon.png" rel="icon"/>
+  <link href="css/gundamrace.css?v=shared1" rel="stylesheet"/>
+  <link data-gcg-icon="favicon" rel="icon"/>
  </head>
  <body>
   <div id="app">
    <header class="race-site-header shared-site-header">
-    <a aria-label="Masa's GCG Hub home" class="header-brand" href="index.html">
-     <img alt="Masa's GCG Hub" class="brand-logo" src="images/Branding/logo.png"/>
+    <a aria-label="Masa's GCG Hub home" class="header-brand" href="index.html" data-gcg-page="home">
+     <img alt="Masa's GCG Hub" class="brand-logo" data-gcg-icon="logo"/>
     </a>
     <h1 class="race-banner-title">
      GUNDAM RACE
@@ -36,7 +39,7 @@
     <div id="raceProgress" role="progressbar" aria-label="Leading racer progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="race-progress-track">
         <div id="raceProgressFill" class="race-progress-fill"></div>
-        <img id="raceProgressIcon" class="race-progress-icon" alt="GCG logo" src="images/Branding/GCG_Icon.webp" />
+        <img id="raceProgressIcon" class="race-progress-icon" alt="GCG logo" data-gcg-icon="game" />
       </div>
       <span class="race-progress-finish" aria-hidden="true">🏁</span>
     </div>
@@ -142,8 +145,7 @@ Athrun" spellcheck="false"></textarea>
   </div>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script defer src="js/admin-config.js"></script>
-  <script defer="" src="js/gundamrace.js">
+  <script defer="" src="js/gundamrace.js?v=shared1">
   </script>
  </body>
 </html>
-

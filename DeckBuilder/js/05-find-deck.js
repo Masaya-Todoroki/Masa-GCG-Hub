@@ -1,6 +1,6 @@
 // Tournament Deck Finder — reads the existing Supabase Edge Function.
-const TOURNAMENT_DECK_API = 'https://vixudhbgvihtdynhcfey.supabase.co/functions/v1/topdecks-test';
-let tournamentDecks = [], tournamentVisible = 8, tournamentLoaded = false, tournamentBusy = false;
+const TOURNAMENT_DECK_API = window.GCG_SUPABASE_URL + '/functions/v1/topdecks-test';
+let tournamentDecks = [], tournamentVisible = DECK_SETTINGS.tournamentBatch, tournamentLoaded = false, tournamentBusy = false;
 let tournamentEvents = [], selectedTournamentKey = null, tournamentListScroll = 0, tournamentDeckScroll = 0;
 let pendingTournamentDeck = null;
 let tournamentDecksOnly = false;
@@ -60,7 +60,7 @@ function renderTournamentEvents() {
     if ($('findDeckEventType').value === 'decks') {
         tournamentDecksOnly = true;
         selectedTournamentKey = null;
-        tournamentVisible = Math.max(8, tournamentVisible);
+        tournamentVisible = Math.max(DECK_SETTINGS.tournamentBatch, tournamentVisible);
         $('findDeckEventFilter').hidden = false;
         $('findDeckNavigation').hidden = true;
         $('findDeckFilters').hidden = false;
@@ -88,7 +88,7 @@ function showTournamentEvent(index) {
     tournamentListScroll = $('findDeckResults').scrollTop;
     tournamentDecksOnly = false;
     selectedTournamentKey = event.key;
-    tournamentVisible = 8;
+    tournamentVisible = DECK_SETTINGS.tournamentBatch;
     $('findDeckColors').value = '';
     $('findDeckNavigation').hidden = false;
     $('findDeckFilters').hidden = false;
@@ -154,7 +154,7 @@ async function fetchTournamentDecks(force = false) {
         const payload = await response.json();
         if (!Array.isArray(payload.decks)) throw new Error('Unexpected API response');
         tournamentDecks = payload.decks.filter(d => d && Array.isArray(d.cards));
-        tournamentLoaded = true; tournamentVisible = 8;
+        tournamentLoaded = true; tournamentVisible = DECK_SETTINGS.tournamentBatch;
         buildTournamentEvents();
         const select = $('findDeckColors'), selected = select.value;
         select.innerHTML = '<option value="">All colours</option>';
@@ -200,17 +200,17 @@ document.addEventListener('keydown', e => {
     if (!findDeckConfirmModal.hidden) { e.preventDefault(); closeTournamentConfirmation(); }
     else if (!findDeckModal.hidden) { e.preventDefault(); closeTournamentFinder(); }
 });
-$('findDeckColors').addEventListener('change', () => { tournamentVisible = 8; if (tournamentLoaded && (selectedTournamentKey || tournamentDecksOnly)) { renderTournamentDecks(); $('findDeckResults').scrollTop = 0; } });
+$('findDeckColors').addEventListener('change', () => { tournamentVisible = DECK_SETTINGS.tournamentBatch; if (tournamentLoaded && (selectedTournamentKey || tournamentDecksOnly)) { renderTournamentDecks(); $('findDeckResults').scrollTop = 0; } });
 $('findDeckBack').onclick = backToTournamentEvents;
-$('findDeckEventType').addEventListener('change', () => { tournamentListScroll = 0; tournamentVisible = 8; $('findDeckColors').value = ''; renderTournamentEvents(); $('findDeckResults').scrollTop = 0; });
+$('findDeckEventType').addEventListener('change', () => { tournamentListScroll = 0; tournamentVisible = DECK_SETTINGS.tournamentBatch; $('findDeckColors').value = ''; renderTournamentEvents(); $('findDeckResults').scrollTop = 0; });
 $('findDeckResults').addEventListener('click', e => {
     if (e.target.closest('#findDeckShowAll')) { $('findDeckEventType').value = 'all'; tournamentListScroll = 0; renderTournamentEvents(); return; }
     const eventButton = e.target.closest('[data-event-index]');
     if (eventButton) showTournamentEvent(Number(eventButton.dataset.eventIndex));
-    if (e.target.closest('#clearFindDeckFilter')) { $('findDeckColors').value = ''; tournamentVisible = 8; renderTournamentDecks(); }
+    if (e.target.closest('#clearFindDeckFilter')) { $('findDeckColors').value = ''; tournamentVisible = DECK_SETTINGS.tournamentBatch; renderTournamentDecks(); }
 });
 $('refreshFindDeck').onclick = () => fetchTournamentDecks(true);
-$('findDeckMore').onclick = () => { const position = $('findDeckResults').scrollTop; tournamentVisible += 8; renderTournamentDecks(); $('findDeckResults').scrollTop = position; };
+$('findDeckMore').onclick = () => { const position = $('findDeckResults').scrollTop; tournamentVisible += DECK_SETTINGS.tournamentBatch; renderTournamentDecks(); $('findDeckResults').scrollTop = position; };
 $('closeFindDeckConfirm').onclick = closeTournamentConfirmation;
 $('cancelFindDeckLoad').onclick = closeTournamentConfirmation;
 findDeckConfirmModal.addEventListener('click', e => { if (e.target === findDeckConfirmModal) closeTournamentConfirmation(); });
@@ -220,7 +220,7 @@ function buildTournamentDeck(found) {
     for (const entry of found.cards) {
         const id = String(entry.id || '').toUpperCase(), qty = Number(entry.quantity);
         if (!byId.has(id) || isToken(byId.get(id))) { unknown.push(id); continue; }
-        if (!Number.isInteger(qty) || qty < 1 || qty > 4 || (nextDeck[id] || 0) + qty > 4)
+        if (!Number.isInteger(qty) || qty < 1 || qty > DECK_SETTINGS.copies || (nextDeck[id] || 0) + qty > DECK_SETTINGS.copies)
             throw new Error(`Invalid quantity for ${id}.`);
         nextDeck[id] = (nextDeck[id] || 0) + qty;
     }

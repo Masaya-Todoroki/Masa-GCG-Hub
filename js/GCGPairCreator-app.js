@@ -1,13 +1,6 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/GCGPairCreator-app.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
 let currentSet = null;
 let cards = [];
-let jsonCardIds = new Set();
+let csvCardIds = new Set();
 let extraCardIds = new Set();
 let verifiedPassword = "";
 let pairAdminClient = null;
@@ -39,6 +32,8 @@ const addCardButton = document.getElementById("add-card-button");
 const refreshCardsButton = document.getElementById("refresh-cards-button");
 const addCardModal = document.getElementById("add-card-modal");
 const addCardInput = document.getElementById("add-card-input");
+document.querySelectorAll('[data-managed-set]').forEach(el => el.textContent = MANAGED_SET);
+addCardInput.setAttribute('aria-label', 'Last three digits of ' + MANAGED_SET + ' card ID');
 const addCardFeedback = document.getElementById("add-card-feedback");
 const addCardPreview = document.getElementById("add-card-preview");
 const addCardCancel = document.getElementById("add-card-cancel");
@@ -150,57 +145,7 @@ passwordInput.addEventListener("keydown", event => {
     if (event.key === "Enter")
         validatePassword();
 });
-/* CSV */
-function parseCSVLine(line) {
-    const values = [];
-    let current = "";
-    let inQuotes = false;
-    for (let i = 0; i < line.length; i++) {
-        const char = line[i];
-        const next = line[i + 1];
-        if (char === '"') {
-            if (inQuotes && next === '"') {
-                current += '"';
-                i++;
-            }
-            else {
-                inQuotes = !inQuotes;
-            }
-        }
-        else if (char === "," && !inQuotes) {
-            values.push(current);
-            current = "";
-        }
-        else {
-            current += char;
-        }
-    }
-    values.push(current);
-    return values.map(value => value.trim());
-}
-function extractCardId(value) {
-    const match = String(value || "").match(/[A-Z]{2}\d{2}-\d{3}/i);
-    return match ? match[0].toUpperCase() : "";
-}
-function removeCardId(value) {
-    return String(value || "").replace(/[A-Z]{2}\d{2}-\d{3}/i, "").trim();
-}
-function parseCSV(text) {
-    const lines = text.split(/\r?\n/).filter(line => line.trim() !== "");
-    if (lines.length < 2)
-        return [];
-    const result = [];
-    for (let i = 1; i < lines.length; i++) {
-        const cols = parseCSVLine(lines[i]);
-        const type = (cols[0] || "").trim();
-        const id = extractCardId(cols[1]);
-        const name = removeCardId(cols[1]);
-        if (!id)
-            continue;
-        result.push({ id, type, name });
-    }
-    return result;
-}
+const {parseCSV} = GCGPairingData;
 /* General helpers */
 function normalizePair(card1, card2) {
     return [card1, card2]
@@ -208,18 +153,18 @@ function normalizePair(card1, card2) {
         .sort((a, b) => a.localeCompare(b))
         .join("|");
 }
-// GD06 reveal status follows the actual artwork, not CSV membership.
+// managed set reveal status follows the actual artwork, not CSV membership.
 // The official alt-art image is attempted first. If missing, show the label
 // while displaying the normal DeckBuilder image (or the card back).
 function fallbackCardImage(img) {
     const id = img.alt || "";
     const label = img.parentElement?.querySelector(".unrevealed-label");
-    if (id.startsWith("GD06-")) {
+    if (id.startsWith(MANAGED_SET + '-')) {
         if (label)
             label.classList.remove("hidden");
         if (!img.dataset.triedNormal) {
             img.dataset.triedNormal = "1";
-            img.src = `DeckBuilder/Cards/GD06/${id}.webp`;
+            img.src = GCGImages.card(id);
             return;
         }
     }
@@ -229,30 +174,30 @@ function fallbackCardImage(img) {
 function cardImageHTML(id, lazy = false) {
     const safeId = String(id).replace(/[^A-Z0-9-]/g, "");
     const url = getImageUrlById(safeId);
-    const label = safeId.startsWith("GD06-")
+    const label = safeId.startsWith(MANAGED_SET + '-')
         ? `<span class="unrevealed-label hidden">TO BE REVEALED</span>` : "";
     return `<img src="${url}" alt="${safeId}" ${lazy ? 'loading="lazy"' : ''} draggable="false" onerror="fallbackCardImage(this)">${label}`;
 }
 function normalizeNewId(value) {
     const v = String(value || "").trim().toUpperCase();
-    const match = v.match(/^(?:GD06-?)?(\d{1,3})$/);
+    const match = v.replace(new RegExp('^' + MANAGED_SET + '-?'), '').match(/^(\d{1,3})$/);
     if (!match)
         return null;
     const n = Number(match[1]);
     if (n < 1 || n > 999)
         return null;
-    return `GD06-${String(n).padStart(3, "0")}`;
+    return `${MANAGED_SET}-${String(n).padStart(3, "0")}`;
 }
 function getAllCardIds() { return new Set(cards.map(card => card.id)); }
 function mergeExtraCards(ids) {
-    if (currentSet?.code !== "GD06")
+    if (currentSet?.code !== MANAGED_SET)
         return;
     const nextIds = new Set(ids);
     const changed = nextIds.size !== extraCardIds.size || [...nextIds].some(id => !extraCardIds.has(id));
     if (!changed)
         return false;
     extraCardIds = nextIds;
-    const merged = new Map(cards.filter(card => jsonCardIds.has(card.id)).map(card => [card.id, card]));
+    const merged = new Map(cards.filter(card => csvCardIds.has(card.id)).map(card => [card.id, card]));
     for (const id of ids) {
         if (!merged.has(id))
             merged.set(id, { id, name: id, type: "" });
@@ -261,7 +206,7 @@ function mergeExtraCards(ids) {
     cardMap = Object.fromEntries(cards.map(card => [card.id, card]));
     renderGalleryCards();
     renderSelectedCards();
-    setStatus(`${cards.length} cards loaded (${ids.filter(id => !jsonCardIds.has(id)).length} manually added).`);
+    setStatus(`${cards.length} cards loaded (${ids.filter(id => !csvCardIds.has(id)).length} manually added).`);
     return true;
 }
 async function fetchExtraCards() {
@@ -274,18 +219,18 @@ async function fetchExtraCards() {
         throw new Error(`Supabase ${response.status}: ${detail.message || detail.error || response.statusText}`);
     }
     const data = await response.json();
-    return data.map(row => row.card_id).filter(id => /^GD06-\d{3}$/.test(id));
+    return data.map(row => row.card_id).filter(id => managedId(id));
 }
 async function refreshExtraCards() {
-    if (currentSet?.code !== "GD06")
+    if (currentSet?.code !== MANAGED_SET)
         return;
     const ids = await fetchExtraCards();
-    if (currentSet?.code === "GD06")
+    if (currentSet?.code === MANAGED_SET)
         return mergeExtraCards(ids);
     return false;
 }
 refreshCardsButton.addEventListener("click", async () => {
-    if (currentSet?.code !== "GD06" || databaseBusy || refreshCardsButton.disabled)
+    if (currentSet?.code !== MANAGED_SET || databaseBusy || refreshCardsButton.disabled)
         return;
     refreshCardsButton.disabled = true;
     const previousText = refreshCardsButton.textContent;
@@ -308,9 +253,7 @@ function getImageUrl(card) {
 }
 function getImageUrlById(cardId) {
     const id = String(cardId || "").toUpperCase();
-    const setCode = id.substring(0, 4);
-    const set = SETS.find(item => item.code === setCode) || currentSet;
-    return set.code === "GD06" ? `images/GD06/${id}.webp` : `${set.imageFolder}/${id}.webp`;
+    return GCGImages.card(id, 'alt');
 }
 function getCardById(cardId) {
     const id = String(cardId || "").toUpperCase();
@@ -677,13 +620,13 @@ async function loadSet(code) {
     if (!set)
         return;
     currentSet = set;
-    addCardButton.classList.toggle("hidden", set.code !== "GD06");
-    refreshCardsButton.classList.toggle("hidden", set.code !== "GD06");
+    addCardButton.classList.toggle("hidden", set.code !== MANAGED_SET);
+    refreshCardsButton.classList.toggle("hidden", set.code !== MANAGED_SET);
     if (refreshTimer) {
         clearInterval(refreshTimer);
         refreshTimer = null;
     }
-    jsonCardIds.clear();
+    csvCardIds.clear();
     extraCardIds.clear();
     selectedCard1 = null;
     selectedCard2 = null;
@@ -693,47 +636,13 @@ async function loadSet(code) {
     showView(galleryView);
     setStatus(`Loading ${set.code}...`);
     try {
-        if (false && set.jsonUrl) {
-            const candidates = [
-                set.jsonUrl,
-                "DeckBuilder/data/GD06.json",
-                "DeckBuilder/GD06.json",
-                "data/GD06.json",
-                "Data/GD06.json",
-                "GD06.json"
-            ];
-            let json = null;
-            const failures = [];
-            for (const path of [...new Set(candidates)]) {
-                try {
-                    const response = await fetch(path, { cache: "no-store" });
-                    if (!response.ok) {
-                        failures.push(`${path} (${response.status})`);
-                        continue;
-                    }
-                    json = await response.json();
-                    break;
-                }
-                catch (error) {
-                    failures.push(`${path} (${error.message})`);
-                }
-            }
-            if (!json)
-                throw new Error(`GD06 JSON not found. Checked: ${failures.join(", ")}`);
-            const entries = Array.isArray(json) ? json : (json.cards || []);
-            cards = entries.filter(card => card && /^GD06-\d{3}$/.test(String(card.id || "")))
-                .map(card => ({ id: card.id, name: card.name || card.id, type: card.type || "" }));
-            jsonCardIds = new Set(cards.map(card => card.id));
-        }
-        else {
-            const response = await fetch(set.csvUrl);
-            if (!response.ok)
-                throw new Error(`Could not load ${set.csvUrl}`);
-            cards = parseCSV(await response.text());
-            if (set.code === "GD06") {
-                cards = cards.filter(card => /^GD06-\d{3}$/.test(card.id));
-                jsonCardIds = new Set(cards.map(card => card.id));
-            }
+        const response = await fetch(set.csvUrl);
+        if (!response.ok)
+            throw new Error(`Could not load ${set.csvUrl}`);
+        cards = parseCSV(await response.text());
+        if (set.code === MANAGED_SET) {
+            cards = cards.filter(card => managedId(card.id));
+            csvCardIds = new Set(cards.map(card => card.id));
         }
         cardMap = {};
         cards.forEach(card => {
@@ -742,7 +651,7 @@ async function loadSet(code) {
         cardGrid.scrollTop = 0;
         renderGalleryCards();
         setStatus(`${cards.length} cards loaded.`);
-        if (set.code === "GD06") {
+        if (set.code === MANAGED_SET) {
             try {
                 await refreshExtraCards();
             }
@@ -751,9 +660,9 @@ async function loadSet(code) {
                 setStatus(`${cards.length} CSV cards loaded. Could not load Supabase extras: ${error.message}`);
             }
             refreshTimer = setInterval(() => {
-                if (currentSet?.code === "GD06" && !databaseBusy)
+                if (currentSet?.code === MANAGED_SET && !databaseBusy)
                     refreshExtraCards().catch(console.error);
-            }, 20000);
+            }, EXTRA_CARD_REFRESH_MS);
         }
     }
     catch (error) {
@@ -798,7 +707,7 @@ async function initializeApp() {
     }
     await loadSet(setSelect.value);
 }
-/* Add unrevealed GD06 card */
+/* Add unrevealed managed set card */
 function closeAddCardModal() {
     if (databaseBusy)
         return;
@@ -841,7 +750,7 @@ addCardNext.addEventListener("click", () => {
         return;
     }
     pendingCardId = id;
-    addCardPreview.innerHTML = `<img src="DeckBuilder/Cards/GD06/${id}.webp" alt="${id}" onerror="this.onerror=null;this.src='${CARD_BACK_URL}'"><div class="unrevealed-label">TO BE REVEALED<br>${id}</div>`;
+    addCardPreview.innerHTML = `<img src="${GCGImages.card(id)}" alt="${id}" onerror="this.onerror=null;this.src='${CARD_BACK_URL}'"><div class="unrevealed-label">TO BE REVEALED<br>${id}</div>`;
     addCardPreview.classList.remove("hidden");
     addCardFeedback.textContent = `Confirm the normal card artwork for ${id}.`;
     addCardNext.classList.add("hidden");
@@ -895,7 +804,7 @@ const manageCardFeedback = document.getElementById("manage-card-feedback");
 const manageCardDelete = document.getElementById("manage-card-delete");
 const manageCardCancel = document.getElementById("manage-card-cancel");
 function removableCardIds() {
-    return [...extraCardIds].filter(id => !jsonCardIds.has(id)).sort();
+    return [...extraCardIds].filter(id => !csvCardIds.has(id)).sort();
 }
 function updateManageCardPreview() {
     const id = manageCardSelect.value;
@@ -925,9 +834,9 @@ manageCardCancel.addEventListener("click", () => {
 });
 manageCardDelete.addEventListener("click", async () => {
     const id = manageCardSelect.value;
-    if (databaseBusy || !id || !extraCardIds.has(id) || jsonCardIds.has(id))
+    if (databaseBusy || !id || !extraCardIds.has(id) || csvCardIds.has(id))
         return;
-    if (!window.confirm(`Permanently remove ${id} from the shared GD06 gallery?\n\nAll saved pairs containing this card will also be permanently deleted.`))
+    if (!window.confirm(`Permanently remove ${id} from the shared ${MANAGED_SET} gallery?\n\nAll saved pairs containing this card will also be permanently deleted.`))
         return;
     databaseBusy = true;
     manageCardDelete.disabled = true;
@@ -1018,7 +927,7 @@ cardGrid.addEventListener("pointerup", finishDrag);
 cardGrid.addEventListener("pointercancel", finishDrag);
 /* Events */
 homeButton.addEventListener("click", () => {
-    window.location.href = "index.html";
+    window.location.href = GCGSite.page('home');
 });
 modeToggle.addEventListener("click", () => {
     setMode(currentMode === "add"

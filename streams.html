@@ -2,16 +2,19 @@
 
 <html lang="en">
 <head>
+<script src="js/site-config.js"></script>
+<script src="js/image-config.js"></script>
+<script src="js/card-data.js"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>
    Streams | Masa's GCG Hub
   </title>
-<link href="images/Branding/favicon.png" rel="icon"/>
-<link href="css/streams.css?v=20261108-v12" rel="stylesheet"/>
+<link data-gcg-icon="favicon" rel="icon"/>
+<link href="css/streams.css?v=shared1" rel="stylesheet"/>
 </head>
 <body>
-<header class="top streams-site-header"><a aria-label="Masa’s GCG Hub home" class="streams-brand" href="index.html"><img alt="Masa's GCG Hub" src="images/Branding/logo.png"/></a><nav aria-label="Return to homepage" class="streams-home-nav"><a class="streams-home-button" href="index.html">Home</a></nav><a hidden="" href="admin.html" id="admin-link">● Admin Mode</a></header>
+<header class="top streams-site-header"><a aria-label="Masa’s GCG Hub home" class="streams-brand" href="index.html" data-gcg-page="home"><img alt="Masa's GCG Hub" data-gcg-icon="logo"/></a><nav aria-label="Return to homepage" class="streams-home-nav"><a class="streams-home-button" href="index.html" data-gcg-page="home">Home</a></nav><a hidden="" href="admin.html" data-gcg-page="admin" id="admin-link">● Admin Mode</a></header>
 <main class="shell">
 <div class="heading">
 <div>
@@ -43,7 +46,7 @@
 </div>
 <div class="view-toolbar">
 <button aria-pressed="true" id="avatars-toggle" title="Show or hide viewer avatars" type="button">
-       <img class="gcg-avatar-toggle-icon" src="images/Branding/GCG_Icon.webp" alt="" aria-hidden="true"/> <span class="gcg-avatar-toggle-label">Avatars: On</span>
+       <img class="gcg-avatar-toggle-icon" data-gcg-icon="game" alt="" aria-hidden="true"/> <span class="gcg-avatar-toggle-label">Avatars: On</span>
       </button>
 <button aria-pressed="false" id="theatre-toggle" type="button">
        ▣ Theatre Mode
@@ -98,7 +101,6 @@
          Clear Chat
         </button>
 </div>
-<p id="stream-update-status" role="status" hidden></p>
 <p id="admin-feedback" role="status">
 </p>
 </form>
@@ -151,8 +153,8 @@
 <button aria-label="Medium skin tone" data-finger-tone="☝🏽" type="button">☝🏽</button>
 <button aria-label="Medium-dark skin tone" data-finger-tone="☝🏾" type="button">☝🏾</button>
 <button aria-label="Dark skin tone" data-finger-tone="☝🏿" type="button">☝🏿</button>
-<button aria-label="Shining Finger green" data-finger-tone="shining-finger" type="button"><img alt="Shining Finger" src="images/emojis/ShiningFinger.webp"/></button>
-<button aria-label="Darkness Finger purple" data-finger-tone="darkness-finger" type="button"><img alt="Darkness Finger" src="images/emojis/DarknessFinger.webp"/></button>
+<button aria-label="Shining Finger green" data-finger-tone="shining-finger" type="button"><img alt="Shining Finger" data-gcg-emoji="shining"/></button>
+<button aria-label="Darkness Finger purple" data-finger-tone="darkness-finger" type="button"><img alt="Darkness Finger" data-gcg-emoji="darkness"/></button>
 </span>
 </span>
 <button aria-label="Send 100 reaction" data-reaction="💯" title="100" type="button">💯</button>
@@ -221,9 +223,9 @@
 </script>
 <script src="js/admin-config.js">
 </script>
-<script src="js/giphy-config.js"></script>
-<script defer src="js/set-config.js?v=1"></script>
-<script defer="" src="js/streams.js?v=sets1">
+<script src="js/giphy-config.js?v=shared1"></script>
+<script defer src="js/set-config.js?v=shared1"></script>
+<script defer="" src="js/streams.js?v=shared1">
 </script>
 </body>
 </html>

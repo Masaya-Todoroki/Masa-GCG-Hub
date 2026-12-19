@@ -1,3 +1,11 @@
+/* EDITABLE DEFAULTS — css/pages/alt-art-pairings.css | Responsive overrides stay with their media queries. */
+:root {
+    --navy: #123355;
+    --blue: #2b78b4;
+    --border: #9bc9ed;
+    --paper: #f5faff;
+}
+
 /* =====================================================================
    MASA'S GCG HUB — ALT ART PAIRINGS
    EDITABLE SETTINGS (shared across this stylesheet)
@@ -5,13 +13,6 @@
    below are retained in their original order to avoid visual regressions.
    ===================================================================== */
 
-:root {
-    --gcg-primary: #245c87;
-    --gcg-accent: #3d8cc5;
-    --gcg-outline: #91bfe4;
-    --gcg-page-background: #eef7ff;
-    --gcg-text: #153451;
-}
 /* =====================================================================
    SOURCE: css/GCG-AAPairings.css
    ===================================================================== */
@@ -418,12 +419,6 @@ button:hover {
    ===================================================================== */
 /* V1 visual layer. Existing pairing data/navigation JavaScript is unchanged. */
 
-:root {
-    --navy: #123355;
-    --blue: #2b78b4;
-    --border: #9bc9ed;
-    --paper: #f5faff;
-}
 
 * {
     box-sizing: border-box;

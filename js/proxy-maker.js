@@ -5,9 +5,6 @@
    ===================================================================== */
 const PROXY_CONFIG = {
   // Set availability comes from data/sets.csv.
-  DATA_ROOT: 'DeckBuilder/Data',
-  CARD_ROOT: 'DeckBuilder/Cards',
-  ALT_ART_ROOT: 'images',
   CARD_WIDTH_MM: 63,
   CARD_HEIGHT_MM: 88,
   PAPER_SIZES: {A4:[210,297], A3:[297,420], A5:[148,210], 'US Letter':[215.9,279.4]},
@@ -40,17 +37,9 @@ const PROXY_CONFIG = {
   function message(text='',error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
   function importMessage(text='',error=false){$('importStatus').textContent=text;$('importStatus').classList.toggle('error',error);}
   function strList(v){return (Array.isArray(v)?v:[v]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim());}
-  function getSet(id){return id.split('-')[0];}
-  // Extra Booster (EBxx) always follows other sets, including future EB releases.
-  const ebRank = id => /^EB\d+$/i.test(getSet(id)) ? 1 : 0;
-  const compareCards = (a,b) => ebRank(a.id)-ebRank(b.id) || a.id.localeCompare(b.id,undefined,{numeric:true});
+  const {setOf: getSet, rank: ebRank, compare: compareCards} = GCGCardSearch;
   const orderedSelection = () => [...state.selected.values()].sort((a,b)=>ebRank(a.card.id)-ebRank(b.card.id));
-  function artPaths(card,kind){
-    const p=getSet(card.id), id=card.id;
-    if(kind==='alt') return [C.ALT_ART_ROOT+'/'+p+'/'+id+'.webp', C.ALT_ART_ROOT+'/'+p+'/'+id+'.png'];
-    return [C.CARD_ROOT+'/'+p+'/'+id+'.webp', C.CARD_ROOT+'/'+id+'.webp',
-      C.CARD_ROOT+'/'+p+'/'+id+'.png', C.CARD_ROOT+'/'+id+'.png'];
-  }
+  const artPaths = (card, kind) => GCGImages.artwork(card.id, kind);
   const artLabel=kind=>kind==='alt'?'Alternate art':'Standard art';
   function attachImage(img, paths, fail, lazy=false){
     if(lazy)img.loading='lazy';
@@ -79,14 +68,7 @@ const PROXY_CONFIG = {
   async function loadCards(){
     $('catalogueStatus').textContent='Loading card database…';
     const setCodes=await window.GCGSets.enabled("ProxyMaker");
-    const results=await Promise.allSettled(setCodes.map(async set=>{
-      const r=await fetch(C.DATA_ROOT+'/'+set+'.json',{signal:AbortSignal.timeout(C.DATA_TIMEOUT_MS)});
-      if(!r.ok)throw Error(set);
-      const data=await r.json();
-      const cards=Array.isArray(data)?data:data.cards;
-      if(!Array.isArray(cards))throw Error(set);
-      return cards;
-    }));
+    const results=await Promise.allSettled(setCodes.map(set => GCGData.loadCards(set, {signal: AbortSignal.timeout(C.DATA_TIMEOUT_MS)})));
     state.failedSets=[];state.byId.clear();
     results.forEach((result,i)=>{
       if(result.status!=='fulfilled'){state.failedSets.push(setCodes[i]);return;}
@@ -122,14 +104,6 @@ const PROXY_CONFIG = {
     }
     return next-old;
   }
-  function cardMatches(c){
-    const q=$('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    return q.every(word=>(c.id+' '+c.name).toLowerCase().includes(word))
-      &&(!$('set').value||c.set===$('set').value)
-      &&(!$('colour').value||c.colours.includes($('colour').value))
-      &&(!$('type').value||c.types.includes($('type').value))
-      &&(!$('selectedOnly').checked||cardTotal(c.id)>0);
-  }
   function quantityControls(card,kind){
     const row=el('div','qty-row'), num=el('span','',qty(card.id,kind));
     const minus=button('−',()=>mutate(card,kind,-1)), plus=button('+',()=>mutate(card,kind,1));
@@ -161,7 +135,12 @@ const PROXY_CONFIG = {
   }
   function renderCatalogue(){
     if(!state.loaded)return;
-    const filtered=state.cards.filter(cardMatches), shown=filtered.slice(0,state.visible);
+    const search = GCGCardSearch.query($('search').value, {words:true});
+    const selected = id => $(id).value ? new Set([$(id).value]) : null;
+    const matches = GCGCardSearch.filter({sets:selected('set'), colours:selected('colour'), type:$('type').value});
+    const filtered = search.ordered(state.cards.filter(c => matches(c) && search.matches(c) &&
+      (!$('selectedOnly').checked || cardTotal(c.id)>0)));
+    const shown = filtered.slice(0, state.visible);
     const grid=$('cardGrid');grid.replaceChildren(...shown.map(makeTile));
     if(!shown.length)grid.append(el('p','empty',state.cards.length?'No matching cards.':'No card data found. Check the DeckBuilder/Data folder.'));
     const suffix=state.failedSets.length?' · '+state.failedSets.length+' set files unavailable':'';

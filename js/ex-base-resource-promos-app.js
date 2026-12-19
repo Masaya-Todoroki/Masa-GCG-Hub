@@ -1,10 +1,3 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/ex-base-resource-promos-app.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
 // EX Base / EX Resource / Resource promo gallery.
 // Discover images in parallel batches instead of loading every full-size image
 // sequentially before showing the gallery.
@@ -13,8 +6,8 @@ const promoSets = [
     { title: "EX Resource Promos", folder: "EXRP", prefix: "EXRP" },
     { title: "Resource Promos", folder: "RP", prefix: "RP" }
 ];
-const root = "images";
-const extensions = ["webp", "png", "jpg", "jpeg", "avif", "gif"];
+const root = GCGImages.roots.promos;
+const extensions = GCGImages.formats;
 const BATCH_SIZE = 8;
 const imageCache = new Map();
 const pendingDiscovery = new Map();

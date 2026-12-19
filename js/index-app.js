@@ -1,10 +1,11 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/index-app.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
+
+// News: loaded from the Cloudflare Worker (worker/news-worker.js).
+// After deploying the Worker, paste its URL here:
+const NEWS_API_URL = 'https://gcg-news.masayatodoroki.workers.dev/';
+// How many posts to show (the Worker provides up to 20).
+const NEWS_MAX_ITEMS = 10;
+const newsAccounts = { ENG: 'English', JP: 'Japanese' };
+
 // Set Explorer artwork framing only. Enable sets in data/sets.csv.
 // Known sets retain the original carousel order; newly enabled sets appear first.
 // collapsed / expanded control horizontal position (0 = left, 50 = centre, 100 = right).
@@ -31,12 +32,6 @@ tabButtons.forEach(button => {
         document.getElementById(button.dataset.tab).classList.add('active');
     });
 });
-// News: loaded from the Cloudflare Worker (worker/news-worker.js).
-// After deploying the Worker, paste its URL here:
-const NEWS_API_URL = 'https://gcg-news.masayatodoroki.workers.dev/';
-// How many posts to show (the Worker provides up to 20).
-const NEWS_MAX_ITEMS = 10;
-const newsAccounts = { ENG: 'English', JP: 'Japanese' };
 let activeNewsAccount = 'ENG';
 let activeNewsSource = 'x';
 let newsAttempted = false;
@@ -219,7 +214,7 @@ document.querySelectorAll('.news-source-btn').forEach(button => {
             holdTimer = null;
             controls.hidden = !controls.hidden;
             status.textContent = '';
-        }, 3000);
+        }, GCGSite.holdMs);
     });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(name => heading.addEventListener(name, cancelHold));
     heading.addEventListener('contextmenu', e => e.preventDefault());
@@ -305,7 +300,7 @@ document.querySelectorAll('.news-source-btn').forEach(button => {
         panel.style.setProperty('--set-collapsed-position', `${collapsed}% ${collapsedY}%`);
         panel.style.setProperty('--set-expanded-position', `${expanded}% ${expandedY}%`);
         const img = document.createElement('img');
-        img.src = `images/SetThumbnails/${encodeURIComponent(set.id)}.webp`;
+        img.src = GCGImages.thumbnail(set.id);
         img.alt = `${set.id} key art`;
         img.loading = 'lazy';
         img.draggable = false;

@@ -13,10 +13,10 @@ function cardPrefab(c, variant = 'browser', quantity = deck[c.id] || 0) {
     const info = `<div class="info"><div class="name" title="${name}">${name}</div><div class="sub">${id}${variant === 'token' ? '' : ` · ${type}`}</div></div>`;
     const controls = (prefix = 'quick') => {
         const attr = action => prefix === 'match' ? `data-match-${action}="${id}"` : `data-quick="${action}" data-id="${id}"`;
-        return `<div class="gallery-quick${prefix === 'match' ? ' match-actions' : ''}"><button ${attr('clear')} title="Remove all copies" aria-label="Remove all copies" ${quantity === 0 ? 'disabled' : ''}>🗑</button><button ${attr('minus')} title="Remove one" ${quantity === 0 ? 'disabled' : ''}>−</button><span class="gallery-count${prefix === 'match' ? ' match-count' : ''}">${quantity}/4</span><button class="gallery-add" ${attr('plus')} title="Add one" ${quantity >= 4 ? 'disabled' : ''}>+</button><button class="gallery-add" ${attr('all')} title="Add up to 4 copies" aria-label="Add up to 4 copies" ${quantity >= 4 ? 'disabled' : ''}>4</button></div>`;
+        return `<div class="gallery-quick${prefix === 'match' ? ' match-actions' : ''}"><button ${attr('clear')} title="Remove all copies" aria-label="Remove all copies" ${quantity === 0 ? 'disabled' : ''}>🗑</button><button ${attr('minus')} title="Remove one" ${quantity === 0 ? 'disabled' : ''}>−</button><span class="gallery-count${prefix === 'match' ? ' match-count' : ''}">${quantity}/${DECK_SETTINGS.copies}</span><button class="gallery-add" ${attr('plus')} title="Add one" ${quantity >= DECK_SETTINGS.copies ? 'disabled' : ''}>+</button><button class="gallery-add" ${attr('all')} title="Add up to ${DECK_SETTINGS.copies} copies" aria-label="Add up to ${DECK_SETTINGS.copies} copies" ${quantity >= DECK_SETTINGS.copies ? 'disabled' : ''}>${DECK_SETTINGS.copies}</button></div>`;
     };
     if (variant === 'manager') {
-        return `<div class="card-cell deck-grid-item"><button class="deck-grid-art" data-action="view" data-id="${id}" title="Inspect ${name}"><img class="card-cell-art" loading="lazy" src="${artwork}" alt="${name}"></button><span class="deck-qty">×${quantity}</span><div class="deck-grid-actions"><button class="btn" data-action="minus" data-id="${id}" aria-label="Remove one ${name}">−</button><span>${quantity}/4</span><button class="btn" data-action="plus" data-id="${id}" aria-label="Add one ${name}" ${quantity >= 4 ? 'disabled' : ''}>+</button></div></div>`;
+        return `<div class="card-cell deck-grid-item"><button class="deck-grid-art" data-action="view" data-id="${id}" title="Inspect ${name}"><img class="card-cell-art" loading="lazy" src="${artwork}" alt="${name}"></button><span class="deck-qty">×${quantity}</span><div class="deck-grid-actions"><button class="btn" data-action="minus" data-id="${id}" aria-label="Remove one ${name}">−</button><span>${quantity}/${DECK_SETTINGS.copies}</span><button class="btn" data-action="plus" data-id="${id}" aria-label="Add one ${name}" ${quantity >= DECK_SETTINGS.copies ? 'disabled' : ''}>+</button></div></div>`;
     }
     if (variant === 'browser') {
         return `<article class="card card-cell" data-id="${id}"><img class="card-cell-art gallery-card-art" loading="lazy" src="${artwork}" alt="${name}" title="Inspect card" tabindex="0" role="button" aria-label="Inspect ${name}">${controls()}${info}</article>`;
@@ -38,10 +38,10 @@ function loadMoreCards() { if (document.getElementById('deckViewer')?.hidden ===
 // ============================================================================
 // DECK VIEWER / DECK MANAGER RENDERING
 // ============================================================================
-function renderDeck() { autosaveDraft(); let entries = Object.entries(deck).filter(([id, n]) => n > 0 && byId.has(id) && !isToken(byId.get(id))); let total = entries.reduce((n, [id, q]) => n + q, 0); $('total').textContent = `${total} cards`; $('unique').textContent = `${entries.length} unique`; for (const [type, target, label] of [['Unit','unitCount','Units'],['Pilot','pilotCount','Pilots'],['Command','commandCount','Commands'],['Base','baseCount','Bases']]) { const count = entries.reduce((n, [id, q]) => n + (byId.get(id).type === type ? q : 0), 0); $(target).textContent = `${count} ${label}`; } $('tabCount').textContent = `(${total})`; $('viewerTotal').textContent = `${total} / 50 cards`; $('viewerName').textContent = $('deckName').value || 'My Gundam Deck'; renderDeckGrid(entries); document.querySelectorAll('#cards .gallery-quick').forEach(controls => { const id = controls.closest('article.card')?.dataset.id; if (!id)
-    return; const n = deck[id] || 0; controls.querySelector('.gallery-count').textContent = n + '/4'; controls.querySelector('[data-quick=clear]').disabled = n === 0; controls.querySelector('[data-quick=minus]').disabled = n === 0; controls.querySelector('[data-quick=plus]').disabled = n >= 4; controls.querySelector('[data-quick=all]').disabled = n >= 4; }); $('deckList').innerHTML = entries.length ? ['Unit', 'Pilot', 'Command', 'Base'].map(type => { const group = entries.filter(([id]) => byId.get(id)?.type === type); const quantity = group.reduce((sum, [, n]) => sum + n, 0); return `<div class="deck-section-heading"><span>${type === 'Base' ? 'Bases' : type + 's'}</span><span class="deck-section-count">${quantity} cards</span></div>` + group.map(([id, n]) => { let c = byId.get(id); return `<div class="deckitem"><div class="deck-art"><img loading="lazy" src="${img(c)}" data-inspect-id="${esc(id)}" role="button" tabindex="0" aria-label="Inspect ${esc(c.name || id)}"></div><div class="label">${esc(c.name || id)}<br><small>${esc(id)}</small><div class="actions"><button data-action="clear" data-id="${esc(id)}" title="Remove all copies" aria-label="Remove all copies">🗑</button><button data-action="minus" data-id="${esc(id)}" title="Remove one">−</button><span>${n}/4</span><button data-action="plus" data-id="${esc(id)}" title="Add one" ${n >= 4 ? 'disabled' : ''}>+</button><button data-action="all" data-id="${esc(id)}" title="Add up to 4 copies" ${n >= 4 ? 'disabled' : ''}>4</button></div></div></div>`; }).join(''); }).join('') : '<p class="empty">Choose a card from the gallery to start building.</p>'; }
+function renderDeck() { autosaveDraft(); let entries = Object.entries(deck).filter(([id, n]) => n > 0 && byId.has(id) && !isToken(byId.get(id))); let total = entries.reduce((n, [id, q]) => n + q, 0); $('total').textContent = `${total} cards`; $('unique').textContent = `${entries.length} unique`; for (const [type, target, label] of [['Unit','unitCount','Units'],['Pilot','pilotCount','Pilots'],['Command','commandCount','Commands'],['Base','baseCount','Bases']]) { const count = entries.reduce((n, [id, q]) => n + (byId.get(id).type === type ? q : 0), 0); $(target).textContent = `${count} ${label}`; } $('tabCount').textContent = `(${total})`; $('viewerTotal').textContent = `${total} / ${DECK_SETTINGS.target} cards`; $('viewerName').textContent = $('deckName').value || 'My Gundam Deck'; renderDeckGrid(entries); document.querySelectorAll('#cards .gallery-quick').forEach(controls => { const id = controls.closest('article.card')?.dataset.id; if (!id)
+    return; const n = deck[id] || 0; controls.querySelector('.gallery-count').textContent = n + '/' + DECK_SETTINGS.copies; controls.querySelector('[data-quick=clear]').disabled = n === 0; controls.querySelector('[data-quick=minus]').disabled = n === 0; controls.querySelector('[data-quick=plus]').disabled = n >= DECK_SETTINGS.copies; controls.querySelector('[data-quick=all]').disabled = n >= DECK_SETTINGS.copies; }); $('deckList').innerHTML = entries.length ? DECK_SETTINGS.types.map(type => { const group = entries.filter(([id]) => byId.get(id)?.type === type); const quantity = group.reduce((sum, [, n]) => sum + n, 0); return `<div class="deck-section-heading"><span>${type === 'Base' ? 'Bases' : type + 's'}</span><span class="deck-section-count">${quantity} cards</span></div>` + group.map(([id, n]) => { let c = byId.get(id); return `<div class="deckitem"><div class="deck-art"><img loading="lazy" src="${img(c)}" data-inspect-id="${esc(id)}" role="button" tabindex="0" aria-label="Inspect ${esc(c.name || id)}"></div><div class="label">${esc(c.name || id)}<br><small>${esc(id)}</small><div class="actions"><button data-action="clear" data-id="${esc(id)}" title="Remove all copies" aria-label="Remove all copies">🗑</button><button data-action="minus" data-id="${esc(id)}" title="Remove one">−</button><span>${n}/${DECK_SETTINGS.copies}</span><button data-action="plus" data-id="${esc(id)}" title="Add one" ${n >= DECK_SETTINGS.copies ? 'disabled' : ''}>+</button><button data-action="all" data-id="${esc(id)}" title="Add up to ${DECK_SETTINGS.copies} copies" ${n >= DECK_SETTINGS.copies ? 'disabled' : ''}>${DECK_SETTINGS.copies}</button></div></div></div>`; }).join(''); }).join('') : '<p class="empty">Choose a card from the gallery to start building.</p>'; }
 function renderDeckGrid(entries) {
-    const types = ['Unit', 'Pilot', 'Command', 'Base'];
+    const types = DECK_SETTINGS.types;
     const groups = types.map(type => [type, entries.filter(([id]) => byId.get(id)?.type === type)]);
     const other = entries.filter(([id]) => !types.includes(byId.get(id)?.type));
     if (other.length)
@@ -68,8 +68,8 @@ function fitDeckManagerCards() {
   // Use a shared column count to keep the four quadrants visually consistent.
   // Prefer readable artwork, but use additional columns when it helps the
   // two rows of categories fit in the available screen height.
-  let chosen = 4;
-  for (let columns = 3; columns <= 8; columns++) {
+  let chosen = DECK_SETTINGS.grid.initial;
+  for (let columns = DECK_SETTINGS.grid.min; columns <= DECK_SETTINGS.grid.max; columns++) {
     viewer.style.setProperty('--deck-square-columns', columns);
     if (display.scrollHeight <= available) { chosen = columns; break; }
     chosen = columns;
@@ -126,12 +126,12 @@ function parseDeckText(input) { const result = {}, errors = []; for (const [inde
         errors.push(`Line ${index + 1}: Unknown or token card ${id}`);
         continue;
     }
-    if (!Number.isSafeInteger(count) || count < 1 || count > 4) {
-        errors.push(`Line ${index + 1}: Quantity must be 1–4`);
+    if (!Number.isSafeInteger(count) || count < 1 || count > DECK_SETTINGS.copies) {
+        errors.push(`Line ${index + 1}: Quantity must be 1–${DECK_SETTINGS.copies}`);
         continue;
     }
-    if ((result[id] || 0) + count > 4) {
-        errors.push(`Line ${index + 1}: More than 4 copies of ${id}`);
+    if ((result[id] || 0) + count > DECK_SETTINGS.copies) {
+        errors.push(`Line ${index + 1}: More than ${DECK_SETTINGS.copies} copies of ${id}`);
         continue;
     }
     result[id] = (result[id] || 0) + count;
@@ -171,7 +171,7 @@ $('import').onclick = () => { const raw = $('deckText').value; if (!raw.trim()) 
 // DECK MUTATION
 // ============================================================================
 function change(id, d) { if (isToken(byId.get(id) || {}))
-    return; let n = Math.max(0, Math.min(4, (deck[id] || 0) + d)); if (n)
+    return; let n = Math.max(0, Math.min(DECK_SETTINGS.copies, (deck[id] || 0) + d)); if (n)
     deck[id] = n;
 else
     delete deck[id]; renderDeck(); }
@@ -210,4 +210,3 @@ function matches(c) { if (c.type === 'Unit') {
 } return []; }
 
 // #endregion
-

@@ -3,12 +3,12 @@
    Edit these settings to update every public page at once.
    ===================================================================== */
 const SHARED_HEADER_CONFIG = {
-  logoSrc: 'images/Branding/logo.png',
-  homeUrl: 'index.html',
-  cardsHomeUrl: 'index.html#cards',
-  streamsUrl: 'streams.html',
-  pairCreatorUrl: 'GCGPairCreator.html',
-  adminUrl: 'admin.html',
+  logoSrc: GCGImages.icon('logo'),
+  homeUrl: GCGSite.page('home'),
+  cardsHomeUrl: GCGSite.page('home') + '#cards',
+  streamsUrl: GCGSite.page('streams'),
+  pairCreatorUrl: GCGSite.page('pairCreator'),
+  adminUrl: GCGSite.page('admin'),
   logoAlt: "Masa's GCG Hub",
   homeLabel: 'Home',
   tabs: [
@@ -24,20 +24,11 @@ const SHARED_HEADER_CONFIG = {
    and HTML are shared. This script runs at the old header position so
    existing scripts can still find the header immediately. */
 (function renderSharedHeader() {
-  const isDeckBuilder = /\/deckbuilder\//i.test(location.pathname);
-  const prefix = isDeckBuilder ? '../' : '';
-  const c = isDeckBuilder ? {
-    ...SHARED_HEADER_CONFIG,
-    logoSrc: prefix + SHARED_HEADER_CONFIG.logoSrc,
-    homeUrl: prefix + SHARED_HEADER_CONFIG.homeUrl,
-    cardsHomeUrl: prefix + SHARED_HEADER_CONFIG.cardsHomeUrl,
-    streamsUrl: prefix + SHARED_HEADER_CONFIG.streamsUrl,
-    pairCreatorUrl: prefix + SHARED_HEADER_CONFIG.pairCreatorUrl,
-    adminUrl: prefix + SHARED_HEADER_CONFIG.adminUrl
-  } : SHARED_HEADER_CONFIG;
-  const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const isHome = page === 'index.html' && !isDeckBuilder;
-  const isStreams = page === 'streams.html';
+  const isDeckBuilder = location.pathname.startsWith(new URL(GCGSite.page('deck')).pathname);
+  const c = SHARED_HEADER_CONFIG;
+  const page = (location.pathname.split('/').pop() || '').toLowerCase();
+  const isHome = !isDeckBuilder && (!page || location.pathname === new URL(c.homeUrl).pathname);
+  const isStreams = location.pathname === new URL(c.streamsUrl).pathname;
   const isPromos = page === 'storepromos.html' || page === 'ex-base-resource-promos.html';
   const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const logo = `<a class="header-brand" href="${esc(c.homeUrl)}" aria-label="Masa's GCG Hub home"><img class="brand-logo" src="${esc(c.logoSrc)}" alt="${esc(c.logoAlt)}"></a>`;

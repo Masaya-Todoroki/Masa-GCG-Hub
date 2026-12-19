@@ -2,20 +2,25 @@
 
 <html lang="en">
 <head>
+<script src="js/site-config.js"></script>
+<script src="js/image-config.js"></script>
 <!-- GCG PAGE SETTINGS: Update page title, navigation URLs, and content below. Shared visual settings: css/pages/*.css; page behaviour: js/*.js. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>
    EX Promo Gallery
   </title>
-<link href="css/pages/home.css" rel="stylesheet"/>
-<link href="css/pages/ex-promos.css" rel="stylesheet"/>
+<link href="css/site-colours.css" rel="stylesheet"/>
+<link href="css/pages/site-foundation.css" rel="stylesheet"/>
+<link href="css/pages/home.css?v=shared1" rel="stylesheet"/>
+<link href="css/pages/ex-promos.css?v=shared1" rel="stylesheet"/>
+<link href="css/pages/promo-gallery.css" rel="stylesheet"/>
 <link href="css/shared-header.css" rel="stylesheet"/></head>
-<body class="gcg-promo-page">
-<a aria-label="Admin Mode — open admin dashboard" class="gcg-admin-indicator" hidden="" href="admin.html" id="gcg-admin-indicator">
+<body class="gcg-promo-page ex-gallery">
+<a aria-label="Admin Mode — open admin dashboard" class="gcg-admin-indicator" hidden="" href="admin.html" data-gcg-page="admin" id="gcg-admin-indicator">
    Admin Mode
   </a>
-<script src="js/shared-header.js"></script>
+<script src="js/shared-header.js?v=shared1"></script>
 <header>
 <div class="eyebrow">
     CARD COLLECTION / PROMOTIONAL CARDS
@@ -54,9 +59,9 @@
    </div>
 <img id="viewerImg"/>
 </div>
-<script src="js/image-extension-fallback.js">
+<script src="js/image-extension-fallback.js?v=shared1">
 </script>
-<script defer="" src="js/ex-base-resource-promos-app.js">
+<script defer="" src="js/ex-base-resource-promos-app.js?v=shared1">
 </script>
 <script defer="" src="js/promo-header.js">
 </script>

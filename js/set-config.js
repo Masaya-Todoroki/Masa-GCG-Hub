@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
     'use strict';
-    const CSV_URL = new URL('../data/sets.csv', document.currentScript.src).href;
+    const CSV_URL = GCGData.sets;
     const CONFIG_TIMEOUT_MS = 12000;
     const COLUMNS = ['DeckBuilder', 'ProxyMaker', 'Streams', 'AAPairings', 'Reveals', 'AASP', 'Homepage', 'PairCreator', 'AAPreview'];
     let pending = null;

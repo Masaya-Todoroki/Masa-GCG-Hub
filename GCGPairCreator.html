@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
+<script src="js/site-config.js"></script>
+<script src="js/image-config.js"></script>
+<script src="js/card-data.js"></script>
+<script src="js/pairing-data.js"></script>
   <!-- GCG PAGE SETTINGS: Update page title, navigation URLs, and content below. Shared visual settings: css/pages/*.css; page behaviour: js/*.js. -->
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -128,13 +132,13 @@
      Add Unrevealed Card
     </h2>
     <p>
-     Enter the last three digits of the GD06 card ID.
+     Enter the last three digits of the <span data-managed-set></span> card ID.
     </p>
     <div class="add-card-id-row">
      <span class="add-card-prefix">
-      GD06-
+      <span data-managed-set></span>-
      </span>
-     <input aria-label="Last three digits of GD06 card ID" autocomplete="off" class="add-card-input" id="add-card-input" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" placeholder="050" type="text"/>
+     <input aria-label="Last three digits of card ID" autocomplete="off" class="add-card-input" id="add-card-input" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" placeholder="050" type="text"/>
     </div>
     <div class="modal-message" id="add-card-feedback" style="min-height:1.4em;margin:10px 0;">
     </div>
@@ -162,7 +166,7 @@
      Remove Added Card
     </h2>
     <p>
-     Only manually added cards outside the GD06 CSV can be removed. Deleting a card also deletes all of its saved pairs.
+     Only manually added cards outside the <span data-managed-set></span> CSV can be removed. Deleting a card also deletes all of its saved pairs.
     </p>
     <select aria-label="Manually added card" class="set-select" id="manage-card-select">
     </select>
@@ -194,16 +198,16 @@
     </button>
    </div>
   </div>
-  <script src="js/image-extension-fallback.js">
+  <script src="js/image-extension-fallback.js?v=shared1">
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js">
   </script>
   <script src="js/admin-config.js">
   </script>
-  <script defer src="js/set-config.js?v=1"></script>
-<script defer="" src="js/GCGPairCreator-config.js?v=sets1">
+  <script defer src="js/set-config.js?v=shared1"></script>
+<script defer="" src="js/GCGPairCreator-config.js?v=shared1">
   </script>
-  <script defer="" src="js/GCGPairCreator-app.js?v=sets1">
+  <script defer="" src="js/GCGPairCreator-app.js?v=shared1">
   </script>
  </body>
 </html>

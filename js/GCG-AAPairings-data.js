@@ -1,14 +1,5 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/GCG-AAPairings-data.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
-// Supabase connection.
-// Paste the complete Publishable key below. Do not use the service_role key.
-const SUPABASE_URL = "https://vixudhbgvihtdynhcfey.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_zBf__8-D1Tu01z6i8Tg96g_Rx4BL33r";
+const SUPABASE_URL = window.GCG_SUPABASE_URL;
+const SUPABASE_PUBLISHABLE_KEY = window.GCG_SUPABASE_PUBLISHABLE_KEY;
 // The existing secret shortcut / long-press unlocks all hidden sets.
 const HIDDEN_SET_CODES = new Set();
 const PREVIEW_SESSION_KEY = "gcg-aa-hidden-preview";
@@ -50,17 +41,13 @@ const emptyMessage = document.getElementById("empty-message");
 const searchInput = document.getElementById("search-input");
 const galleryEmpty = document.getElementById("gallery-empty");
 function getImage(cardId) {
-    return `${currentSet.imageFolder}/${cardId}.webp`;
+    return GCGImages.card(cardId, 'alt');
 }
 // Try the alt art first, then the regular card, then a generic placeholder.
 function enableImageFallback(img, cardId) {
     if (!img)
         return;
-    const setCode = cardId.split("-")[0];
-    const fallbackImages = [
-        `DeckBuilder/Cards/${setCode}/${cardId}.webp`,
-        "images/basic/Card_White.png"
-    ];
+    const fallbackImages = [GCGImages.card(cardId), GCGImages.cardBack];
     let nextFallback = 0;
     img.addEventListener("error", () => {
         if (nextFallback < fallbackImages.length) {
@@ -69,83 +56,11 @@ function enableImageFallback(img, cardId) {
         }
     });
 }
-// Supports GD04-001, EB01-001, ST01-001, or similar future set codes.
-function extractCardId(value) {
-    return String(value || "").substring(0, 8).toUpperCase();
-}
-function removeCardId(value) {
-    return String(value || "").replace(/[A-Z]{2}\d{2}-\d{3}/i, "").trim();
-}
-function normalizeName(value) {
-    return String(value || "")
-        .trim()
-        .replace(/\s+/g, " ")
-        .replace(/[“”]/g, '"')
-        .replace(/[‘’]/g, "'");
-}
-function parseCSVLine(line) {
-    const values = [];
-    let current = "";
-    let inQuotes = false;
-    for (let i = 0; i < line.length; i++) {
-        const char = line[i];
-        const nextChar = line[i + 1];
-        if (char === '"') {
-            if (inQuotes && nextChar === '"') {
-                current += '"';
-                i++;
-            }
-            else {
-                inQuotes = !inQuotes;
-            }
-        }
-        else if (char === "," && !inQuotes) {
-            values.push(current);
-            current = "";
-        }
-        else {
-            current += char;
-        }
-    }
-    values.push(current);
-    return values.map(value => value.trim());
-}
-function parseCSV(text) {
-    const lines = text
-        .split(/\r?\n/)
-        .filter(line => line.trim() !== "");
-    if (lines.length < 2) {
-        return [];
-    }
-    const result = [];
-    for (let i = 1; i < lines.length; i++) {
-        const cols = parseCSVLine(lines[i]);
-        // Only the first two CSV columns are used:
-        // 0 = Type
-        // 1 = Card name with ID at front, e.g. "GD04-001 Gundam"
-        // Any older pairing columns after this are deliberately ignored.
-        const type = (cols[0] || "").trim();
-        const id = extractCardId(cols[1]);
-        const name = normalizeName(removeCardId(cols[1] || ""));
-        if (!id || !name) {
-            console.log("Skipped row because ID or name was missing:", cols);
-            continue;
-        }
-        result.push({
-            id,
-            type,
-            name
-        });
-    }
-    return result;
-}
-function getFolderFromUrl(url) {
-    const lastSlashIndex = String(url || "").lastIndexOf("/");
-    return lastSlashIndex === -1 ? "" : String(url).slice(0, lastSlashIndex + 1);
-}
-async function loadPricingLinks(csvUrl) {
+const {parseCSVLine, extractCardId} = GCGPairingData;
+const parseCSV = text => GCGPairingData.parseCSV(text, true);
+async function loadPricingLinks() {
     pricingLinks = {};
-    const pricingUrl = `${getFolderFromUrl(csvUrl)}AAPricing.csv`;
+    const pricingUrl = GCGData.pricing;
     try {
         const response = await fetch(pricingUrl);
         if (!response.ok) {

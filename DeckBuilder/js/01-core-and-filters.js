@@ -1,19 +1,17 @@
 
-   
+
 
 // #region Application State & Common Utilities
 // ============================================================================
 // APPLICATION STATE & COMMON UTILITIES
 // ============================================================================
-let cards = [], byId = new Map(), deck = {}, page = 0, selected = null, visibleCount = 48;
+const PAGE = DECK_SETTINGS.pageSize;
+let cards = [], byId = new Map(), deck = {}, page = 0, selected = null, visibleCount = PAGE;
 let inspectorMatches = null; // Frozen ordering for the currently inspected card.
 let tokensByCard = new Map(); // Card ID -> token IDs.
 let creatorsByToken = new Map(); // Token ID -> card IDs, directly from Data/tokens.json.
-const PAGE = 48, $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const img = c => {
-    const folder = /^T-\d+$/i.test(c.id) ? 'Tokens' : c.id.split('-')[0];
-    return `Cards/${esc(folder)}/${esc(c.id)}.webp`;
-};
+const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const img = c => esc(GCGImages.card(c.id));
 const arr = x => Array.isArray(x) ? x : [];
 const pilotNames = c => arr(c.pilot?.names).length ? arr(c.pilot.names) : c.pilot?.name ? [c.pilot.name] : c.type === 'Pilot' ? [c.name] : [];
 // Command/Pilot traits may be on the card itself (new JSON) or inside pilot (legacy JSON).
@@ -120,8 +118,8 @@ const openColourGroups = new Set();
 // COLOUR FILTERS
 // ============================================================================
 function setupColorFilters() {
-    const order = ['Blue', 'Green', 'Red', 'Purple', 'White'];
-    const palette = { Blue: ['#2267c5', '#192e4c', '#35619a'], Green: ['#25864c', '#193b2d', '#34724e'], Red: ['#c6404b', '#45232e', '#92505a'], Purple: ['#8046bb', '#322442', '#68478a'], White: ['#b7c1d0', '#424a56', '#8e9baa'] };
+    const palette = DECK_SETTINGS.filterColours;
+    const order = Object.keys(palette);
     const available = new Set(cards.filter(c => !isToken(c)).map(c => c.color).filter(Boolean));
     $('colorFilters').innerHTML = '';
     for (const color of order) {
@@ -157,33 +155,29 @@ function updateColorFilters() {
 // SEARCH, SORT & CARD FILTERING
 // ============================================================================
 function filtered() {
-    const q = $('search').value.trim().toLowerCase();
-    const cols = selectedColors, t = $('type').value;
-    const eligible = c => !isToken(c) && selectedSets.has(c.id.split('-')[0]) && (!cols.size || cols.has(c.color)) && (!t || c.type === t);
-    const directMatch = c => !q || (q === 'token' && (tokensByCard.get(c.id)?.length || 0) > 0) ||
-        [c.id, c.name, ...arr(c.traits), ...pilotNames(c), ...pilotTraits(c), ...arr(c.keywords)].join(' ').toLowerCase().includes(q);
+    const search = GCGCardSearch.query($('search').value, {
+        fields: c => [...arr(c.traits), ...pilotNames(c), ...pilotTraits(c), ...arr(c.keywords)],
+        special: (c, text) => text === 'token' && tokensByCard.get(c.id)?.length > 0
+    });
+    const filter = GCGCardSearch.filter({sets: selectedSets, colours: selectedColors, type: $('type').value});
+    const eligible = c => !isToken(c) && filter(c);
+    const directMatch = search.matches;
     const direct = cards.filter(c => eligible(c) && directMatch(c));
     const sort = $('sort').value;
     const sortCards = list => {
         if (sort === 'name') list.sort((a, b) => (a.name || '').localeCompare(b.name || '') * (sortAscending ? 1 : -1));
         else if (sort === 'level') list.sort((a, b) => ((Number(a.level) || 0) - (Number(b.level) || 0)) * (sortAscending ? 1 : -1) || a.id.localeCompare(b.id));
-        else list.sort((a, b) => {
-            // EB stays at the end regardless of sort direction.
-            const ebA = /^EB/i.test(a.id), ebB = /^EB/i.test(b.id);
-            if (ebA !== ebB) return ebA ? 1 : -1;
-            return a.id.localeCompare(b.id, undefined, {numeric:true}) * (sortAscending ? 1 : -1);
-        });
+        else list.sort((a, b) => GCGCardSearch.compare(a, b, sortAscending));
         return list;
     };
-    if (!q) return sortCards(direct);
+    if (!search.text) return sortCards(direct);
     // Include Units linked/paired with directly matching Pilots, after all direct search results.
     // Use the same compatibility rules as the card inspector.
     const matchingPilots = cards.filter(c => isPilot(c) && directMatch(c));
     const directIds = new Set(direct.map(c => c.id));
     const linkedUnits = matchingPilots.length ? cards.filter(c => c.type === 'Unit' && eligible(c) && !directIds.has(c.id) &&
         matchingPilots.some(p => { const result = match(c, p); return result.link || result.pair; })) : [];
-    return [...sortCards(direct), ...sortCards(linkedUnits)];
+    return [...search.ordered(sortCards(direct)), ...sortCards(linkedUnits)];
 }
 
 // #endregion
-

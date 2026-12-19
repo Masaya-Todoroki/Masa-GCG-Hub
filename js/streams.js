@@ -1,5 +1,45 @@
 (()=>{
-    'use strict';const $=id=>document.getElementById(id),url=window.GCG_SUPABASE_URL,key=window.GCG_SUPABASE_PUBLISHABLE_KEY;const valid=window.supabase&&/^https:\/\/.+\.supabase\.co\/?$/.test(url||'')&&key&&!key.startsWith('PASTE_');let client,admin=false,me=null,nickname=localStorage.getItem('gcg_chat_nickname')||'',lastSend=0,channel=null;const feedback=(s)=>$('chat-feedback').textContent=s;function videoId(raw){
+    'use strict';
+    // STREAM SETTINGS — refresh, card draws, avatars and chat reactions.
+    const CHAT_SETTINGS = {
+        sendDelayMs: 4000, historyLimit: 100, pollMs: 15000,
+        reactionMs: 4000, profileDelayMs: 1200, captureTimeoutMs: 5000
+    };
+    // Admin-triggered refresh configuration.
+    const STREAM_REFRESH_SETTINGS = {
+        countdownSeconds: 5
+    };
+    // Shared card-draw animation settings.
+    const CARD_DRAW_SETTINGS = { event: 'card-draw', displayDurationMs: 4800 };
+    // Avatar profile v13: CSV-backed local customiser; no database migration required.
+    const PROFILE_VERSION = 'gcg_chat_profile_v1';
+    const PROFILE_COLORS = ['#FFFFFF','#FFCE70','#FF8B9B','#BDA4FF','#72E6CB','#8BCBFF','#FFE681','#FFA775'];
+    const AVATAR_SETTINGS = {
+        size: 0.125,       // Avatar width as a fraction of video height (0.125 = 12.5%).
+        bottomOffset: 0,   // Pixels above the bottom of the video, at 450px video height.
+        moveSpeed: 1,      // Multiplier for walking speed (1 = default).
+        nameScale: 1       // Multiplier for name text size (1 = default).
+    };
+    const NAME_COLOR_CACHE_KEY='gcg_stream_name_colors_v1';
+    const FINGER_TONES = ['☝️', '☝🏻', '☝🏼', '☝🏽', '☝🏾', '☝🏿', 'shining-finger', 'darkness-finger'];
+    const CUSTOM_FINGERS = {
+        'shining-finger': GCGImages.roots.emoji+'/'+GCGImages.emoji.shining,
+        'darkness-finger': GCGImages.roots.emoji+'/'+GCGImages.emoji.darkness
+    };
+    const REACTIONS = ['🔥', '❤️', '😂', '💯', ...FINGER_TONES];
+    const emojiGroups = [
+      ['Faces', '😀 😃 😄 😁 😆 😅 😂 🤣 🥲 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🥸 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🫣 🤭 🫢 🤫 🤥 😶 😐 😑 😬 🙄 😯 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👻 💀 ☠️ 👽 🤖 💩'],
+      ['Hands', '👍 👎 👊 ✊ 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✌️ 🤞 🫰 🤟 🤘 👌 🤌 🤏 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐️ 🖖 👋 🤙 💪 🦾 🖕 🫶 ❤️'],
+      ['Hearts', '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❤️‍🔥 ❤️‍🩹 💕 💞 💓 💗 💖 💘 💝 💟 ❣️ 💯 🔥 ✨ ⭐ 🌟 💫 🎉 🎊 💥 💢 💦 💨 💬 💤'],
+      ['Animals', '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🦎 🐙 🦑 🦀 🐠 🐟 🐬 🦈 🐳 🐊 🦖 🦕'],
+      ['Food', '🍎 🍏 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🍆 🥦 🥬 🥒 🌶️ 🌽 🥕 🥔 🍞 🥐 🥨 🧀 🍖 🍗 🥩 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🍜 🍣 🍙 🍚 🍛 🍰 🎂 🍪 🍩 🍫 🍬 🍭 ☕ 🍵 🧋 🍺'],
+      ['Activities', '⚽ 🏀 🏈 ⚾ 🎾 🏐 🎱 🏓 🏸 🥊 🥋 🎮 🕹️ 🎲 ♟️ 🎯 🎨 🎭 🎬 🎤 🎧 🎼 🎹 🥁 🎸 🎺 🎻 🏆 🥇 🥈 🥉 🚀 🛸 🚗 🏎️ ✈️ 🌍 🌙 ☀️ 🌈 ⚡ ☄️'],
+      ['Symbols', '✅ ❌ ❗ ❓ ‼️ ⁉️ ⭕ ❎ ✔️ ✖️ ➕ ➖ ➗ ♻️ ⚠️ 🚫 🔞 💢 💯 🆗 🆒 🆕 🆙 🆓 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🏳️ 🏴 🏁']
+    ].map(([name, values]) => ({name, emojis: values.split(' ')}));
+
+
+
+    const $=id=>document.getElementById(id),url=window.GCG_SUPABASE_URL,key=window.GCG_SUPABASE_PUBLISHABLE_KEY;const valid=window.supabase&&/^https:\/\/.+\.supabase\.co\/?$/.test(url||'')&&key&&!key.startsWith('PASTE_');let client,admin=false,me=null,nickname=localStorage.getItem('gcg_chat_nickname')||'',lastSend=0,channel=null;const feedback=(s)=>$('chat-feedback').textContent=s;function videoId(raw){
         try{
             const u=new URL(raw);const host=u.hostname.toLowerCase().replace(/^www\./,'');let id='';if(host==='youtu.be')id=u.pathname.slice(1).split('/')[0];else if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){
                 if(u.pathname==='/watch'||u.pathname==='/live')id=u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.split('/')[2];else if(u.pathname.startsWith('/shorts/')||u.pathname.startsWith('/embed/'))id=u.pathname.split('/')[2]
@@ -30,17 +70,6 @@
         }
         showStream(data)
     }
-    // Stream deployment / refresh configuration.
-    const STREAM_REFRESH_SETTINGS = {
-        pageVersion: '20261129-r17', // Match streams in version.json when deploying.
-        checkIntervalMs: 60000,
-        countdownSeconds: 5
-    };
-    // Shared card-draw animation settings.
-    const CARD_DRAW_SETTINGS = { event: 'card-draw', displayDurationMs: 4800 };
-    // Avatar profile v13: CSV-backed local customiser; no database migration required.
-    const PROFILE_VERSION = 'gcg_chat_profile_v1';
-    const PROFILE_COLORS = ['#FFFFFF','#FFCE70','#FF8B9B','#BDA4FF','#72E6CB','#8BCBFF','#FFE681','#FFA775'];
     let avatarList = {Pilots:[],Units:[]};
     let avatarCategory = 'Pilots';
     let selectedAvatar = '';
@@ -48,11 +77,7 @@
     let draftAvatar = '';
     let draftColor = '#FFFFFF';
     const profileKey = () => me?.id ? PROFILE_VERSION + ':' + me.id : PROFILE_VERSION;
-    function avatarUrl(id) {
-        const [category,filename] = (id||'').split('/');
-        if (!['Pilots','Units'].includes(category) || !/^[a-z0-9_ ()-]+$/i.test(filename||'')) return '';
-        return 'images/Avatars/'+category+'/'+encodeURIComponent(filename);
-    }
+    const avatarUrl = GCGData.avatarUrl;
     function imageWithFallback(img,id) {
         const base = avatarUrl(id);
         if (!base) {img.hidden=true;img.removeAttribute('src');return;}
@@ -117,18 +142,11 @@
     }
     async function loadAvatars() {
         try {
-            const response=await fetch('data/Avatars.csv',{cache:'no-cache'});
-            if(!response.ok) throw new Error('HTTP '+response.status);
-            const csv=(await response.text()).replace(/^\uFEFF/,'').trim().split(/\r?\n/);
-            const headers=csv.shift().split(',').map(x=>x.trim());
-            const columns={Units:headers.indexOf('Units'),Pilots:headers.indexOf('Pilots')};
-            avatarList={Pilots:[],Units:[]};
-            for(const row of csv) {
-                const values=row.split(',');
-                for(const category of ['Pilots','Units']){
-                    const value=values[columns[category]]?.trim();
-                    if(value && /^[a-z0-9_ ()-]+$/i.test(value)) avatarList[category].push(value);
-                }
+            const ids = await GCGData.avatars();
+            avatarList = Object.fromEntries(GCGData.categories.map(category => [category, []]));
+            for (const id of ids) {
+                const [category, file] = id.split('/');
+                avatarList[category].push(file);
             }
             $('avatar-feedback').textContent='';
         } catch(e) {
@@ -199,12 +217,6 @@
     }
     initProfileEditor();
     // AVATAR SETTINGS — edit these values to customise the overlay.
-    const AVATAR_SETTINGS = {
-        size: 0.125,       // Avatar width as a fraction of video height (0.125 = 12.5%).
-        bottomOffset: 0,   // Pixels above the bottom of the video, at 450px video height.
-        moveSpeed: 1,      // Multiplier for walking speed (1 = default).
-        nameScale: 1       // Multiplier for name text size (1 = default).
-    };
     // Viewer avatars: Presence synchronises profiles, but movement stays browser-local.
     const avatarLayer=$('stream-avatar-layer');
     const avatarToggle=$('avatars-toggle');
@@ -214,7 +226,6 @@
     const activeNameColors=new Map();
     // Retain the most recently observed colour after a viewer disconnects.
     // This cache is browser-local; shared history needs a Supabase profile table.
-    const NAME_COLOR_CACHE_KEY='gcg_stream_name_colors_v1';
     const rememberedNameColors=new Map();
     try {
         const saved=JSON.parse(localStorage.getItem(NAME_COLOR_CACHE_KEY)||'{}');
@@ -294,7 +305,7 @@
             console.warn('Profile broadcast failed:',err);
             profileBroadcastPending=true;
             clearTimeout(profileBroadcastTimer);
-            profileBroadcastTimer=setTimeout(flushProfileBroadcast,1200);
+            profileBroadcastTimer=setTimeout(flushProfileBroadcast,CHAT_SETTINGS.profileDelayMs);
         }
     }
     function receiveRemoteProfile(payload){
@@ -417,17 +428,7 @@
     $('profile-close').addEventListener('click',()=> $('nickname-dialog').close());
     // Card images are served from the existing DeckBuilder collection.
     // Try the common set-folder and flat-folder layouts without copying card assets.
-    function cardImageCandidates(id){
-        const set=id.split('-')[0];
-        return [
-            `DeckBuilder/Cards/${set}/${id}.webp`,
-            `DeckBuilder/Cards/${id}.webp`,
-            `DeckBuilder/Cards/${set}/${id}.png`,
-            `DeckBuilder/Cards/${id}.png`,
-            `Cards/${set}/${id}.webp`,
-            `Cards/${id}.webp`
-        ];
-    }
+    const cardImageCandidates = id => GCGImages.artwork(id, 'standard', true);
     function setCardImage(img,id){
         const paths=cardImageCandidates(id);let index=0;
         img.onerror=()=>{index++;if(index<paths.length)img.src=paths[index];else img.alt=`Card image unavailable: ${id}`;};
@@ -456,7 +457,7 @@
         walker.element.querySelectorAll('.stream-walker-drawn-card').forEach(el=>el.remove());
         const holder=document.createElement('div');holder.className='stream-walker-drawn-card';
         const flipper=document.createElement('div');flipper.className='stream-walker-card-flipper';
-        const back=document.createElement('div');back.className='stream-walker-card-back';back.style.backgroundImage="url('images/basic/Card_White.png')";back.style.backgroundSize='contain';back.style.backgroundPosition='center';back.style.backgroundRepeat='no-repeat';
+        const back=document.createElement('div');back.className='stream-walker-card-back';back.style.backgroundImage='url("'+GCGImages.cardBack+'")';back.style.backgroundSize='contain';back.style.backgroundPosition='center';back.style.backgroundRepeat='no-repeat';
         const front=document.createElement('img');front.className='stream-walker-card-front';front.alt='Drawn card';setCardImage(front,id);
         flipper.append(back,front);holder.append(flipper);walker.element.append(holder);
         setTimeout(()=>holder.remove(),CARD_DRAW_SETTINGS.displayDurationMs);
@@ -518,7 +519,7 @@
         =await client.from('gcg_chat_messages').select('id,nickname,message,is_admin,created_at').order('created_at',{
             ascending:false
         }
-        ).limit(100);if(error){
+        ).limit(CHAT_SETTINGS.historyLimit);if(error){
             $('messages').textContent='Chat unavailable. Run STREAMS_SETUP.sql and check Supabase settings.';return
         }
         renderMessages((data||[]).reverse())
@@ -532,7 +533,7 @@
         if (gifMatch) {
             const img = document.createElement('img');
             img.className = 'msg-gif'; img.loading = 'lazy'; img.alt = 'GIF';
-            img.src = 'https://media.giphy.com/media/' + encodeURIComponent(gifMatch[1]) + '/giphy.gif';
+            img.src = window.GCG_GIPHY.media + encodeURIComponent(gifMatch[1]) + '/giphy.gif';
             target.append(img); return;
         }
         const codes = customEmojis.filter(e => /^:[a-z0-9_-]+:$/i.test(e.shortcode) && /^images\/emojis\/[a-zA-Z0-9_.-]+$/.test(e.image));
@@ -570,16 +571,7 @@
     });
     picker.querySelectorAll('[data-picker-tab]').forEach(b => b.addEventListener('click', () => setPickerTab(b.dataset.pickerTab)));
     // Lightweight native emoji picker: no third-party web component, database, or layout work on open.
-    const emojiGroups = [
-      ['Faces', '😀 😃 😄 😁 😆 😅 😂 🤣 🥲 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🥸 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🫣 🤭 🫢 🤫 🤥 😶 😐 😑 😬 🙄 😯 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👻 💀 ☠️ 👽 🤖 💩'],
-      ['Hands', '👍 👎 👊 ✊ 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✌️ 🤞 🫰 🤟 🤘 👌 🤌 🤏 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐️ 🖖 👋 🤙 💪 🦾 🖕 🫶 ❤️'],
-      ['Hearts', '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❤️‍🔥 ❤️‍🩹 💕 💞 💓 💗 💖 💘 💝 💟 ❣️ 💯 🔥 ✨ ⭐ 🌟 💫 🎉 🎊 💥 💢 💦 💨 💬 💤'],
-      ['Animals', '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🦎 🐙 🦑 🦀 🐠 🐟 🐬 🦈 🐳 🐊 🦖 🦕'],
-      ['Food', '🍎 🍏 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🍆 🥦 🥬 🥒 🌶️ 🌽 🥕 🥔 🍞 🥐 🥨 🧀 🍖 🍗 🥩 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🍜 🍣 🍙 🍚 🍛 🍰 🎂 🍪 🍩 🍫 🍬 🍭 ☕ 🍵 🧋 🍺'],
-      ['Activities', '⚽ 🏀 🏈 ⚾ 🎾 🏐 🎱 🏓 🏸 🥊 🥋 🎮 🕹️ 🎲 ♟️ 🎯 🎨 🎭 🎬 🎤 🎧 🎼 🎹 🥁 🎸 🎺 🎻 🏆 🥇 🥈 🥉 🚀 🛸 🚗 🏎️ ✈️ 🌍 🌙 ☀️ 🌈 ⚡ ☄️'],
-      ['Symbols', '✅ ❌ ❗ ❓ ‼️ ⁉️ ⭕ ❎ ✔️ ✖️ ➕ ➖ ➗ ♻️ ⚠️ 🚫 🔞 💢 💯 🆗 🆒 🆕 🆙 🆓 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🏳️ 🏴 🏁']
-    ].map(([name, values]) => ({name, emojis: values.split(' ')}));
-    let emojiCategory = 'Faces';
+    let emojiCategory = emojiGroups[0].name;
     const emojiGrid = $('emoji-grid'), emojiSearch = $('emoji-search');
     const categoryBar = $('emoji-categories');
     for (const group of emojiGroups) {
@@ -609,7 +601,7 @@
         const input = $('message-input'); input.setRangeText(button.textContent, input.selectionStart, input.selectionEnd, 'end'); input.focus();
     });
     renderEmojiGrid();
-    fetch('custom-emojis.json').then(r => r.ok ? r.json() : { emojis: [] }).then(data => {
+    fetch(GCGData.emojis).then(r => r.ok ? r.json() : { emojis: [] }).then(data => {
         customEmojis = Array.isArray(data.emojis) ? data.emojis.filter(e => e && /^:[a-z0-9_-]+:$/i.test(e.shortcode) && /^images\/emojis\/[a-zA-Z0-9_.-]+$/.test(e.image)) : [];
         const grid = $('custom-results'); grid.replaceChildren();
         if (!customEmojis.length) { grid.textContent = 'Custom Gundam emotes coming soon!'; return; }
@@ -624,7 +616,7 @@
     async function sendGif(id) {
         if (!/^[a-zA-Z0-9_-]{4,100}$/.test(id)) return;
         if (!client || !me || !nickname) { feedback('Join the chat first.'); return; }
-        if (Date.now() - lastSend < 4000) { feedback('Please wait a few seconds between messages.'); return; }
+        if (Date.now() - lastSend < CHAT_SETTINGS.sendDelayMs) { feedback('Please wait a few seconds between messages.'); return; }
         const { error } = await client.rpc('gcg_send_chat_message', { p_nickname: nickname, p_message: ':gif:' + id + ':' });
         if (error) { feedback(error.message); return; }
         lastSend = Date.now(); picker.hidden = true; await loadMessages();
@@ -636,10 +628,10 @@
         if (gifAbort) gifAbort.abort(); gifAbort = new AbortController();
         $('gif-status').textContent = 'Loading GIFs…';
         const endpoint = term ? 'search' : 'trending';
-        const params = new URLSearchParams({ api_key: apiKey, limit: '16', rating: 'pg-13' });
+        const params = new URLSearchParams({ api_key: apiKey, limit: window.GCG_GIPHY.limit, rating: window.GCG_GIPHY.rating });
         if (term) params.set('q', term);
         try {
-            const response = await fetch('https://api.giphy.com/v1/gifs/' + endpoint + '?' + params, { signal: gifAbort.signal });
+            const response = await fetch(window.GCG_GIPHY.api + endpoint + '?' + params, { signal: gifAbort.signal });
             if (response.status === 429) { gifBlocked = true; $('gif-limit').hidden = false; $('gif-results').replaceChildren(); $('gif-status').textContent = ''; return; }
             if (!response.ok) throw new Error('GIF search unavailable (' + response.status + ')');
             const json = await response.json(); const grid = $('gif-results'); grid.replaceChildren();
@@ -677,7 +669,7 @@
         me=user;restoreProfile();startAvatarPresence();const {
             data:allowed
         }
-        =await client.rpc('gcg_is_admin');admin=allowed===true;playerLockButton.hidden=!admin;if(!admin)setPlayerLock(false);$('admin-link').hidden=!admin;$('admin-panel').hidden=!admin;checkPageVersion();captureUi();setNickname();await Promise.all([loadStream(),loadMessages()]);lastRefreshCommand = await readRefreshCommand();refreshBaselineLoaded = true;if(!nickname)promptNickname();channel=client.channel('gcg-streams-updates').on('postgres_changes',{
+        =await client.rpc('gcg_is_admin');admin=allowed===true;playerLockButton.hidden=!admin;if(!admin)setPlayerLock(false);$('admin-link').hidden=!admin;$('admin-panel').hidden=!admin;captureUi();setNickname();await Promise.all([loadStream(),loadMessages()]);lastRefreshCommand = await readRefreshCommand();refreshBaselineLoaded = true;if(!nickname)promptNickname();channel=client.channel('gcg-streams-updates').on('postgres_changes',{
             event:'*',schema:'public',table:'gcg_chat_messages'
         }
         ,()=>loadMessages()).on('postgres_changes',{
@@ -690,14 +682,9 @@
                 loadMessages();loadStream()
             }
         }
-        ,15000)
+        ,CHAT_SETTINGS.pollMs)
     }
     // Broadcast transient reactions; they are not saved to the chat database.
-    const FINGER_TONES = ['☝️', '☝🏻', '☝🏼', '☝🏽', '☝🏾', '☝🏿', 'shining-finger', 'darkness-finger'];
-    const CUSTOM_FINGERS = {
-        'shining-finger': 'images/emojis/ShiningFinger.webp',
-        'darkness-finger': 'images/emojis/DarknessFinger.webp'
-    };
     function setFingerContent(element, tone) {
         element.replaceChildren();
         if (CUSTOM_FINGERS[tone]) {
@@ -710,7 +697,6 @@
             element.textContent = tone;
         }
     }
-    const REACTIONS = ['🔥', '❤️', '😂', '💯', ...FINGER_TONES];
     const fingerButton = $('finger-reaction');
     const fingerPicker = $('finger-tone-picker');
     const fingerStorageKey = 'gcg-finger-tone';
@@ -733,7 +719,7 @@
         item.style.setProperty('--reaction-drift', `${Math.round(Math.random() * 90 - 45)}px`);
         layer.appendChild(item);
         item.addEventListener('animationend', () => item.remove(), {once: true});
-        setTimeout(() => item.remove(), 4000);
+        setTimeout(() => item.remove(), CHAT_SETTINGS.reactionMs);
     }
 
     async function sendReaction(emoji) {
@@ -844,29 +830,7 @@
         if (event.key === 'Escape') fingerPicker.hidden = true;
     });
 
-    // Deployment checks notify admins only; never reload viewers automatically.
-    let automaticRefreshChecking = false;
-    async function checkPageVersion() {
-        if (!admin || automaticRefreshChecking || viewerRefreshPending) return;
-        automaticRefreshChecking = true;
-        const notice = $('stream-update-status');
-        try {
-            const response = await fetch(`version.json?check=${Date.now()}`, { cache: 'no-store' });
-            if (!response.ok) return;
-            const manifest = await response.json();
-            const latest = typeof manifest?.streams === 'string' ? manifest.streams.trim() : '';
-            if (!latest) return;
-            notice.hidden = latest === STREAM_REFRESH_SETTINGS.pageVersion;
-            notice.textContent = notice.hidden ? '' : `Streams update available (${latest}). Use Force Refresh All when ready.`;
-        } catch (error) {
-            console.warn('Stream update check unavailable:', error);
-        } finally {
-            automaticRefreshChecking = false;
-        }
-    }
-    setInterval(checkPageVersion, STREAM_REFRESH_SETTINGS.checkIntervalMs);
-
-    // Admin-triggered refresh is independent of automatic deployment checks.
+    // Admin-triggered viewer refresh.
     let lastRefreshCommand = null;
     let refreshBaselineLoaded = false;
     let viewerRefreshPending = false;
@@ -956,7 +920,7 @@
                 ,audio:false,preferCurrentTab:true,selfBrowserSurface:'include'
             }
             ); if(stream.getVideoTracks()[0]?.getSettings().displaySurface!=='browser')throw new Error('Please choose This Tab (not a window or screen).'); const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=stream;await v.play(); if(!v.videoWidth)await new Promise((resolve,reject)=>{
-                v.onloadedmetadata=resolve;setTimeout(()=>reject(new Error('Capture video did not start.')),5000)
+                v.onloadedmetadata=resolve;setTimeout(()=>reject(new Error('Capture video did not start.')),CHAT_SETTINGS.captureTimeoutMs)
             }
             ); captureStream=stream;captureVideo=v; stream.getVideoTracks()[0].addEventListener('ended',()=>{
                 stopCapture();captureFeedback.textContent='Capture stopped.'
@@ -1008,12 +972,7 @@
     async function loadCardPool(){
         if(!cardPoolPromise)cardPoolPromise=(async()=>{
             const setCodes=await window.GCGSets.enabled("Streams");
-            const responses=await Promise.allSettled(setCodes.map(async code=>{
-                const file=code+".json";
-                const response=await fetch(`DeckBuilder/Data/${file}`);
-                if(!response.ok)throw new Error(`${file}: HTTP ${response.status}`);
-                const data=await response.json();return Array.isArray(data)?data:Array.isArray(data.cards)?data.cards:[];
-            }));
+            const responses=await Promise.allSettled(setCodes.map(code => GCGData.loadCards(code)));
             cardById.clear();
             for(const result of responses){
                 if(result.status!=='fulfilled')continue;
@@ -1028,10 +987,10 @@
         return cardPoolPromise;
     }
     // Preload for chat history and immediate draws. Retry if files were temporarily unavailable.
-    loadCardPool().then(()=>{if(typeof loadMessages==='function')loadMessages()}).catch(()=>{});
+    loadCardPool().then(()=>{if (client) return loadMessages()}).catch(()=>{});
     $('draw-card').addEventListener('click',async()=>{
         if(!nickname||!me){promptNickname();return}
-        if(Date.now()-lastSend<4000){feedback('Please wait a few seconds between messages or draws.');return}
+        if(Date.now()-lastSend < CHAT_SETTINGS.sendDelayMs){feedback('Please wait a few seconds between messages or draws.');return}
         const button=$('draw-card');button.disabled=true;
         try{
             const cards=await loadCardPool();
@@ -1057,7 +1016,7 @@
     // Every viewer renders the same stored result; no additional database schema is needed.
     $('roll-dice').addEventListener('click',async()=>{
         if(!nickname||!me){promptNickname();return}
-        if(Date.now()-lastSend<4000){feedback('Please wait a few seconds between messages or rolls.');return}
+        if(Date.now()-lastSend < CHAT_SETTINGS.sendDelayMs){feedback('Please wait a few seconds between messages or rolls.');return}
         const button=$('roll-dice');button.disabled=true;
         const result=crypto.getRandomValues(new Uint32Array(1))[0]%6+1;
         lastSend=Date.now();
@@ -1071,7 +1030,7 @@
         finally{button.disabled=false}
     });
     $('edit-nickname').addEventListener('click',promptNickname);$('message-form').addEventListener('submit',async e=>{
-        e.preventDefault();const msg=$('message-input').value.trim();if(!msg||!nickname||!me)return;if(Date.now()-lastSend<4000){
+        e.preventDefault();const msg=$('message-input').value.trim();if(!msg||!nickname||!me)return;if(Date.now()-lastSend < CHAT_SETTINGS.sendDelayMs){
             feedback('Please wait a few seconds between messages.');return
         }
         lastSend=Date.now();$('send-button').disabled=true;const {

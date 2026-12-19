@@ -1,3 +1,9 @@
+// CATALOGUE SETTINGS — desktop and phone column defaults and slider limits.
+const COLUMN_SETTINGS = [
+    {id:'browserCardSize', property:'--browser-columns', key:'gcg_browser_columns', desktop:6, phone:3, min:2, max:12},
+    {id:'drawerCardSize', property:'--drawer-columns', key:'gcg_drawer_columns', desktop:7, phone:3, min:2, max:12}
+  ];
+
 // #region Application Initialisation
 // ============================================================================
 // APPLICATION INITIALISATION
@@ -8,23 +14,12 @@ async function start() {
             throw new Error('Open this page with VS Code Live Server or GitHub Pages to load JSON card data.');
         }
         const setCodes = await loadDeckBuilderSets();
-        const data = await Promise.all(setCodes.map(async (set) => {
-            const response = await fetch(`Data/${set}.json`, { cache: 'no-cache' });
-            if (!response.ok) {
-                throw new Error(`Could not load Data/${set}.json (HTTP ${response.status})`);
-            }
-            const json = await response.json();
-            const setCards = Array.isArray(json) ? json : json.cards;
-            if (!Array.isArray(setCards)) {
-                throw new Error(`Data/${set}.json must contain a cards array.`);
-            }
-            return setCards;
-        }));
+        const data = await Promise.all(setCodes.map(set => GCGData.loadCards(set, {cache: 'no-cache'})));
         cards = data.flat().filter(card => card && card.id);
         byId = new Map(cards.map(c => [c.id, c]));
         // Separate token relationships: { "T-001": ["ST01-015", ...], ... }
         // Tokens without their own card data can still be inspected via their artwork.
-        const tokenResponse = await fetch('Data/tokens.json', { cache: 'no-cache' });
+        const tokenResponse = await fetch(GCGData.json('tokens'), { cache: 'no-cache' });
         if (!tokenResponse.ok) {
             throw new Error(`Could not load Data/tokens.json (HTTP ${tokenResponse.status})`);
         }
@@ -135,7 +130,7 @@ function drawDeckHistogram(ctx, entries, x, y, label, key) {
     ctx.textAlign = 'left';
 }
 async function generateDeckImage(onProgress = () => {}, sourceDeck = deck, sourceName = null) {
-    const typeOrder = { Unit: 0, Pilot: 1, Command: 2, Base: 3 };
+    const typeOrder = Object.fromEntries(DECK_SETTINGS.types.map((type, i) => [type, i]));
     const numericValue = value => value === null || value === undefined || value === '' ? Infinity : (Number.isFinite(Number(value)) ? Number(value) : Infinity);
     const entries = Object.entries(sourceDeck)
         .filter(([id, n]) => n > 0 && byId.has(id) && !isToken(byId.get(id)))
@@ -169,7 +164,7 @@ async function generateDeckImage(onProgress = () => {}, sourceDeck = deck, sourc
     ctx.fillStyle = '#a9bad3';
     ctx.fillText(`${count} cards  •  ${entries.length} unique`, side, 92);
     // Card-type totals (copies, not unique card names).
-    const typeCounts = { Unit: 0, Pilot: 0, Command: 0, Base: 0 };
+    const typeCounts = Object.fromEntries(DECK_SETTINGS.types.map(type => [type, 0]));
     for (const [id, quantity] of entries) {
         const type = byId.get(id)?.type;
         if (Object.hasOwn(typeCounts, type)) typeCounts[type] += quantity;
@@ -499,11 +494,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && deckImageM
 // v1.0.17: number of columns, independent for gallery and drawer.
 (() => {
   const mobile = window.matchMedia('(max-width: 600px)');
-  const configs = [
-    {id:'browserCardSize', property:'--browser-columns', key:'gcg_browser_columns', desktop:6, phone:3, min:2, max:12},
-    {id:'drawerCardSize', property:'--drawer-columns', key:'gcg_drawer_columns', desktop:7, phone:3, min:2, max:12}
-  ];
-  for (const config of configs) {
+  for (const config of COLUMN_SETTINGS) {
     const slider = document.getElementById(config.id);
     if (!slider) continue;
     const storageKey = config.key + (mobile.matches ? '_mobile' : '_desktop');
@@ -537,4 +528,3 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && deckImageM
 
 
 // #endregion
-  

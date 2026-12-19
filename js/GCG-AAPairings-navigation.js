@@ -1,10 +1,3 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/GCG-AAPairings-navigation.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
 function getSetFromUrl() {
     const params = new URLSearchParams(window.location.search);
     return (params.get("set") || "").toUpperCase();
@@ -21,7 +14,7 @@ function renderSetButtons() {
     homeButton.className = "set-button";
     homeButton.textContent = "Home";
     homeButton.addEventListener("click", () => {
-        window.location.href = "index.html";
+        window.location.href = GCGSite.page('home');
     });
     setButtons.appendChild(homeButton);
     // Set buttons
@@ -88,7 +81,7 @@ async function loadSet(setCode, shouldUpdateUrl = false) {
             pairs: []
         }));
         cardMap = Object.fromEntries(cards.map(card => [card.id, card]));
-        await loadPricingLinks(selectedSet.csvUrl);
+        await loadPricingLinks();
         const supabasePairMap = await loadSupabasePairings(selectedSet.code);
         applySupabasePairings(supabasePairMap);
         const databasePairCount = Object.values(supabasePairMap)
@@ -105,7 +98,7 @@ async function loadSet(setCode, shouldUpdateUrl = false) {
         window.clearTimeout(window.supabaseStatusTimeout);
         window.supabaseStatusTimeout = window.setTimeout(() => {
             statusBox.classList.add("hidden");
-        }, 3500);
+        }, GCGSite.statusMs);
         renderSetButtons();
         if (shouldUpdateUrl) {
             updateUrlSet(selectedSet.code);

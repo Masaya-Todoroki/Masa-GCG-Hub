@@ -1,6 +1,4 @@
-/* ============================================================
-   STREAMS LAYOUT SETTINGS — adjust these values first
-   ============================================================ */
+/* EDITABLE DEFAULTS — css/streams.css | Responsive overrides stay with their media queries. */
 :root {
   --streams-stage-top-gap: 10px;
   --streams-stage-side-gap: 12px;
@@ -10,6 +8,79 @@
   --streams-chat-reaction-size: 36px;
   --streams-chat-viewport-reserve: 240px; /* space above chat + room below composer */
 }
+:root {
+    --streams-ink: #173657;
+    --streams-blue: #245780;
+    --streams-accent: #367eae;
+    --streams-line: #a4c8e6;
+    --streams-panel: #f6faff;
+    --streams-header-height: 76px;
+    --streams-max-width: 1480px;
+}
+:root {
+    --streams-view-header: 76px;
+    --streams-view-footer: 55px;
+    --streams-view-heading-space: 135px;
+    --streams-view-toolbar-space: 48px;
+    --streams-view-padding: 32px;
+    --streams-view-chat-min: 260px;
+}
+:root {
+  --streams-mobile-picker-max-height: 360px;
+  --streams-mobile-picker-edge: 8px;
+  --streams-mobile-picker-bottom: 82px;
+}
+:root {
+  --streams-name-bg: #dbeaf8;
+  --streams-name-text: #174c78;
+  --streams-name-border: #bdd7ed;
+  --streams-admin-name-bg: #fff0cf;
+  --streams-admin-name-text: #805000;
+  --streams-admin-name-border: #e9d39c;
+}
+:root {
+  --streams-chat-name-tint: 23%;
+  --streams-chat-name-radius: 5px;
+}
+:root {
+  --streams-chat-name-default: #194b77;
+  --streams-chat-name-highlight-opacity: 22%;
+  --streams-profile-colour-panel: #263b52;
+  --streams-profile-selected-ring: #ffffff;
+}
+:root {
+  --streams-chat-message-bg: #d6e3f0;
+}
+:root {
+  --streams-name-outline-colour: #000000;
+  --streams-chat-name-outline: #000000;
+}
+:root {
+  --streams-name-letter-spacing: 0.3px;
+}
+:root {
+  --streams-chat-white-name-bg: #b8c4d0;
+  --streams-chat-white-name-border: #9eafbf;
+  --streams-name-outline-width: 0.8px;
+  --streams-chat-name-outline-width: 0.8px;
+}
+:root {
+  --streams-chat-dark-bg: #1d2b3b;
+  --streams-chat-dark-bottom: #1d2b3b;
+  --streams-chat-dark-text: #e9f1fa;
+  --streams-chat-dark-muted: #a8bfd4;
+}
+:root {
+  --streams-chat-divider-colour: rgba(166, 192, 216, 0.20);
+  --streams-chat-divider-spacing: 10px;
+}
+:root {
+  --streams-chat-toolbar-gap: 6px;
+}
+
+/* ============================================================
+   STREAMS LAYOUT SETTINGS — adjust these values first
+   ============================================================ */
 
 /* EDITABLE SETTINGS: Page-specific styles below. Keep overrides here. */
 
@@ -1739,13 +1810,6 @@ body.theatre-mode .view-toolbar {
    Standalone page theme; the existing admin/chat/video logic is unchanged.
    ================================================================ */
 :root {
-    --streams-ink: #173657;
-    --streams-blue: #245780;
-    --streams-accent: #367eae;
-    --streams-line: #a4c8e6;
-    --streams-panel: #f6faff;
-    --streams-header-height: 76px;
-    --streams-max-width: 1480px;
     color-scheme: light;
     color: var(--streams-ink);
     background: #edf6fd;
@@ -1888,14 +1952,6 @@ body.theatre-mode .streams-footer { display: none; }
 /* ============================================================
    STREAMS VIEWPORT SETTINGS — edit these values first
    ============================================================ */
-:root {
-    --streams-view-header: 76px;
-    --streams-view-footer: 55px;
-    --streams-view-heading-space: 135px;
-    --streams-view-toolbar-space: 48px;
-    --streams-view-padding: 32px;
-    --streams-view-chat-min: 260px;
-}
 
 /* A normal featured video does not need a floating status badge.
    The JS-controlled LIVE badge remains visible. */
@@ -2045,13 +2101,6 @@ body.theatre-mode .streams-footer { display: none; }
 /* =============================================================
    EDITABLE SETTINGS — Mobile emoji picker and coloured text
    ============================================================= */
-:root {
-  --streams-mobile-picker-max-height: 360px;
-  --streams-mobile-picker-edge: 8px;
-  --streams-mobile-picker-bottom: 82px;
-  --streams-name-outline-colour: #10293f;
-  --streams-name-outline-width: 1px;
-}
 
 /* Names are user-coloured; a contrasting outline keeps white readable. */
 #nickname-display, .msg-name, .stream-walker-name {
@@ -2128,14 +2177,6 @@ body.theatre-mode .streams-footer { display: none; }
 @media (prefers-reduced-motion: reduce) { .stream-walker-drawn-card { animation:none; transform:translateX(-50%); } .stream-walker-card-flipper { animation:none; transform:rotateY(180deg); } }
 
 /* Chat username readability — shared, adjustable highlight colours. */
-:root {
-  --streams-name-bg: #dbeaf8;
-  --streams-name-text: #174c78;
-  --streams-name-border: #bdd7ed;
-  --streams-admin-name-bg: #fff0cf;
-  --streams-admin-name-text: #805000;
-  --streams-admin-name-border: #e9d39c;
-}
 .messages .msg-top .msg-name {
   display: inline-flex;
   align-items: center;
@@ -2162,11 +2203,6 @@ body.theatre-mode .streams-footer { display: none; }
    CHAT READABILITY — adjust these settings together
    Retains username colours supplied by the chat JavaScript.
    ============================================================ */
-:root {
-  --streams-chat-message-bg: #e5edf6;
-  --streams-chat-name-tint: 23%;
-  --streams-chat-name-radius: 5px;
-}
 .chat .messages-wrap, .chat .messages {
   background-color: var(--streams-chat-message-bg);
 }
@@ -2189,14 +2225,6 @@ body.theatre-mode .streams-footer { display: none; }
 /* ============================================================
    CHAT READABILITY v3 — tune here; preserve user-selected colours
    ============================================================ */
-:root {
-  --streams-chat-name-default: #194b77;
-  --streams-chat-name-outline: rgba(12, 28, 45, .55);
-  --streams-chat-name-outline-width: .35px;
-  --streams-chat-name-highlight-opacity: 22%;
-  --streams-profile-colour-panel: #263b52;
-  --streams-profile-selected-ring: #ffffff;
-}
 /* The JS sets inline colour for known users. Avoid overriding it. */
 .messages .msg-top .msg-name,
 .messages .msg-top .msg-name.admin {
@@ -2229,11 +2257,6 @@ body.theatre-mode .streams-footer { display: none; }
 }
 
 /* Chat readability v4: shared controls */
-:root {
-  --streams-chat-message-bg: #d6e3f0;
-  --streams-chat-white-name-bg: #233b54;
-  --streams-chat-white-name-border: #55738f;
-}
 .chat .messages-wrap, .chat .messages { background-color: var(--streams-chat-message-bg); }
 .messages .msg-top .msg-name,
 .messages .msg-top .msg-name.admin {
@@ -2270,12 +2293,6 @@ body.theatre-mode .streams-footer { display: none; }
 #nickname-dialog .profile-close:focus-visible { outline: 3px solid #2b79b5; outline-offset: 2px; }
 
 /* v5 — crisp black outline, no drop shadow, preserve profile colours. */
-:root {
-  --streams-name-outline-colour: #000000;
-  --streams-name-outline-width: 0.8px;
-  --streams-chat-name-outline: #000000;
-  --streams-chat-name-outline-width: 0.8px;
-}
 #nickname-display,
 .msg-name,
 .stream-walker-name,
@@ -2360,11 +2377,6 @@ body.theatre-mode .streams-footer { display: none; }
 }
 
 /* v7 — give the profile close button its own space; improve name legibility. */
-:root {
-  --streams-name-outline-width: 0.5px;
-  --streams-chat-name-outline-width: 0.5px;
-  --streams-name-letter-spacing: 0.3px;
-}
 /* Keep the close button in the light popup area, not over the dark preview. */
 #nickname-form .profile-preview {
   margin-right: 45px;
@@ -2392,12 +2404,6 @@ body.theatre-mode .streams-footer { display: none; }
 
 /* v8 — white username contrast, shared outline thickness.
    Change these values here to tune all displayed names. */
-:root {
-  --streams-chat-white-name-bg: #b8c4d0;
-  --streams-chat-white-name-border: #9eafbf;
-  --streams-name-outline-width: 0.8px;
-  --streams-chat-name-outline-width: 0.8px;
-}
 /* Explicit white-name styling beats the generic tinted-background rule. */
 .messages .msg-top .msg-name.stream-name-white,
 .messages .msg-top .msg-name.admin.stream-name-white {
@@ -2408,12 +2414,6 @@ body.theatre-mode .streams-footer { display: none; }
 
 /* v9 — restore the original dark chat aesthetic without changing the profile editor.
    Adjust these variables to tune the entire chat panel. */
-:root {
-  --streams-chat-dark-bg: #1d2b3b;
-  --streams-chat-dark-bottom: #1d2b3b;
-  --streams-chat-dark-text: #e9f1fa;
-  --streams-chat-dark-muted: #a8bfd4;
-}
 .chat { background: var(--streams-chat-dark-bg) !important; border-color: #344b60; }
 .chat .messages-wrap, .chat .messages { background: var(--streams-chat-dark-bg) !important; }
 .chat .msg-body, .chat .msg-body p, .chat .msg-body span:not(.msg-name) { color: var(--streams-chat-dark-text); }
@@ -2446,19 +2446,12 @@ body.theatre-mode .streams-footer { display: none; }
 .chat .quick-reactions button:hover { background: #35516b; }
 
 /* v10 — subtle separators between consecutive chat messages. */
-:root {
-  --streams-chat-divider-colour: rgba(166, 192, 216, 0.20);
-  --streams-chat-divider-spacing: 10px;
-}
 .chat .messages > .msg + .msg {
   border-top: 1px solid var(--streams-chat-divider-colour);
   padding-top: var(--streams-chat-divider-spacing);
 }
 
 /* v11 — compact chat toolbar: profile, reactions and games share one row. */
-:root {
-  --streams-chat-toolbar-gap: 6px;
-}
 .chat .chat-bottom .identity {
   display: flex;
   flex-direction: row;

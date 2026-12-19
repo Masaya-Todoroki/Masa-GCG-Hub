@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en">
  <head>
+<script src="../js/site-config.js"></script>
+<script src="../js/image-config.js"></script>
+<script src="../js/card-data.js"></script>
+<script src="../js/admin-config.js"></script>
   <!-- #region Card Set Configuration -->
-  <script src="../js/set-config.js?v=1"></script>
-  <script src="js/config.js?v=sets1"></script>
+  <script src="../js/set-config.js?v=shared1"></script>
+  <script src="js/config.js?v=shared1"></script>
   <!-- #endregion Card Set Configuration -->
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -17,8 +21,8 @@
   <link rel="stylesheet" href="css/03-inspector-and-overrides.css">
   <link rel="stylesheet" href="css/04-deck-drawer.css">
   <link rel="stylesheet" href="css/05-sizing-and-final-layout.css">
-     <link rel="icon" type="image/png" href="images/Branding/favicon.png">
-    <link rel="stylesheet" href="css/gcg-theme.css?v=20261210-modal2">
+     <link rel="icon" type="image/png" data-gcg-icon="favicon">
+    <link rel="stylesheet" href="../css/gcg-theme.css?v=shared1">
     <link rel="stylesheet" href="../css/shared-header.css">
   <!-- Saved deck rows: high-contrast text over dark navy backgrounds. -->
   <style>
@@ -30,7 +34,7 @@
  <body>
   <!-- #region Header and Navigation -->
   <!-- One shared header for all pages; paths resolve from the site root. -->
-  <script src="../js/shared-header.js"></script>
+  <script src="../js/shared-header.js?v=shared1"></script>
   <div class="deck-page-title">Deck Builder <span>v1.1.0</span></div>
   <nav class="view-switch">
    <button class="btn primary" id="browseTab" type="button">
@@ -111,7 +115,7 @@
          My Gundam Deck
         </h2>
         <small id="viewerTotal">
-         0 / 50 cards
+         Loading cards…
         </small>
        </div>
       </div>
@@ -356,11 +360,12 @@
    </div>
   </div>
   <!-- #endregion Dialogs and Inspector -->
-    <script src="js/01-core-and-filters.js"></script>
-  <script src="js/02-browser-and-decks.js"></script>
-  <script src="js/03-inspector-and-storage.js"></script>
-  <script src="js/04-startup-and-export.js?v=sets1"></script>
-  <script src="js/05-find-deck.js"></script>
+    <script src='../js/card-search.js?v=shared1'></script>
+    <script src='js/01-core-and-filters.js?v=shared1'></script>
+  <script src="js/02-browser-and-decks.js?v=shared1"></script>
+  <script src="js/03-inspector-and-storage.js?v=shared1"></script>
+  <script src="js/04-startup-and-export.js?v=shared1"></script>
+  <script src="js/05-find-deck.js?v=shared1"></script>
    <!-- End of self-contained Deck Builder -->
  </body>
 </html>

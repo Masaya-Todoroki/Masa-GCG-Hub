@@ -2,6 +2,9 @@
 
 <html lang="en">
 <head>
+<script src="js/site-config.js"></script>
+<script src="js/image-config.js"></script>
+<script src="js/card-data.js"></script>
 <!-- GCG PAGE SETTINGS: Update page title, navigation URLs, and content below. Shared visual settings: css/pages/*.css; page behaviour: js/*.js. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width,
@@ -11,10 +14,11 @@
 <title>
    GCG AA/SP Reveal List
   </title>
-<link href="css/pages/alt-art-showcase.css" rel="stylesheet"/>
+<link href="css/site-colours.css" rel="stylesheet"/>
+<link href="css/pages/set-viewer.css" rel="stylesheet"/>
 <link href="css/shared-header.css" rel="stylesheet"/></head>
-<body>
-<script src="js/shared-header.js"></script>
+<body data-viewer="AASP">
+<script src="js/shared-header.js?v=shared1"></script>
 <section class="showcase-controls">
 <h1 class="showcase-heading">
     AA / SP SHOWCASE
@@ -23,10 +27,10 @@
     Alt art and special card artwork by set
    </p>
 <div class="toolbar" id="toolbar">
-<a class="btn home" href="index.html">
+<a class="btn home" href="index.html" data-gcg-page="home">
      Home
     </a>
-<!-- Set buttons are generated from SET_CODES in js/gdaasp-app.js -->
+<!-- Set buttons use data/sets.csv -->
 </div>
 <div class="viewer-actions">
 <button aria-label="View artwork fullscreen" class="viewer-action" id="fullscreenButton" type="button">
@@ -47,13 +51,13 @@
          JavaScript
          ========================= -->
 <!-- Cloudflare Web Analytics -->
-<script src="js/image-extension-fallback.js">
+<script src="js/image-extension-fallback.js?v=shared1">
 </script>
 <script data-cf-beacon='{"token": "21db3789c68b42d09f9d4f6ec60400cf"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js">
 </script>
 <!-- End Cloudflare Web Analytics -->
-<script defer src="js/set-config.js?v=1"></script>
-<script defer="" src="js/gdaasp-app.js?v=sets1">
+<script defer src="js/set-config.js?v=shared1"></script>
+<script defer="" src="js/set-viewer.js?v=sets1">
 </script>
 <footer class="showcase-footer">
 <span>

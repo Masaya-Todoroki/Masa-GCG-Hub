@@ -1,22 +1,16 @@
-/* =====================================================================
-   GCG JAVASCRIPT — js/GCGPairCreator-config.js
-   CONFIGURATION / USER-EDITABLE SETTINGS
-   Search this file for: const, let, CONFIG, URL, and asset paths.
-   Do not move existing declarations without checking initialization
-   order; this cleanup preserves existing runtime behaviour.
-   ===================================================================== */
-const SUPABASE_URL = "https://vixudhbgvihtdynhcfey.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_zBf__8-D1Tu01z6i8Tg96g_Rx4BL33r";
+const SUPABASE_URL = window.GCG_SUPABASE_URL;
+const SUPABASE_PUBLISHABLE_KEY = window.GCG_SUPABASE_PUBLISHABLE_KEY;
 const PASSWORD_CHECK_PATH = "/functions/v1/check-pair-password";
-const CARD_BACK_URL = "images/basic/Card_White.png";
-// Set choices are controlled by data/sets.csv (PairCreator column).
-// GD06 uses the existing special card-management workflow.
+const CARD_BACK_URL = GCGImages.cardBack;
+// Set with manual unrevealed-card management. Check backend support before changing.
+const MANAGED_SET = 'GD06';
+const EXTRA_CARD_REFRESH_MS = 20000;
+const managedId = id => typeof id === "string" && id.startsWith(MANAGED_SET + '-') && /^\d{3}$/.test(id.slice(MANAGED_SET.length + 1));
 const SETS = [];
 async function loadPairCreatorSets() {
     const codes = await window.GCGSets.enabled('PairCreator');
     SETS.splice(0, SETS.length, ...codes.map(code => ({
         code,
-        csvUrl: `data/${code}Pairings.csv`,
-        imageFolder: code === "GD06" ? "DeckBuilder/Cards/GD06" : `images/${code}`
+        csvUrl: GCGData.pairings(code)
     })));
 }
