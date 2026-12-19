@@ -5,7 +5,7 @@
    Do not move existing declarations without checking initialization
    order; this cleanup preserves existing runtime behaviour.
    ===================================================================== */
-let currentSet = SETS[0];
+let currentSet = null;
 let cards = [];
 let jsonCardIds = new Set();
 let extraCardIds = new Set();
@@ -245,7 +245,7 @@ function normalizeNewId(value) {
 }
 function getAllCardIds() { return new Set(cards.map(card => card.id)); }
 function mergeExtraCards(ids) {
-    if (currentSet.code !== "GD06")
+    if (currentSet?.code !== "GD06")
         return;
     const nextIds = new Set(ids);
     const changed = nextIds.size !== extraCardIds.size || [...nextIds].some(id => !extraCardIds.has(id));
@@ -277,15 +277,15 @@ async function fetchExtraCards() {
     return data.map(row => row.card_id).filter(id => /^GD06-\d{3}$/.test(id));
 }
 async function refreshExtraCards() {
-    if (currentSet.code !== "GD06")
+    if (currentSet?.code !== "GD06")
         return;
     const ids = await fetchExtraCards();
-    if (currentSet.code === "GD06")
+    if (currentSet?.code === "GD06")
         return mergeExtraCards(ids);
     return false;
 }
 refreshCardsButton.addEventListener("click", async () => {
-    if (currentSet.code !== "GD06" || databaseBusy || refreshCardsButton.disabled)
+    if (currentSet?.code !== "GD06" || databaseBusy || refreshCardsButton.disabled)
         return;
     refreshCardsButton.disabled = true;
     const previousText = refreshCardsButton.textContent;
@@ -751,7 +751,7 @@ async function loadSet(code) {
                 setStatus(`${cards.length} CSV cards loaded. Could not load Supabase extras: ${error.message}`);
             }
             refreshTimer = setInterval(() => {
-                if (currentSet.code === "GD06" && !databaseBusy)
+                if (currentSet?.code === "GD06" && !databaseBusy)
                     refreshExtraCards().catch(console.error);
             }, 20000);
         }
@@ -766,6 +766,21 @@ async function loadSet(code) {
 }
 async function initializeApp() {
     setSelect.innerHTML = "";
+    setStatus("Loading set configuration...");
+    try {
+        await loadPairCreatorSets();
+    } catch (error) {
+        console.error(error);
+        setStatus(error.message || "Could not load set configuration.");
+        setSelect.disabled = true;
+        return;
+    }
+    currentSet = SETS[0] || null;
+    setSelect.disabled = !currentSet;
+    if (!currentSet) {
+        setStatus("No Pair Creator sets enabled.");
+        return;
+    }
     SETS.forEach(set => {
         const option = document.createElement("option");
         option.value = set.code;

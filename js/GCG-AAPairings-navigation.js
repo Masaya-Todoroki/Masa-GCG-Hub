@@ -39,9 +39,20 @@ function renderSetButtons() {
     });
 }
 async function loadSet(setCode, shouldUpdateUrl = false) {
-    const requestedSet = SETS.find(set => set.code.toUpperCase() === String(setCode).toUpperCase()) || SETS[0];
-    const isLocked = HIDDEN_SET_CODES.has(requestedSet.code) && !showHiddenSets;
-    const selectedSet = isLocked ? SETS[0] : requestedSet;
+    const available = SETS.filter(set => showHiddenSets || !HIDDEN_SET_CODES.has(set.code));
+    const requestedSet = SETS.find(set => set.code.toUpperCase() === String(setCode).toUpperCase());
+    const isLocked = !!requestedSet && HIDDEN_SET_CODES.has(requestedSet.code) && !showHiddenSets;
+    const selectedSet = available.find(set => set.code === requestedSet?.code) || available[0];
+    if (!selectedSet) {
+        currentSet = null;
+        cards = [];
+        galleryView.classList.add("hidden");
+        detailView.classList.add("hidden");
+        statusBox.classList.remove("hidden");
+        statusBox.textContent = "No alt art pairing sets enabled.";
+        renderSetButtons();
+        return;
+    }
     if (isLocked) {
         // Replace rather than push: Back won't reopen the locked preview URL.
         const safeUrl = new URL(window.location.href);

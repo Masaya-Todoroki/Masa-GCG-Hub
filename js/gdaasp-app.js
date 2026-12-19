@@ -8,31 +8,44 @@
 /* ============================================
    SET CONFIGURATION — edit this list for new sets
    ============================================ */
-const SET_CODES = ["GD04", "GD05", "GD06"];
-const DEFAULT_SET = "GD06";
-/* ============================================
-   Set Selection & Automatic Navigation Buttons
-   ============================================ */
-const params = new URLSearchParams(window.location.search);
-const requestedSet = (params.get("set") || "").toUpperCase();
-const set = SET_CODES.includes(requestedSet) ? requestedSet : DEFAULT_SET;
+// Set availability is controlled by data/sets.csv.
 const viewer = document.getElementById("viewer");
 const image = document.getElementById("revealImage");
 const toolbar = document.getElementById("toolbar");
-// Build buttons in the same order as SET_CODES.
-for (const code of SET_CODES) {
-    const button = document.createElement("a");
-    button.href = `?set=${encodeURIComponent(code)}`;
-    button.className = "btn set-button";
-    button.dataset.set = code;
-    button.textContent = code;
-    if (code === set)
-        button.classList.add("current");
-    toolbar.appendChild(button);
+async function initializeSetViewer() {
+    try {
+        const codes = await window.GCGSets.enabled("AASP");
+        if (!codes.length) {
+            const note = document.createElement("span");
+            note.textContent = "No sets enabled.";
+            toolbar.appendChild(note);
+            image.hidden = true;
+            return;
+        }
+        const params = new URLSearchParams(window.location.search);
+        const requested = (params.get("set") || "").toUpperCase();
+        const set = codes.includes(requested) ? requested : window.GCGSets.defaultSet(codes);
+        for (const code of codes) {
+            const button = document.createElement("a");
+            button.href = '?set=' + encodeURIComponent(code);
+            button.className = "btn set-button";
+            button.dataset.set = code;
+            button.textContent = code;
+            if (code === set) button.classList.add("current");
+            toolbar.appendChild(button);
+        }
+        image.src = `/images/${set}/${set}_AASPReveal.webp`;
+        image.alt = `${set} AA/SP Reveal List`;
+        document.title = `${set} AA/SP Reveal List`;
+        if (image.complete && image.naturalWidth) requestAnimationFrame(fitImage);
+    } catch (error) {
+        console.error(error);
+        const note = document.createElement("span");
+        note.textContent = error.message || "Could not load the set configuration.";
+        toolbar.appendChild(note);
+        image.hidden = true;
+    }
 }
-image.src = `/images/${set}/${set}_AASPReveal.webp`;
-image.alt = `${set} AA/SP Reveal List`;
-document.title = `${set} AA/SP Reveal List`;
 /* =========================
    Viewer State
    ========================= */
@@ -340,3 +353,5 @@ if (saveImageLink) {
     image.addEventListener('load', updateSaveLink);
     updateSaveLink();
 }
+
+initializeSetViewer();

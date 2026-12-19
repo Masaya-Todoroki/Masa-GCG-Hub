@@ -4,8 +4,7 @@
    Existing DeckBuilder data/artwork are reused, never changed.
    ===================================================================== */
 const PROXY_CONFIG = {
-  CARD_SETS: [...Array.from({length:14},(_,i)=>'ST'+String(i+1).padStart(2,'0')),
-              ...Array.from({length:6},(_,i)=>'GD'+String(i+1).padStart(2,'0')), 'EB01'],
+  // Set availability comes from data/sets.csv.
   DATA_ROOT: 'DeckBuilder/Data',
   CARD_ROOT: 'DeckBuilder/Cards',
   ALT_ART_ROOT: 'images',
@@ -79,7 +78,8 @@ const PROXY_CONFIG = {
   }
   async function loadCards(){
     $('catalogueStatus').textContent='Loading card database…';
-    const results=await Promise.allSettled(C.CARD_SETS.map(async set=>{
+    const setCodes=await window.GCGSets.enabled("ProxyMaker");
+    const results=await Promise.allSettled(setCodes.map(async set=>{
       const r=await fetch(C.DATA_ROOT+'/'+set+'.json',{signal:AbortSignal.timeout(C.DATA_TIMEOUT_MS)});
       if(!r.ok)throw Error(set);
       const data=await r.json();
@@ -89,7 +89,7 @@ const PROXY_CONFIG = {
     }));
     state.failedSets=[];state.byId.clear();
     results.forEach((result,i)=>{
-      if(result.status!=='fulfilled'){state.failedSets.push(C.CARD_SETS[i]);return;}
+      if(result.status!=='fulfilled'){state.failedSets.push(setCodes[i]);return;}
       for(const obj of result.value){
         if(!obj||typeof obj.id!=='string'||typeof obj.name!=='string')continue;
         const id=obj.id.toUpperCase().trim();
@@ -445,5 +445,5 @@ const PROXY_CONFIG = {
   $('printAll').addEventListener('click',printAllSheets);
   $('exportPage').addEventListener('click',()=>exportImages(false));
   $('exportAll').addEventListener('click',()=>exportImages(true));
-  renderLayout();loadCards().catch(err=>{$('catalogueStatus').textContent='Could not load card data.';console.error(err);});
+  renderLayout();loadCards().catch(err=>{$('catalogueStatus').textContent=err.message||'Could not load card data.';console.error(err);});
 })();

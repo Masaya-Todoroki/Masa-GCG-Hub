@@ -10,7 +10,7 @@
 const SUPABASE_URL = "https://vixudhbgvihtdynhcfey.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_zBf__8-D1Tu01z6i8Tg96g_Rx4BL33r";
 // The existing secret shortcut / long-press unlocks all hidden sets.
-const HIDDEN_SET_CODES = new Set(SETS.filter(set => set.hidden).map(set => set.code));
+const HIDDEN_SET_CODES = new Set();
 const PREVIEW_SESSION_KEY = "gcg-aa-hidden-preview";
 let showHiddenSets = sessionStorage.getItem(PREVIEW_SESSION_KEY) === "unlocked";
 function toggleHiddenSets() {
@@ -22,7 +22,11 @@ function toggleHiddenSets() {
         sessionStorage.removeItem(PREVIEW_SESSION_KEY);
     }
     if (!showHiddenSets && currentSet && HIDDEN_SET_CODES.has(currentSet.code)) {
-        loadSet(SETS[0].code, true);
+        const firstVisible = SETS.find(set => !set.hidden);
+        loadSet(firstVisible?.code || "", true);
+    }
+    else if (!currentSet && showHiddenSets && SETS.length) {
+        loadSet(SETS[0].code, false);
     }
     else {
         renderSetButtons();

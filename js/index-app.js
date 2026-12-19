@@ -5,10 +5,11 @@
    Do not move existing declarations without checking initialization
    order; this cleanup preserves existing runtime behaviour.
    ===================================================================== */
-// Set Explorer configuration: add new sets here, newest first.
+// Set Explorer artwork framing only. Enable sets in data/sets.csv.
+// Known sets retain the original carousel order; newly enabled sets appear first.
 // collapsed / expanded control horizontal position (0 = left, 50 = centre, 100 = right).
 // collapsedY / expandedY control vertical position (0 = top, 50 = centre, 100 = bottom).
-const BOOSTER_SETS = [
+const BOOSTER_ART_LAYOUT = [
     { id: 'GD07', collapsed: 78, expanded: 75, collapsedY: 50, expandedY: 10 },
     { id: 'GD06', collapsed: 88, expanded: 75, collapsedY: 50, expandedY: 50 },
     { id: 'GD05', collapsed: 70, expanded: 50, collapsedY: 50, expandedY: 50 },
@@ -252,7 +253,7 @@ document.querySelectorAll('.news-source-btn').forEach(button => {
     });
 })();
 // Angled set browser: full-art expansion, links and mouse drag scrolling.
-(() => {
+(async () => {
     const explorer = document.querySelector('.set-explorer');
     if (!explorer)
         return;
@@ -261,9 +262,36 @@ document.querySelectorAll('.news-source-btn').forEach(button => {
     const options = document.getElementById('set-selected-options');
     const title = document.getElementById('set-selected-title');
     const links = document.getElementById('set-selected-links');
-    // Build the carousel from the configuration before attaching event handlers.
+    // Filter by the shared Homepage column; the art layout list only supplies framing.
+    let enabledRows;
+    try {
+        enabledRows = (await window.GCGSets.load()).filter(row => row.Homepage);
+    } catch (error) {
+        const note = document.createElement('p');
+        note.textContent = error.message || 'Could not load set configuration.';
+        track.replaceChildren(note);
+        console.error(error);
+        return;
+    }
+    const positions = new Map(BOOSTER_ART_LAYOUT.map((entry, index) => [entry.id, {entry,index}]));
+    enabledRows = enabledRows.slice().sort((a,b) => {
+        const rankA = positions.get(a.code)?.index ?? -1;
+        const rankB = positions.get(b.code)?.index ?? -1;
+        return rankA-rankB || b.code.localeCompare(a.code, undefined, {numeric:true});
+    });
+    const enabledByCode = new Map(enabledRows.map(row => [row.code,row]));
+    const boosterSets = enabledRows.map(row => ({
+        id: row.code, collapsed: 75, expanded: 75, collapsedY: 50, expandedY: 50,
+        ...positions.get(row.code)?.entry
+    }));
     track.replaceChildren();
-    BOOSTER_SETS.forEach(set => {
+    if (!boosterSets.length) {
+        const note = document.createElement('p');
+        note.textContent = 'No booster sets enabled.';
+        track.appendChild(note);
+        return;
+    }
+    boosterSets.forEach(set => {
         const panel = document.createElement('button');
         panel.type = 'button';
         panel.className = 'set-art-panel';
@@ -287,7 +315,7 @@ document.querySelectorAll('.news-source-btn').forEach(button => {
         track.appendChild(panel);
     });
     const panels = [...track.querySelectorAll('.set-art-panel')];
-    const actions = [['Reveal List', 'gdreveals.html'], ['AA-SP', 'gdaasp.html'], ['AA Pairings', 'GCG-AAPairings.html']];
+    const actions = [['Reveal List', 'gdreveals.html', 'Reveals'], ['AA-SP', 'gdaasp.html', 'AASP'], ['AA Pairings', 'GCG-AAPairings.html', 'AAPairings']];
     let selected = null;
     let savedScroll = 0;
     let returning = false;
@@ -411,7 +439,8 @@ document.querySelectorAll('.news-source-btn').forEach(button => {
                 art.addEventListener('load', updateRatio, { once: true });
             title.textContent = id;
             links.replaceChildren();
-            actions.forEach(([name, page]) => {
+            actions.forEach(([name, page, feature]) => {
+                if (!enabledByCode.get(id)?.[feature]) return;
                 const a = document.createElement('a');
                 a.className = 'btn';
                 a.href = `${page}?set=${encodeURIComponent(id)}`;

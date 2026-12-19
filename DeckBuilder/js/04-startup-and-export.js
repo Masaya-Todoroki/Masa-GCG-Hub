@@ -7,7 +7,8 @@ async function start() {
         if (location.protocol === 'file:') {
             throw new Error('Open this page with VS Code Live Server or GitHub Pages to load JSON card data.');
         }
-        const data = await Promise.all(CARD_SETS.map(async (set) => {
+        const setCodes = await loadDeckBuilderSets();
+        const data = await Promise.all(setCodes.map(async (set) => {
             const response = await fetch(`Data/${set}.json`, { cache: 'no-cache' });
             if (!response.ok) {
                 throw new Error(`Could not load Data/${set}.json (HTTP ${response.status})`);
@@ -81,7 +82,7 @@ async function start() {
         offerSavedDecksOnStartup();
     }
     catch (e) {
-        $('cards').innerHTML = '<p class="empty">Could not load card data. Check the Data folder and browser console, then reload.</p>';
+        $('cards').innerHTML = '<p class="empty">Could not load card data. Check data/sets.csv, the DeckBuilder/Data folder and browser console, then reload.</p>';
         console.error(e);
     }
 }

@@ -51,9 +51,16 @@ pageTitle.addEventListener("contextmenu", event => {
     if (titleHoldTimer || titleHoldTriggered)
         event.preventDefault();
 });
-function init() {
-    const urlSet = getSetFromUrl();
-    const startingSet = SETS.find(set => set.code.toUpperCase() === urlSet) || SETS[0];
-    loadSet(startingSet.code, false);
+async function init() {
+    try {
+        await loadAASets();
+        HIDDEN_SET_CODES.clear();
+        SETS.filter(set => set.hidden).forEach(set => HIDDEN_SET_CODES.add(set.code));
+        await loadSet(getSetFromUrl(), false);
+    } catch (error) {
+        console.error(error);
+        statusBox.classList.remove("hidden");
+        statusBox.textContent = error.message || "Could not load set configuration.";
+    }
 }
 init();

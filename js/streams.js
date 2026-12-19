@@ -1003,16 +1003,16 @@
     }
     );
     // Cards are loaded from the DeckBuilder's existing JSON set files (not duplicated).
-    // To add a newly released set, add its filename to CARD_SET_FILES.
-    const CARD_SET_FILES=[...Array.from({length:6},(_,i)=>`GD${String(i+1).padStart(2,'0')}.json`),
-        ...Array.from({length:14},(_,i)=>`ST${String(i+1).padStart(2,'0')}.json`),'EB01.json'];
+    // Set availability comes from data/sets.csv.
     const cardById=new Map();let cardPoolPromise=null;
     async function loadCardPool(){
         if(!cardPoolPromise)cardPoolPromise=(async()=>{
-            const responses=await Promise.allSettled(CARD_SET_FILES.map(async file=>{
+            const setCodes=await window.GCGSets.enabled("Streams");
+            const responses=await Promise.allSettled(setCodes.map(async code=>{
+                const file=code+".json";
                 const response=await fetch(`DeckBuilder/Data/${file}`);
                 if(!response.ok)throw new Error(`${file}: HTTP ${response.status}`);
-                const data=await response.json();return Array.isArray(data.cards)?data.cards:[];
+                const data=await response.json();return Array.isArray(data)?data:Array.isArray(data.cards)?data.cards:[];
             }));
             cardById.clear();
             for(const result of responses){

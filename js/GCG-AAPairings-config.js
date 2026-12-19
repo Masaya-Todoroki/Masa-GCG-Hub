@@ -5,22 +5,18 @@
    Do not move existing declarations without checking initialization
    order; this cleanup preserves existing runtime behaviour.
    ===================================================================== */
-// Add sets here. Set hidden: true for unreleased sets.
-// All paths, labels and titles are generated automatically.
-const SET_CONFIG = [
-    { code: "GD01", hidden: false },
-    { code: "GD02", hidden: false },
-    { code: "GD03", hidden: false },
-    { code: "GD04", hidden: false },
-    { code: "GD05", hidden: false },
-    { code: "GD06", hidden: false },
-    { code: "EB01", hidden: false }
-];
-const SETS = SET_CONFIG.map(({ code, hidden }) => ({
-    code,
-    hidden,
-    label: code,
-    title: `${code} - Alt Art Pairings`,
-    csvUrl: `data/${code}Pairings.csv`,
-    imageFolder: `images/${code}`
-}));
+// Set visibility comes from data/sets.csv; AAPreview enables the existing
+// hidden gallery shortcut without exposing the set to normal visitors.
+const SETS = [];
+async function loadAASets() {
+    const rows = await window.GCGSets.load();
+    const entries = rows.filter(row => row.AAPairings || row.AAPreview).map(row => ({
+        code: row.code,
+        hidden: !row.AAPairings,
+        label: row.code,
+        title: `${row.code} - Alt Art Pairings`,
+        csvUrl: `data/${row.code}Pairings.csv`,
+        imageFolder: `images/${row.code}`
+    }));
+    SETS.splice(0, SETS.length, ...entries);
+}

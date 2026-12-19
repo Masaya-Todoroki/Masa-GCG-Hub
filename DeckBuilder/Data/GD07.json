@@ -1,0 +1,3011 @@
+{
+  "set": "GD07",
+  "cards": [
+    {
+      "id": "GD07-001",
+      "name": "Gundam Ez8",
+      "type": "Unit",
+      "color": "Blue",
+      "level": 5,
+      "cost": 4,
+      "ap": 4,
+      "hp": 4,
+      "traits": [
+        "Earth Federation",
+        "The 08th MS Team",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [
+        "Shiro Amada",
+        "Aina Sahalin"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Repair 2",
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-002",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-003",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-004",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-005",
+      "name": "Kshatriya Repaired",
+      "type": "Unit",
+      "color": "Blue",
+      "level": 5,
+      "cost": 4,
+      "ap": 4,
+      "hp": 4,
+      "traits": [
+        "Neo Zeon"
+      ],
+      "link_conditions": [
+        "Marida Cruz"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-006",
+      "name": "Ξ Gundam",
+      "type": "Unit",
+      "color": "Blue",
+      "level": 6,
+      "cost": 4,
+      "ap": 4,
+      "hp": 5,
+      "traits": [
+        "Mafty"
+      ],
+      "link_conditions": [
+        "Hathaway Noa"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Repair 2"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-007",
+      "name": "Ahead Quantum Brainwave Type (Smultron)",
+      "type": "Unit",
+      "color": "Blue",
+      "level": 5,
+      "cost": 3,
+      "ap": 4,
+      "hp": 4,
+      "traits": [
+        "A-Laws"
+      ],
+      "link_conditions": [
+        "A-Laws Trait",
+        "Soma Peries"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "During Pair",
+        "Once per Turn"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-008",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-009",
+      "name": "Gundam Ground Type (GM Head)",
+      "type": "Unit",
+      "color": "Blue",
+      "level": 4,
+      "cost": 3,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "Earth Federation",
+        "The 08th MS Team",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [
+        "The 08th MS Team Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-010",
+      "name": "Gundam GP03S Stamen",
+      "type": "Unit",
+      "color": "Blue",
+      "level": 5,
+      "cost": 3,
+      "ap": 4,
+      "hp": 4,
+      "traits": [
+        "Earth Federation",
+        "Albion Squad"
+      ],
+      "link_conditions": [
+        "Albion Squad Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-011",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-012",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-013",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-014",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-015",
+      "name": "GM Ground Type",
+      "type": "Unit",
+      "color": "Blue",
+      "level": 3,
+      "cost": 2,
+      "ap": 2,
+      "hp": 3,
+      "traits": [
+        "Earth Federation",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Repair 2"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-016",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-017",
+      "name": "Gawman's Messer Type-M01",
+      "type": "Unit",
+      "color": "Blue",
+      "level": 4,
+      "cost": 2,
+      "ap": 3,
+      "hp": 3,
+      "traits": [
+        "Mafty"
+      ],
+      "link_conditions": [
+        "Mafty Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "When Paired"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-018",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-019",
+      "name": "Gouf Custom",
+      "type": "Unit",
+      "color": "Green",
+      "level": 4,
+      "cost": 3,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "Zeon",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [
+        "Norris Packard"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": [
+          "Southeast Asian Battlefront"
+        ]
+      },
+      "pilot": null,
+      "keywords": [
+        "When Paired",
+        "Breach 3",
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-020",
+      "name": "Gundam AGE-3 Normal",
+      "type": "Unit",
+      "color": "Green",
+      "level": 6,
+      "cost": 5,
+      "ap": 5,
+      "hp": 4,
+      "traits": [
+        "Earth Federation",
+        "AGE System"
+      ],
+      "link_conditions": [
+        "Asuno Family Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "When Paired",
+        "Once per Turn",
+        "During Link",
+        "Activate:Main"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-021",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-022",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-023",
+      "name": "Gundam AGE-1 Glansa",
+      "type": "Unit",
+      "color": "Green",
+      "level": 4,
+      "cost": 3,
+      "ap": 3,
+      "hp": 3,
+      "traits": [
+        "Earth Federation",
+        "AGE System"
+      ],
+      "link_conditions": [
+        "Flit Asuno"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-024",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-025",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-026",
+      "name": "Hamma-Hamma",
+      "type": "Unit",
+      "color": "Green",
+      "level": 4,
+      "cost": 4,
+      "ap": 4,
+      "hp": 4,
+      "traits": [
+        "Neo Zeon"
+      ],
+      "link_conditions": [
+        "Mashymre Cello"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Deploy",
+        "Breach 1"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-027",
+      "name": "Dreissen",
+      "type": "Unit",
+      "color": "Green",
+      "level": 4,
+      "cost": 2,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "Neo Zeon"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-028",
+      "name": "Gundam AGE-1 Full Glansa",
+      "type": "Unit",
+      "color": "Green",
+      "level": 5,
+      "cost": 4,
+      "ap": 3,
+      "hp": 5,
+      "traits": [
+        "Earth Federation",
+        "AGE System"
+      ],
+      "link_conditions": [
+        "Flit Asuno"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-029",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-030",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-031",
+      "name": "Apsaras I",
+      "type": "Unit",
+      "color": "Green",
+      "level": 4,
+      "cost": 2,
+      "ap": 3,
+      "hp": 3,
+      "traits": [
+        "Zeon",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [
+        "Aina Sahalin"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-032",
+      "name": "Dom",
+      "type": "Unit",
+      "color": "Green",
+      "level": 3,
+      "cost": 2,
+      "ap": 3,
+      "hp": 3,
+      "traits": [
+        "Zeon",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [
+        "Zeon Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-033",
+      "name": "Gouf Flight Type",
+      "type": "Unit",
+      "color": "Green",
+      "level": 3,
+      "cost": 2,
+      "ap": 3,
+      "hp": 2,
+      "traits": [
+        "Zeon",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-034",
+      "name": "Ga-Zowmn",
+      "type": "Unit",
+      "color": "Green",
+      "level": 2,
+      "cost": 2,
+      "ap": 2,
+      "hp": 2,
+      "traits": [
+        "Neo Zeon"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Breach 1"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-035",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-036",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-037",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-038",
+      "name": "Noble Gundam (Berserker Mode)",
+      "type": "Unit",
+      "color": "Red",
+      "level": 6,
+      "cost": 4,
+      "ap": 4,
+      "hp": 4,
+      "traits": [
+        "MF"
+      ],
+      "link_conditions": [
+        "Allenby Beardsley"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Deploy",
+        "Activate:Main",
+        "Once per Turn"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-039",
+      "name": "00 Gundam",
+      "type": "Unit",
+      "color": "Red",
+      "level": 6,
+      "cost": 4,
+      "ap": 5,
+      "hp": 4,
+      "traits": [
+        "CB",
+        "GN Drive"
+      ],
+      "link_conditions": [
+        "Setsuna F. Seiei"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Attack",
+        "When Linked",
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-040",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-041",
+      "name": "Bolt Gundam",
+      "type": "Unit",
+      "color": "Red",
+      "level": 4,
+      "cost": 3,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "MF",
+        "Shuffle Alliance"
+      ],
+      "link_conditions": [
+        "Argo Gulskii"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": [
+          "Gundam Fighter"
+        ]
+      },
+      "pilot": null,
+      "keywords": [
+        "When Paired"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-042",
+      "name": "Gundam Virsago Chest Break",
+      "type": "Unit",
+      "color": "Red",
+      "level": 7,
+      "cost": 5,
+      "ap": 5,
+      "hp": 5,
+      "traits": [
+        "New UNE"
+      ],
+      "link_conditions": [
+        "Shagia Frost"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Breach 3",
+        "When Paired"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-043",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-044",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-045",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-046",
+      "name": "Gundam Exia",
+      "type": "Unit",
+      "color": "Red",
+      "level": 3,
+      "cost": 2,
+      "ap": 2,
+      "hp": 4,
+      "traits": [
+        "CB",
+        "GN Drive"
+      ],
+      "link_conditions": [
+        "Setsuna F. Seiei"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Activate:Main",
+        "Support 2"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-047",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-048",
+      "name": "0 Gundam (Type A.C.D.)",
+      "type": "Unit",
+      "color": "Red",
+      "level": 4,
+      "cost": 2,
+      "ap": 3,
+      "hp": 4,
+      "traits": [
+        "CB"
+      ],
+      "link_conditions": [
+        "CB Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-049",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-050",
+      "name": "Cobra Gundam",
+      "type": "Unit",
+      "color": "Red",
+      "level": 4,
+      "cost": 3,
+      "ap": 3,
+      "hp": 4,
+      "traits": [
+        "MF"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-051",
+      "name": "Noble Gundam",
+      "type": "Unit",
+      "color": "Red",
+      "level": 4,
+      "cost": 2,
+      "ap": 3,
+      "hp": 4,
+      "traits": [
+        "MF"
+      ],
+      "link_conditions": [
+        "Allenby Beardsley"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-052",
+      "name": "Mandala Gundam",
+      "type": "Unit",
+      "color": "Red",
+      "level": 4,
+      "cost": 3,
+      "ap": 3,
+      "hp": 3,
+      "traits": [
+        "MF"
+      ],
+      "link_conditions": [
+        "Kyral Mekire"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "First Strike"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-053",
+      "name": "Daughtress Neo",
+      "type": "Unit",
+      "color": "Red",
+      "level": 4,
+      "cost": 2,
+      "ap": 3,
+      "hp": 4,
+      "traits": [
+        "New UNE"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Attack"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-054",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-055",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-056",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-057",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-058",
+      "name": "Gerbera Tetra",
+      "type": "Unit",
+      "color": "Purple",
+      "level": 5,
+      "cost": 4,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "Zeon",
+        "Space Pirates"
+      ],
+      "link_conditions": [
+        "Cima Garahau"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "First Strike",
+        "When Paired",
+        "Breach 3"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-059",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-060",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-061",
+      "name": "Fawn Farsia",
+      "type": "Unit",
+      "color": "Purple",
+      "level": 3,
+      "cost": 2,
+      "ap": 3,
+      "hp": 3,
+      "traits": [
+        "Vagan"
+      ],
+      "link_conditions": [
+        "Fram Nara"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Attack",
+        "Once per Turn"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-062",
+      "name": "Anavel Gato's Gelgoog",
+      "type": "Unit",
+      "color": "Purple",
+      "level": 3,
+      "cost": 2,
+      "ap": 4,
+      "hp": 2,
+      "traits": [
+        "Zeon"
+      ],
+      "link_conditions": [
+        "Anavel Gato"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Attack"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-063",
+      "name": "Gelgoog Marine Commander Type",
+      "type": "Unit",
+      "color": "Purple",
+      "level": 4,
+      "cost": 3,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "Zeon",
+        "Delaz Fleet",
+        "Space Pirates"
+      ],
+      "link_conditions": [
+        "Cima Garahau"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "During Pair",
+        "Destroyed"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-064",
+      "name": "Cherudim Gundam",
+      "type": "Unit",
+      "color": "Purple",
+      "level": 4,
+      "cost": 2,
+      "ap": 3,
+      "hp": 3,
+      "traits": [
+        "CB",
+        "GN Drive"
+      ],
+      "link_conditions": [
+        "Lockon Stratos"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-065",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-066",
+      "name": "Ghirarga Custom",
+      "type": "Unit",
+      "color": "Purple",
+      "level": 4,
+      "cost": 3,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "Vagan"
+      ],
+      "link_conditions": [
+        "Vagan Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-067",
+      "name": "Gelgoog Marine",
+      "type": "Unit",
+      "color": "Purple",
+      "level": 4,
+      "cost": 2,
+      "ap": 3,
+      "hp": 4,
+      "traits": [
+        "Zeon",
+        "Delaz Fleet",
+        "Space Pirates"
+      ],
+      "link_conditions": [
+        "Delaz Fleet Trait",
+        "Space Pirates Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-068",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-069",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-070",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-071",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-072",
+      "name": "Jilsbain",
+      "type": "Unit",
+      "color": "Purple",
+      "level": 3,
+      "cost": 2,
+      "ap": 3,
+      "hp": 2,
+      "traits": [
+        "Vagan"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-073",
+      "name": "Unicorn Gundam 02 Banshee Norn (Awakened)",
+      "type": "Unit",
+      "color": "White",
+      "level": 9,
+      "cost": 9,
+      "ap": 6,
+      "hp": 6,
+      "traits": [
+        "Earth Federation"
+      ],
+      "link_conditions": [
+        "Riddhe Marcenas"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-074",
+      "name": "Burning Gundam",
+      "type": "Unit",
+      "color": "White",
+      "level": 7,
+      "cost": 6,
+      "ap": 5,
+      "hp": 6,
+      "traits": [
+        "MF",
+        "Shuffle Alliance"
+      ],
+      "link_conditions": [
+        "Domon Kasshu"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Main",
+        "Action",
+        "Suppression",
+        "Attack"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-075",
+      "name": "Unicorn Gundam (Awakened)",
+      "type": "Unit",
+      "color": "White",
+      "level": 6,
+      "cost": 5,
+      "ap": 5,
+      "hp": 4,
+      "traits": [
+        "Civilian"
+      ],
+      "link_conditions": [
+        "Banagher Links"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker",
+        "When Paired"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-076",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-077",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-078",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-079",
+      "name": "Jesta Cannon",
+      "type": "Unit",
+      "color": "White",
+      "level": 4,
+      "cost": 2,
+      "ap": 3,
+      "hp": 4,
+      "traits": [
+        "Earth Federation",
+        "Londo Bell"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-080",
+      "name": "Dragon Gundam",
+      "type": "Unit",
+      "color": "White",
+      "level": 4,
+      "cost": 2,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "MF",
+        "Shuffle Alliance"
+      ],
+      "link_conditions": [
+        "Sai Saici"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-081",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-082",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-083",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-084",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-085",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-086",
+      "name": "Shining Gundam",
+      "type": "Unit",
+      "color": "White",
+      "level": 4,
+      "cost": 3,
+      "ap": 4,
+      "hp": 3,
+      "traits": [
+        "MF",
+        "Shuffle Alliance"
+      ],
+      "link_conditions": [
+        "Domon Kasshu"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Destroyed"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-087",
+      "name": "Hurricane Gundam",
+      "type": "Unit",
+      "color": "White",
+      "level": 2,
+      "cost": 1,
+      "ap": 2,
+      "hp": 3,
+      "traits": [
+        "MF"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker",
+        "Attack"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-088",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-089",
+      "name": "Graham's Union Flag",
+      "type": "Unit",
+      "color": "White",
+      "level": 3,
+      "cost": 2,
+      "ap": 3,
+      "hp": 2,
+      "traits": [
+        "Superpower Bloc"
+      ],
+      "link_conditions": [
+        "Superpower Bloc Trait"
+      ],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-090",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-091",
+      "name": "G-Exes Jackedge",
+      "type": "Unit",
+      "color": "White",
+      "level": 3,
+      "cost": 2,
+      "ap": 2,
+      "hp": 4,
+      "traits": [
+        "Space Pirates"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Blocker"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-092",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-093",
+      "name": "Louise Halevy",
+      "type": "Pilot",
+      "color": "Blue",
+      "level": 4,
+      "cost": 1,
+      "ap": 1,
+      "hp": 2,
+      "traits": [
+        "A-Laws"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Louise Halevy",
+      "keywords": [
+        "Burst",
+        "Once per Turn"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-094",
+      "name": "Shiro Amada",
+      "type": "Pilot",
+      "color": "Blue",
+      "level": 4,
+      "cost": 1,
+      "ap": 2,
+      "hp": 1,
+      "traits": [
+        "Earth Federation",
+        "The 08th MS Team",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Shiro Amada",
+      "keywords": [
+        "Burst",
+        "When Paired"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-095",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-096",
+      "name": "Kio Asuno",
+      "type": "Pilot",
+      "color": "Green",
+      "level": 4,
+      "cost": 1,
+      "ap": 0,
+      "hp": 3,
+      "traits": [
+        "Earth Federation",
+        "Asuno Family",
+        "X-Rounder"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Kio Asuno",
+      "keywords": [
+        "Burst",
+        "When Linked"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-097",
+      "name": "Norris Packard",
+      "type": "Pilot",
+      "color": "Green",
+      "level": 4,
+      "cost": 1,
+      "ap": 2,
+      "hp": 1,
+      "traits": [
+        "Zeon",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Norris Packard",
+      "keywords": [
+        "Burst"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-098",
+      "name": "Setsuna F. Seiei",
+      "type": "Pilot",
+      "color": "Red",
+      "level": 5,
+      "cost": 1,
+      "ap": 2,
+      "hp": 2,
+      "traits": [
+        "CB"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Setsuna F. Seiei",
+      "keywords": [
+        "Burst",
+        "When Paired",
+        "Attack"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-099",
+      "name": "Allenby Beardsley",
+      "type": "Pilot",
+      "color": "Red",
+      "level": 4,
+      "cost": 1,
+      "ap": 2,
+      "hp": 1,
+      "traits": [
+        "Gundam Fighter"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Allenby Beardsley",
+      "keywords": [
+        "Burst",
+        "Breach 1"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-100",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-101",
+      "name": "Fram Nara",
+      "type": "Pilot",
+      "color": "Purple",
+      "level": 4,
+      "cost": 1,
+      "ap": 2,
+      "hp": 1,
+      "traits": [
+        "Vagan",
+        "X-Rounder"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Fram Nara",
+      "keywords": [
+        "Burst",
+        "When Linked"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-102",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-103",
+      "name": "Cima Garahau",
+      "type": "Pilot",
+      "color": "Purple",
+      "level": 4,
+      "cost": 1,
+      "ap": 1,
+      "hp": 2,
+      "traits": [
+        "Zeon",
+        "Delaz Fleet",
+        "Space Pirates"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Cima Garahau",
+      "keywords": [
+        "Burst",
+        "When Paired"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-104",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-105",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-106",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-107",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-108",
+      "name": "Senior Noncom",
+      "type": "Command",
+      "color": "Blue",
+      "level": 4,
+      "cost": 1,
+      "ap": null,
+      "hp": null,
+      "traits": [
+        "Earth Federation",
+        "The 08th MS Team",
+        "Southeast Asian Battlefront"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Karen Joshua",
+      "keywords": [
+        "Main"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-109",
+      "name": "Power of the People",
+      "type": "Command",
+      "color": "Blue",
+      "level": 5,
+      "cost": 2,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Main"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-110",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-111",
+      "name": "Difference in Ability",
+      "type": "Command",
+      "color": "Green",
+      "level": 3,
+      "cost": 1,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Burst",
+        "Blocker",
+        "Action",
+        "First Strike"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-112",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-113",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-114",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-115",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-116",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-117",
+      "name": "Mandala-Enjin Gokurakuojo",
+      "type": "Command",
+      "color": "Red",
+      "level": 4,
+      "cost": 1,
+      "ap": null,
+      "hp": null,
+      "traits": [
+        "Gundam Fighter",
+        "Special Move"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Kyral Mekire",
+      "keywords": [
+        "Main",
+        "Action"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-118",
+      "name": "Mutual Trust",
+      "type": "Command",
+      "color": "Purple",
+      "level": 4,
+      "cost": 2,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Burst",
+        "Main"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-119",
+      "name": "Betrayal",
+      "type": "Command",
+      "color": "Purple",
+      "level": 6,
+      "cost": 3,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Main"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-120",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-121",
+      "name": "Marie's Memories",
+      "type": "Command",
+      "color": "Purple",
+      "level": 4,
+      "cost": 1,
+      "ap": null,
+      "hp": null,
+      "traits": [
+        "CB",
+        "Super Soldier"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": "Soma Peries",
+      "keywords": [
+        "Action"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-122",
+      "name": "Erupting Burning Finger",
+      "type": "Command",
+      "color": "White",
+      "level": 5,
+      "cost": 2,
+      "ap": null,
+      "hp": null,
+      "traits": [
+        "Shuffle Alliance",
+        "Special Move"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Burst",
+        "Main",
+        "Action"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-123",
+      "name": "Mysterious Phenomenon",
+      "type": "Command",
+      "color": "White",
+      "level": 4,
+      "cost": 1,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Burst",
+        "Main",
+        "Action"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-124",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-125",
+      "name": "Anti Federation Group",
+      "type": "Command",
+      "color": "White",
+      "level": 1,
+      "cost": 1,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Main",
+        "Action"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-126",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-127",
+      "name": "Lhasa Base",
+      "type": "Base",
+      "color": "Green",
+      "level": 2,
+      "cost": 1,
+      "ap": 0,
+      "hp": 5,
+      "traits": [
+        "Zeon",
+        "Southeast Asian Battlefront",
+        "Stronghold"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Burst",
+        "Deploy",
+        "Once per Turn"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-128",
+      "name": "",
+      "type": "",
+      "color": "",
+      "level": null,
+      "cost": null,
+      "ap": null,
+      "hp": null,
+      "traits": [],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-129",
+      "name": "Space Fortress La Gramis",
+      "type": "Base",
+      "color": "Purple",
+      "level": 6,
+      "cost": 1,
+      "ap": 0,
+      "hp": 6,
+      "traits": [
+        "Vagan",
+        "Stronghold"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Burst",
+        "Deploy"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    },
+    {
+      "id": "GD07-130",
+      "name": "13th Gundam Fight Tournament Finals Arena",
+      "type": "Base",
+      "color": "White",
+      "level": 6,
+      "cost": 1,
+      "ap": 0,
+      "hp": 6,
+      "traits": [
+        "Stronghold"
+      ],
+      "link_conditions": [],
+      "pair_conditions": {
+        "pilot_names": [],
+        "pilot_traits": []
+      },
+      "pilot": null,
+      "keywords": [
+        "Burst",
+        "Deploy",
+        "Activate:Main",
+        "Once per Turn",
+        "Main",
+        "Action"
+      ],
+      "creates_tokens": [],
+      "needs_review": false
+    }
+  ]
+}
