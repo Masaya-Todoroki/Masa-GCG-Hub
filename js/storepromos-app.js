@@ -30,9 +30,6 @@ const seasonButtons = document.getElementById("seasonButtons");
 const content = document.getElementById("content");
 const participationButton = document.getElementById("participationButton");
 const winnerButton = document.getElementById("winnerButton");
-const imageViewer = document.getElementById("imageViewer");
-const viewerImage = document.getElementById("viewerImage");
-const viewerClose = document.getElementById("viewerClose");
 /*
 ============================================
 SEASON NAMES
@@ -43,50 +40,6 @@ function getSeasonDetails(folder) {
         buttonName: folder,
         fullName: folder
     };
-}
-/*
-============================================
-CREATE CARD
-============================================
-*/
-function createCard(folder, number, isWinner) {
-    const suffix = isWinner ? "w" : "";
-    const fileName = `${number}${suffix}.webp`;
-    const imagePath = `${imageRoot}/${folder}/${fileName}`;
-    const cardLabel = isWinner
-        ? `${number} winner promo`
-        : `${number} participation promo`;
-    return `
-                    <article class="promo-card">
-                        <button
-                            type="button"
-                            class="card-image-button"
-                            data-image="${imagePath}"
-                            data-alt="${cardLabel}"
-                            aria-label="View ${cardLabel}"
-                        >
-                            <img
-                                src="${imagePath}"
-                                alt="${cardLabel}"
-                                loading="lazy"
-                            >
-                        </button>
-                    </article>
-                `;
-}
-/*
-============================================
-CREATE CARD GRID
-============================================
-*/
-function createCardGrid() {
-    let cards = "";
-    const isWinner = selectedType === "winner";
-    for (let i = 1; i <= cardsPerSeason; i++) {
-        const number = String(i).padStart(3, "0");
-        cards += createCard(selectedSeason, number, isWinner);
-    }
-    return cards;
 }
 /*
 ============================================
@@ -117,6 +70,7 @@ function ensureGrid() {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "card-image-button swap-promo-image";
+        button.dataset.promoViewer = "";
         button.setAttribute("aria-label", "View promo card");
         const images = [document.createElement("img"), document.createElement("img")];
         images.forEach((img, index) => {
@@ -126,10 +80,6 @@ function ensureGrid() {
             img.style.visibility = "hidden";
             img.setAttribute("aria-hidden", "true");
             button.appendChild(img);
-        });
-        button.addEventListener("click", () => {
-            if (button.dataset.image)
-                openImageViewer(button.dataset.image, button.dataset.alt);
         });
         article.appendChild(button);
         grid.appendChild(article);
@@ -272,47 +222,6 @@ participationButton.addEventListener("click", () => {
 });
 winnerButton.addEventListener("click", () => {
     setSelectedType("winner");
-});
-/*
-============================================
-IMAGE VIEWER
-============================================
-*/
-function attachImageViewerButtons() {
-    document
-        .querySelectorAll(".card-image-button")
-        .forEach(button => {
-        button.addEventListener("click", () => {
-            openImageViewer(button.dataset.image, button.dataset.alt);
-        });
-    });
-}
-function openImageViewer(imagePath, imageAlt) {
-    viewerImage.src = imagePath;
-    viewerImage.alt = imageAlt;
-    imageViewer.classList.add("open");
-    imageViewer.setAttribute("aria-hidden", "false");
-    document.body.style.overflow =
-        "hidden";
-}
-function closeImageViewer() {
-    imageViewer.classList.remove("open");
-    imageViewer.setAttribute("aria-hidden", "true");
-    viewerImage.src = "";
-    viewerImage.alt = "";
-    document.body.style.overflow = "";
-}
-viewerClose.addEventListener("click", closeImageViewer);
-imageViewer.addEventListener("click", event => {
-    if (event.target === imageViewer) {
-        closeImageViewer();
-    }
-});
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" &&
-        imageViewer.classList.contains("open")) {
-        closeImageViewer();
-    }
 });
 /*
 ============================================

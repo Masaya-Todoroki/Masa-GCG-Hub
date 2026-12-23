@@ -15,6 +15,7 @@
 <link href="css/pages/home.css?v=shared1" rel="stylesheet"/>
 <link href="css/pages/store-promos.css?v=shared1" rel="stylesheet"/>
 <link href="css/pages/promo-gallery.css" rel="stylesheet"/>
+<link href="css/promo-image-viewer.css?v=2" rel="stylesheet"/>
 <link href="css/shared-header.css" rel="stylesheet"/></head>
 <body class="gcg-promo-page store-gallery">
 <a aria-label="Admin Mode — open admin dashboard" class="gcg-admin-indicator" hidden="" href="admin.html" data-gcg-page="admin" id="gcg-admin-indicator">
@@ -35,7 +36,7 @@
 <!-- Season buttons are generated here -->
 </nav>
 </header>
-<main id="content">
+<main id="content" data-promo-gallery>
 <!-- Cards are generated here -->
 </main>
 <div class="bottom-toggle-wrapper">
@@ -56,15 +57,10 @@
     Unofficial Gundam Card Game fan resource · Not affiliated with Bandai
    </span>
 </footer>
-<div aria-hidden="true" class="image-viewer" id="imageViewer">
-<button aria-label="Close image" class="viewer-close" id="viewerClose" type="button">
-    ×
-   </button>
-<img alt="" id="viewerImage" src=""/>
-</div>
 <script src="js/image-extension-fallback.js?v=shared1">
 </script>
-<script defer="" src="js/storepromos-app.js?v=shared1">
+<script defer="" src="js/promo-image-viewer.js?v=2"></script>
+<script defer="" src="js/storepromos-app.js?v=promoViewer1">
 </script>
 <script defer="" src="js/promo-header.js">
 </script>

@@ -51,7 +51,15 @@ function makeCard({ id, url }, eager) {
     img.decoding = "async";
     if (eager)
         img.fetchPriority = "high";
-    card.appendChild(img);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "promo-viewer-trigger";
+    button.dataset.promoViewer = "";
+    button.dataset.image = url;
+    button.dataset.alt = id;
+    button.setAttribute("aria-label", "View " + id);
+    button.appendChild(img);
+    card.appendChild(button);
     return card;
 }
 // One discovery process per set; results are cached when switching tabs.
@@ -125,25 +133,4 @@ document.querySelectorAll(".tab").forEach(btn => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 });
-const viewer = document.getElementById("viewer");
-const viewerImg = document.getElementById("viewerImg");
-// Delegation handles cards added after the first batch.
-content.addEventListener("click", event => {
-    const img = event.target.closest(".card img");
-    if (!img)
-        return;
-    viewerImg.src = img.currentSrc || img.src;
-    viewer.classList.add("open");
-    document.body.style.overflow = "hidden";
-});
-function closeViewer() {
-    viewer.classList.remove("open");
-    viewerImg.src = "";
-    document.body.style.overflow = "";
-}
-document.querySelector(".close").onclick = closeViewer;
-viewer.onclick = e => { if (e.target === viewer)
-    closeViewer(); };
-document.addEventListener("keydown", e => { if (e.key === "Escape")
-    closeViewer(); });
 render();
