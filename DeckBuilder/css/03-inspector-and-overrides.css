@@ -156,6 +156,7 @@ body:has(#modal.open) { overflow: hidden; }
 #detail .inspection-hero { position:static; margin-top:var(--inspector-main-card-offset-y); min-width:0; }
 #detail .inspection-card { width:auto; max-width:100%; max-height:min(68dvh,var(--inspector-main-card-max-height)); }
 #detail .inspection-related { min-width:0; }
+#detail .inspection-related .inspection-section h2 { color:var(--inspector-text); }
 #detail .inspection-related .inspection-section:first-child { margin-top:0; }
 @media (max-width:850px) {
   #modal > .dialog { width:100%; }
@@ -357,6 +358,7 @@ body:has(#modal.open) { overflow: hidden; }
 }
 #detail .inspector-mini-card .gallery-quick.match-actions button:disabled { opacity:.3; }
 #detail .inspector-mini-card .gallery-quick .match-count {
+  color:var(--inspector-text);
   min-width:0;
   padding:0;
   border:0;
@@ -367,6 +369,7 @@ body:has(#modal.open) { overflow: hidden; }
 }
 #detail .inspector-mini-card .info { display:block; padding:8px; }
 #detail .inspector-mini-card .info .name {
+  color:var(--inspector-text);
   display:block;
   font-size:12px;
   font-weight:700;

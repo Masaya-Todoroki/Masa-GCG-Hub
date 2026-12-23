@@ -175,9 +175,21 @@ function filtered() {
     // Use the same compatibility rules as the card inspector.
     const matchingPilots = cards.filter(c => isPilot(c) && directMatch(c));
     const directIds = new Set(direct.map(c => c.id));
-    const linkedUnits = matchingPilots.length ? cards.filter(c => c.type === 'Unit' && eligible(c) && !directIds.has(c.id) &&
-        matchingPilots.some(p => { const result = match(c, p); return result.link || result.pair; })) : [];
-    return [...search.ordered(sortCards(direct)), ...sortCards(linkedUnits)];
+    const linkedUnits = [], pairedUnits = [];
+    if (matchingPilots.length) {
+        for (const c of cards) {
+            if (c.type !== 'Unit' || !eligible(c) || directIds.has(c.id)) continue;
+            let isLink = false, isPair = false;
+            for (const p of matchingPilots) {
+                const result = match(c, p);
+                if (result.link) { isLink = true; break; }
+                if (result.pair) isPair = true;
+            }
+            if (isLink) linkedUnits.push(c);
+            else if (isPair) pairedUnits.push(c);
+        }
+    }
+    return [...search.ordered(sortCards(direct)), ...sortCards(linkedUnits), ...sortCards(pairedUnits)];
 }
 
 // #endregion

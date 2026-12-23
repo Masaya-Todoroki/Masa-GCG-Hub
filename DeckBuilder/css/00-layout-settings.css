@@ -24,6 +24,9 @@
   --inspector-main-card-offset-y: 20px;
   --inspector-main-card-max-height: 650px;
 
+  /* Inspector text on dark cards and section headings. */
+  --inspector-text: #eaf0fa;
+
   /* ===== CARD INSPECTOR — LINKED CARD GROUP ===== */
   --inspector-linked-card-width: 132px;
   --inspector-linked-card-gap: 10px;
