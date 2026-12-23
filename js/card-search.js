@@ -3,6 +3,14 @@ window.GCGCardSearch = (() => {
     const exactNameFirst = true;
     const lastGroup = /^EB\d+$/i;
     const normalize = value => String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+    // Japanese names used in card searches.
+    const nameAliases = [
+        [/\bburning gundam\b/g, 'god gundam'],
+        [/\bburning finger\b/g, 'god finger']
+    ];
+    const alternateName = name => nameAliases.reduce(
+        (value, [pattern, replacement]) => value.replace(pattern, replacement), normalize(name)
+    );
     const setOf = id => id.split('-')[0];
     const rank = id => Number(lastGroup.test(setOf(id)));
     function compare(a, b, ascending = true) {
@@ -15,7 +23,7 @@ window.GCGCardSearch = (() => {
         const terms = words ? text.split(' ') : [text];
         function matches(card) {
             if (!text || special?.(card, text)) return true;
-            const haystack = [card.id, card.name, ...fields(card)].join(' ').toLowerCase();
+            const haystack = [card.id, card.name, alternateName(card.name), ...fields(card)].join(' ').toLowerCase();
             return terms.every(term => haystack.includes(term));
         }
         function ordered(cards) {
