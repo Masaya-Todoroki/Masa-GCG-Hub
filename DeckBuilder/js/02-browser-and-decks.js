@@ -183,26 +183,6 @@ else
 // INSPECTOR LINK MATCHING
 // ============================================================================
 function chip(v) { return `<span class="chip">${esc(v)}</span>`; }
-function normalizeMatch(v) { return String(v ?? '').normalize('NFKC').toLowerCase().replace(/[“”"'`]/g, '').replace(/\s+/g, ' ').trim(); }
-function cleanTrait(v) { return normalizeMatch(v).replace(/^\(/, '').replace(/\)\s*(trait)?$/, '').replace(/\s+trait$/, '').trim(); }
-function match(c, p) {
-    const names = new Set(pilotNames(p).map(normalizeMatch));
-    const traits = new Set(pilotTraits(p).map(cleanTrait));
-    const namedLinks = arr(c.link_conditions);
-    const traitLinks = arr(c.link_trait_conditions);
-    // Some earlier JSON files put a printed '(Trait) Trait' link into link_conditions.
-    // New set JSONs store BOTH Pilot names and Pilot traits in link_conditions.
-    // Match either kind, including plain traits such as "Orb" or "Zeon".
-    // Legacy link_trait_conditions is supported for older set files.
-    const link = namedLinks.some(x => names.has(normalizeMatch(x)) || traits.has(cleanTrait(x)))
-        || traitLinks.some(x => traits.has(cleanTrait(x)));
-    const pc = c.pair_conditions || {};
-    let pair = arr(pc.pilot_names).some(x => names.has(normalizeMatch(x)))
-        || arr(pc.pilot_traits).some(x => traits.has(cleanTrait(x)));
-    if (pair && c.pair_min_pilot_level != null)
-        pair = (Number(p.level) || 0) >= Number(c.pair_min_pilot_level);
-    return { link, pair };
-}
 function matches(c) { if (c.type === 'Unit') {
     return cards.filter(isPilot).map(p => ({ c: p, ...match(c, p) })).filter(x => x.link || x.pair).sort((a, b) => (Number(!!deck[b.c.id]) - Number(!!deck[a.c.id])) || Number(b.link) - Number(a.link));
 } if (isPilot(c)) {

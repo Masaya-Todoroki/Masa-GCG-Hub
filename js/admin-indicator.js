@@ -6,37 +6,41 @@
    order; this cleanup preserves existing runtime behaviour.
    ===================================================================== */
 (() => {
-    const indicator = document.getElementById('gcg-admin-indicator');
-    if (!indicator)
+    const controls = document.querySelectorAll('#gcg-admin-indicator, #gcg-admin-pair-tab, #news-admin-controls');
+    if (!controls.length)
         return;
-    const pairTab = document.getElementById('gcg-admin-pair-tab');
     const url = window.GCG_SUPABASE_URL;
     const key = window.GCG_SUPABASE_PUBLISHABLE_KEY;
     if (!window.supabase || !url || !key || !/^https:\/\/.+\.supabase\.co\/?$/.test(url) || key.startsWith('PASTE_'))
         return;
     const client = window.supabase.createClient(url, key);
     let checkNumber = 0;
+    let adminId = null;
+    function setVisible(visible) {
+        controls.forEach(control => { control.hidden = !visible; });
+    }
     async function update() {
         const current = ++checkNumber;
-        indicator.hidden = true;
-        if (pairTab)
-            pairTab.hidden = true;
+        setVisible(false);
+        let verifiedId = null;
         try {
             const { data: { user }, error } = await client.auth.getUser();
-            if (error || !user || current !== checkNumber)
-                return;
-            const { data: allowed, error: roleError } = await client.rpc('gcg_is_admin');
-            if (current === checkNumber && !roleError && allowed === true) {
-                indicator.hidden = false;
-                if (pairTab)
-                    pairTab.hidden = false;
+            if (!error && user && current === checkNumber) {
+                const { data: allowed, error: roleError } = await client.rpc('gcg_is_admin');
+                if (!roleError && allowed === true)
+                    verifiedId = user.id;
             }
         }
         catch (_) {
-            indicator.hidden = true;
-            if (pairTab)
-                pairTab.hidden = true;
+            // Keep admin controls hidden if the session or role cannot be verified.
         }
+        if (current !== checkNumber)
+            return;
+        if (adminId !== verifiedId) {
+            adminId = verifiedId;
+            document.dispatchEvent(new Event('gcg-admin-changed'));
+        }
+        setVisible(!!adminId);
     }
     client.auth.onAuthStateChange(() => { setTimeout(update, 0); });
     update();

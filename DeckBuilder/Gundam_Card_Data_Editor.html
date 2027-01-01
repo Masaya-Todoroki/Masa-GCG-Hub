@@ -82,6 +82,7 @@ main{grid-template-columns:365px minmax(290px,1fr) minmax(410px,.96fr)}
 <script>
 (()=>{
 const $=x=>document.getElementById(x), sets=new Map(), handles=new Map(), images=new Map();let active='',index=0,root=null;const unsaved=new Set();
+let ai=null;
 const specs=[['id','Card ID','text'],['name','Card name','text'],['type','Card type','select'],['color','Colour','select'],['level','Level','number'],['cost','Cost','number'],['ap','AP','number'],['hp','HP','number'],['traits','Traits','list'],['link_conditions','Link conditions','list'],['pair_conditions.pilot_names','Pair: pilot names','list'],['pair_conditions.pilot_traits','Pair: pilot traits','list'],['pilot','Pilot','text'],['keywords','Keywords','list'],['creates_tokens','Creates tokens','list'],['needs_review','Needs review','checkbox']];
 const get=(o,k)=>k.split('.').reduce((v,p)=>v?.[p],o);
 function put(o,k,v){let a=k.split('.');for(let i=0;i<a.length-1;i++)o=o[a[i]]??={};o[a.at(-1)]=v}
@@ -109,7 +110,7 @@ let id=document.createElement('span');id.className='card-id';id.textContent=c.id
 let n=document.createElement('small');n.className='card-name';n.textContent=c.name&&c.name!==c.id?c.name:'Unnamed card';
 info.append(id,n);
 let d=document.createElement('span');d.className='dot'+(c.needs_review===false?' done':'');
-b.append(thumb,info,d);b.onclick=()=>{index=i;rememberPosition();render()};el.append(b);
+b.append(thumb,info,d);ai?.decorate(b,c);b.onclick=()=>{index=i;rememberPosition();render()};el.append(b);
 });el.scrollTop=oldScroll;
 }
 function showImage(){let el=$('imagebox');el.innerHTML='';let c=current();if(!c)return;let url=images.get(String(c.id).toUpperCase());if(!url){let s=document.createElement('span');s.className='hint';s.textContent='Image not found: '+c.id;el.append(s);return}let img=document.createElement('img');img.id='pic';img.src=url;img.alt=c.id;el.append(img)}
@@ -123,13 +124,13 @@ if(key==='pilot'&&card.type==='Pilot')add(card.name);
 function attachSuggestions(inp,key,commit){const values=vocabulary(key);if(!values.length)return;const menu=document.createElement('div');menu.className='suggestions';menu.hidden=true;inp.parentElement.append(menu);
 const refresh=()=>{const before=inp.value.slice(0,inp.selectionStart??inp.value.length);const term=before.split('\n').at(-1).trim().toLowerCase();menu.innerHTML='';if(!term){menu.hidden=true;return}const hits=values.filter(x=>x.toLowerCase().includes(term)&&x.toLowerCase()!==term).slice(0,9);for(const hit of hits){const b=document.createElement('button');b.type='button';b.textContent=hit;b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const pos=inp.selectionStart??inp.value.length;const before=inp.value.slice(0,pos),after=inp.value.slice(pos),lines=before.split('\n');lines[lines.length-1]=hit;inp.value=lines.join('\n')+after;commit();menu.hidden=true;inp.focus()};menu.append(b)}menu.hidden=!hits.length};
 inp.addEventListener('input',refresh);inp.addEventListener('click',refresh);inp.addEventListener('keydown',e=>{if(e.key==='Escape')menu.hidden=true;if(e.key==='ArrowDown'&&!menu.hidden){e.preventDefault();menu.querySelector('button')?.focus()}});inp.addEventListener('blur',()=>setTimeout(()=>menu.hidden=true,130));}
-function fields(){let el=$('fields');el.innerHTML='';let c=current();if(!c)return;for(let [key,label,type] of specs){let box=document.createElement('div');box.className='field'+(key==='name'?' wide':'');let l=document.createElement('label');l.textContent=label;box.append(l);let inp=type==='list'?document.createElement('textarea'):type==='select'?document.createElement('select'):document.createElement('input');let v=get(c,key);
+function fields(){let el=$('fields');el.innerHTML='';let c=ai?.draft(current())||current();if(!c)return;for(let [key,label,type] of specs){if(key==='pilot'&&c.pilot?.names){type='list';label='Pilot names (one per line)'}let box=document.createElement('div');box.className='field'+(key==='name'?' wide':'');let l=document.createElement('label');l.textContent=label;box.append(l);let inp=type==='list'?document.createElement('textarea'):type==='select'?document.createElement('select'):document.createElement('input');let v=key==="pilot"&&c.pilot?.names?c.pilot.names:get(c,key);
 if(type==='select'){let opts=['',...choices[key]];if(v&&!opts.includes(v))opts.push(v);for(const val of opts){const o=document.createElement('option');o.value=val;o.textContent=val||'— Select —';inp.append(o)}inp.value=v??''}
 else if(type==='checkbox'){inp.type='checkbox';inp.checked=v!==false;inp.style.width='auto'}else if(type==='list')inp.value=Array.isArray(v)?v.join('\n'):v==null?'':String(v);else{inp.type=type;inp.value=v??''}
-const commit=()=>{let value=type==='checkbox'?inp.checked:type==='list'?inp.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):type==='number'?(inp.value===''?null:Number(inp.value)):(inp.value||null);put(c,key,value);changed();if(key==='id')showImage()};inp.addEventListener(type==='select'||type==='checkbox'?'change':'input',commit);box.append(inp);el.append(box);
+const commit=()=>{let value=type==='checkbox'?inp.checked:type==='list'?inp.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):type==='number'?(inp.value===''?null:Number(inp.value)):(inp.value||null);if(key==='pilot'&&type==='list')value=value.length?{names:value}:null;put(c,key,value);if(c===current())changed();if(key==='id')showImage()};inp.addEventListener(type==='select'||type==='checkbox'?'change':'input',commit);if(key==='id'&&c!==current())inp.readOnly=true;box.append(inp);el.append(box);
 if(type==='list'||key==='pilot')attachSuggestions(inp,key,commit);
 }}
-function render(){renderList();progress();showImage();fields();let c=current();$('heading').textContent=c?`${c.id} — ${index+1} / ${sets.get(active).cards.length}`:'Select a card';$('prev').disabled=!c||index===0;$('next').disabled=!c||index===sets.get(active).cards.length-1}
+function render(){ai?.sync();renderList();progress();showImage();fields();let c=current();$('heading').textContent=c?`${c.id} — ${index+1} / ${sets.get(active).cards.length}`:'Select a card';$('prev').disabled=!c||index===0;$('next').disabled=!c||index===sets.get(active).cards.length-1}
 function step(n){if(!current())return;index=Math.max(0,Math.min(sets.get(active).cards.length-1,index+n));rememberPosition();render()}
 function importImages(files){let n=0;for(let f of files){if(!/\.(png|webp|jpe?g)$/i.test(f.name))continue;let id=f.name.match(/(?:GD|ST|EB)\d{2}-\d{3,4}/i)?.[0]?.toUpperCase();if(!id)continue;let old=images.get(id);if(old)URL.revokeObjectURL(old);images.set(id,URL.createObjectURL(f));n++}renderList();showImage();$('status').textContent=n+' images loaded'}
 async function loadJsonFiles(files){for(let f of files){try{register(JSON.parse(await f.text()),f.name.replace(/\.json$/i,''))}catch(e){notice('Could not load '+f.name+': '+e.message)}}}
@@ -140,10 +141,11 @@ async function lastFolder(){try{const db=await folderDB();const h=await new Prom
 function rememberPosition(){try{sessionStorage.setItem('gcg-editor-position',JSON.stringify({set:active,index}))}catch(e){}}
 function restorePosition(){try{const p=JSON.parse(sessionStorage.getItem('gcg-editor-position')||'null');if(p&&sets.has(p.set)){active=p.set;index=Math.max(0,Math.min(sets.get(active).cards.length-1,p.index||0));refreshSet();render()}}catch(e){}}
 function newCard(id){return {id,name:id,type:null,color:null,level:null,cost:null,ap:null,hp:null,traits:[],link_conditions:[],pair_conditions:{pilot_names:[],pilot_traits:[]},pilot:null,keywords:[],creates_tokens:[],needs_review:true}}
+async function projectDirs(h){const data=await h.getDirectoryHandle('Data');try{const images=await h.getDirectoryHandle('Images');return {data:await data.getDirectoryHandle('cards'),cards:await images.getDirectoryHandle('cards')}}catch(e){if(e.name!=='NotFoundError')throw e;return {data,cards:await h.getDirectoryHandle('Cards')}}}
 async function createMissing(){
 if(!root){notice('Open your DeckBuilder folder first.');return}
 try{
-const data=await root.getDirectoryHandle('Data'),cards=await root.getDirectoryHandle('Cards');
+const {data,cards}=await projectDirs(root);
 let made=[],declined=[];
 for await(const [set,dir] of cards.entries()){
  if(dir.kind!=='directory'||!/^(GD|ST|EB)\d{2}$/i.test(set))continue;
@@ -175,8 +177,8 @@ else notice('All detected set folders already have JSON files.');
 }catch(e){notice('Could not create JSON templates: '+e.message)}
 }
 async function loadProjectFolder(h){
+let {data,cards}=await projectDirs(h);
 root=h;
-let data=await root.getDirectoryHandle('Data'),cards=await root.getDirectoryHandle('Cards');
 for(const u of images.values())if(u.startsWith('blob:'))URL.revokeObjectURL(u);
 images.clear();sets.clear();handles.clear();unsaved.clear();
 let count=0;
@@ -196,12 +198,12 @@ for await(let [set,dir] of cards.entries()){
 }
 restorePosition();refreshSet();render();$('status').textContent=`${count} sets • ${n} images loaded`;
 await rememberFolder(h);
-await createMissing();
+if(!ai)await createMissing();
 }
 async function openFolder(){
 if(!window.showDirectoryPicker){notice('Direct folder access is unavailable in this browser. Use Import JSON and Load image folder, then Download JSON.');return}
 try{
- let h=await lastFolder();
+ let h=ai?null:await lastFolder();
  if(h){let perm=await h.queryPermission({mode:'readwrite'});if(perm!=='granted')perm=await h.requestPermission({mode:'readwrite'});if(perm==='granted'){await loadProjectFolder(h);return}}
  h=await window.showDirectoryPicker({mode:'readwrite'});await loadProjectFolder(h);
 }catch(e){if(e.name!=='AbortError')notice('Could not open project: '+e.message)}
@@ -215,8 +217,9 @@ try{
 }catch(e){notice('Click Open DeckBuilder folder to reconnect to your saved project.')}
 }
 function exportJson(){let d=sets.get(active);if(!d)return;let u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)+'\n'],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download=active+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-async function save(){let d=sets.get(active);if(!d)return;rememberPosition();try{let h=handles.get(active);if(!h){if(!window.showSaveFilePicker){exportJson();return}h=await window.showSaveFilePicker({suggestedName:active+'.json',types:[{description:'JSON',accept:{'application/json':['.json']}}]});handles.set(active,h)}let w=await h.createWritable();await w.write(JSON.stringify(d,null,2)+'\n');await w.close();unsaved.delete(active);$('status').textContent='Saved '+active+'.json'}catch(e){if(e.name!=='AbortError')notice('Save failed: '+e.message)}}
+async function save(){let d=sets.get(active);if(!d)return;if(ai&&!ai.canSave())return;rememberPosition();try{let h=handles.get(active);if(!h){if(!window.showSaveFilePicker){exportJson();return}h=await window.showSaveFilePicker({suggestedName:active+'.json',types:[{description:'JSON',accept:{'application/json':['.json']}}]});handles.set(active,h)}let w=await h.createWritable();await w.write(JSON.stringify(d,null,2)+'\n');await w.close();unsaved.delete(active);$('status').textContent='Saved '+active+'.json'}catch(e){if(e.name!=='AbortError')notice('Save failed: '+e.message)}}
 $('folder').onclick=openFolder;$('create').onclick=createMissing;$('import').onclick=()=>$('jsonfile').click();$('images').onclick=()=>$('imagefiles').click();$('jsonfile').onchange=e=>loadJsonFiles(e.target.files);$('imagefiles').onchange=e=>importImages(e.target.files);$('save').onclick=e=>{e.preventDefault();save()};$('export').onclick=exportJson;$('set').onchange=e=>{active=e.target.value;index=0;rememberPosition();render()};$('search').oninput=renderList;$('filter').onchange=renderList;$('gridCols').onchange=()=>{let el=$('cards');el.classList.toggle('cols-3',$('gridCols').value==='3')};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+/* LOCAL_CARD_AI */
 window.addEventListener('beforeunload',e=>{rememberPosition();if(unsaved.size){e.preventDefault();e.returnValue=''}});autoRestore();
 })();
 </script></body></html>

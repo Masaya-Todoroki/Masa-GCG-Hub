@@ -68,7 +68,9 @@ const PROXY_CONFIG = {
   async function loadCards(){
     $('catalogueStatus').textContent='Loading card database…';
     const setCodes=await window.GCGSets.enabled("ProxyMaker");
-    const results=await Promise.allSettled(setCodes.map(set => GCGData.loadCards(set, {signal: AbortSignal.timeout(C.DATA_TIMEOUT_MS)})));
+    const tokenIndex = fetch(GCGData.json('tokens'), {cache:'no-cache', signal:AbortSignal.timeout(C.DATA_TIMEOUT_MS)})
+      .then(response => response.ok ? response.json() : null).catch(() => null);
+    const results=await Promise.allSettled(setCodes.map(set => GCGData.loadCards(set, {cache:'no-cache', signal: AbortSignal.timeout(C.DATA_TIMEOUT_MS)})));
     state.failedSets=[];state.byId.clear();
     results.forEach((result,i)=>{
       if(result.status!=='fulfilled'){state.failedSets.push(setCodes[i]);return;}
@@ -76,11 +78,17 @@ const PROXY_CONFIG = {
         if(!obj||typeof obj.id!=='string'||typeof obj.name!=='string')continue;
         const id=obj.id.toUpperCase().trim();
         if(!/^[A-Z0-9]+-\d{3}$/.test(id)||state.byId.has(id))continue;
-        state.byId.set(id,{id,name:obj.name,set:getSet(id),
+        state.byId.set(id,{...obj,id,set:getSet(id),
           colours:strList(obj.color??obj.colour??obj.colors??obj.colours),types:strList(obj.type)});
       }
     });
     state.cards=[...state.byId.values()].sort(compareCards);
+    state.tokensByCard = new Map();
+    const mappings = await tokenIndex;
+    if (!mappings) state.failedSets.push('tokens');
+    for (const [token, ids] of Object.entries(mappings || {})) {
+      if (Array.isArray(ids)) for (const id of ids) state.tokensByCard.set(id, [token]);
+    }
     state.loaded=true;
     setOptions('set',[...new Set(state.cards.map(c=>c.set))]);
     setOptions('colour',[...new Set(state.cards.flatMap(c=>c.colours))].sort());
@@ -135,11 +143,10 @@ const PROXY_CONFIG = {
   }
   function renderCatalogue(){
     if(!state.loaded)return;
-    const search = GCGCardSearch.query($('search').value, {words:true});
     const selected = id => $(id).value ? new Set([$(id).value]) : null;
     const matches = GCGCardSearch.filter({sets:selected('set'), colours:selected('colour'), type:$('type').value});
-    const filtered = search.ordered(state.cards.filter(c => matches(c) && search.matches(c) &&
-      (!$('selectedOnly').checked || cardTotal(c.id)>0)));
+    const eligible = c => matches(c) && (!$('selectedOnly').checked || cardTotal(c.id)>0);
+    const filtered = GCGCardSearch.catalogue(state.cards, $('search').value, eligible, state.tokensByCard);
     const shown = filtered.slice(0, state.visible);
     const grid=$('cardGrid');grid.replaceChildren(...shown.map(makeTile));
     if(!shown.length)grid.append(el('p','empty',state.cards.length?'No matching cards.':'No card data found. Check the DeckBuilder/Data folder.'));

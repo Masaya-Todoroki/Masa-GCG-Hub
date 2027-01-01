@@ -488,13 +488,7 @@ h1 {
         min-width: 0;
     }
 }
-/* Hidden News admin controls */
-
-#news-admin-trigger {
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
-}
+/* News admin controls */
 
 #news-admin-controls[hidden] {
     display: none !important;

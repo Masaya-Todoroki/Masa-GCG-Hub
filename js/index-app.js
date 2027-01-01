@@ -193,32 +193,21 @@ document.querySelectorAll('.news-source-btn').forEach(button => {
             loadNews();
     });
 });
-// Secret admin control: hold the News heading for 3 seconds (mouse or touch).
-// Hiding a button is not security: the Worker validates the secret on every refresh.
+// Admin Mode controls visibility. The Worker still verifies the refresh token.
 (() => {
-    const heading = document.getElementById('news-admin-trigger');
     const controls = document.getElementById('news-admin-controls');
     const button = document.getElementById('news-force-refresh');
     const status = document.getElementById('news-admin-status');
-    if (!heading || !controls || !button || !status)
+    if (!controls || !button || !status)
         return;
-    let holdTimer = null;
     let adminToken = '';
-    const cancelHold = () => { if (holdTimer !== null)
-        clearTimeout(holdTimer); holdTimer = null; };
-    heading.addEventListener('pointerdown', e => {
-        if (e.button !== 0)
-            return;
-        cancelHold();
-        holdTimer = setTimeout(() => {
-            holdTimer = null;
-            controls.hidden = !controls.hidden;
-            status.textContent = '';
-        }, GCGSite.holdMs);
+    document.addEventListener('gcg-admin-changed', () => {
+        adminToken = '';
+        status.textContent = '';
     });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(name => heading.addEventListener(name, cancelHold));
-    heading.addEventListener('contextmenu', e => e.preventDefault());
     button.addEventListener('click', async () => {
+        if (controls.hidden || button.disabled)
+            return;
         if (!adminToken) {
             adminToken = window.prompt('Enter your Cloudflare admin refresh token:') || '';
             if (!adminToken)
@@ -235,9 +224,12 @@ document.querySelectorAll('.news-source-btn').forEach(button => {
                 renderNewsItems(items.slice(0, NEWS_MAX_ITEMS));
                 document.getElementById('news-loading').hidden = true;
             }
-            status.textContent = 'Updated!';
+            if (adminToken)
+                status.textContent = 'Updated!';
         }
         catch (err) {
+            if (!adminToken)
+                return;
             adminToken = ''; // Re-prompt next time if token was incorrect.
             status.textContent = 'Refresh failed. Check token or feed availability.';
             console.warn('Admin refresh failed:', err);
